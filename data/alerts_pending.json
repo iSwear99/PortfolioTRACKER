@@ -1,23 +1,9 @@
 [
  {
-  "ticker": "AVGO",
-  "chg_pct": 5.59,
-  "px_prev": 324.22,
-  "px_now": 342.35,
-  "ts": "2026-12-02T05:45"
- },
- {
-  "ticker": "EVO",
-  "chg_pct": -2.52,
-  "px_prev": 904.0,
-  "px_now": 881.2,
-  "ts": "2026-12-02T05:45"
- },
- {
-  "ticker": "SOFI",
-  "chg_pct": 2.71,
-  "px_prev": 13.475,
-  "px_now": 13.84,
-  "ts": "2026-12-02T05:45"
+  "ticker": "WIZZ",
+  "chg_pct": -2.67,
+  "px_prev": 11.24,
+  "px_now": 10.94,
+  "ts": "2026-12-02T16:13"
  }
 ]
