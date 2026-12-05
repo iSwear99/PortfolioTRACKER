@@ -1,108 +1,108 @@
 {
  "4GLD": {
-  "px": 111.0,
+  "px": 111.33,
   "q": "4GLD",
   "exchange": "XETR"
  },
  "AMZN": {
-  "px": 253.28,
+  "px": 254.37,
   "q": "AMZN"
  },
  "ASML": {
-  "px": 1327.44,
+  "px": 1322.96,
   "q": "ASML"
  },
  "AVGO": {
-  "px": 314.445,
+  "px": 316.91,
   "q": "AVGO"
  },
  "BABA": {
-  "px": 85.935,
+  "px": 85.36,
   "q": "BABA"
  },
  "BTC": {
-  "px": 51149.41,
+  "px": 44003.6,
   "q": "BTC/USD"
  },
  "BYDDY": {
-  "px": 7.05,
+  "px": 6.94,
   "q": "BYDDY"
  },
  "CSPX": {
-  "px": 790.81,
+  "px": 791.26,
   "q": "CSPX",
   "exchange": "LSE"
  },
  "DIDIY": {
-  "px": 3.0,
+  "px": 2.89,
   "q": "DIDIY"
  },
  "EEFT": {
-  "px": 69.805,
+  "px": 70.17,
   "q": "EEFT"
  },
  "EVO": {
-  "px": 878.6,
+  "px": 877.6,
   "q": "EVO",
   "exchange": "OMX"
  },
  "GRAB": {
-  "px": 2.8,
+  "px": 2.795,
   "q": "GRAB"
  },
  "JD": {
-  "px": 25.335,
+  "px": 25.15,
   "q": "JD"
  },
  "KSPI": {
-  "px": 89.76,
+  "px": 89.665,
   "q": "KSPI"
  },
  "KWEB": {
-  "px": 21.21,
+  "px": 21.04,
   "q": "KWEB"
  },
  "META": {
-  "px": 632.315,
+  "px": 625.62,
   "q": "META"
  },
  "MSFT": {
-  "px": 451.97,
+  "px": 450.02,
   "q": "MSFT"
  },
  "NICE": {
-  "px": 86.64,
+  "px": 84.985,
   "q": "NICE"
  },
  "NOV": {
-  "px": 38.355,
+  "px": 38.33,
   "q": "NOV",
   "exchange": "XETR",
   "verify": true
  },
  "NU": {
-  "px": 12.115,
+  "px": 11.995,
   "q": "NU"
  },
  "P911": {
-  "px": 45.19,
+  "px": 45.61,
   "q": "P911",
   "exchange": "XETR"
  },
  "PYPL": {
-  "px": 58.16,
+  "px": 57.5,
   "q": "PYPL"
  },
  "SOFI": {
-  "px": 13.035,
+  "px": 12.925,
   "q": "SOFI"
  },
  "TTD": {
-  "px": 15.79,
+  "px": 14.97,
   "q": "TTD"
  },
  "UBER": {
-  "px": 65.78,
+  "px": 64.56,
   "q": "UBER"
  },
  "VOW3": {
@@ -111,11 +111,11 @@
   "exchange": "XETR"
  },
  "WIX": {
-  "px": 64.73,
+  "px": 63.57,
   "q": "WIX"
  },
  "WIZZ": {
-  "px": 11.19,
+  "px": 11.13,
   "q": "WIZZ",
   "exchange": "LSE",
   "divide": 100
