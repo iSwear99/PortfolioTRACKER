@@ -66,13 +66,6 @@
    "avg": 29.29
   },
   {
-   "ticker": "KSPI",
-   "broker": "IBKR",
-   "ccy": "USD",
-   "qty": 40,
-   "avg": 76.7484
-  },
-  {
    "ticker": "MSFT",
    "broker": "IBKR",
    "ccy": "USD",
@@ -99,13 +92,6 @@
    "ccy": "USD",
    "qty": 1000,
    "avg": 14.4483
-  },
-  {
-   "ticker": "P911",
-   "broker": "IBKR",
-   "ccy": "EUR",
-   "qty": 100,
-   "avg": 52.1793
   },
   {
    "ticker": "PYPL",
@@ -146,7 +132,7 @@
    "ticker": "WIZZ",
    "broker": "IBKR",
    "ccy": "GBP",
-   "qty": 600,
+   "qty": 300,
    "avg": 11.7425
   },
   {
@@ -218,29 +204,23 @@
    "ccy": "USD",
    "qty": 15,
    "avg": 287.49
+  },
+  {
+   "ticker": "NVDA",
+   "broker": "IBKR",
+   "ccy": "USD",
+   "qty": 25,
+   "avg": 179.2
+  },
+  {
+   "ticker": "000660",
+   "broker": "IBKR",
+   "ccy": "KRW",
+   "qty": 5,
+   "avg": 1153000
   }
  ],
  "cash": [
-  {
-   "broker": "IBKR",
-   "ccy": "CZK",
-   "bal": 8.13
-  },
-  {
-   "broker": "IBKR",
-   "ccy": "DKK",
-   "bal": 1110.32
-  },
-  {
-   "broker": "IBKR",
-   "ccy": "EUR",
-   "bal": 3799.81
-  },
-  {
-   "broker": "IBKR",
-   "ccy": "USD",
-   "bal": 1215.34
-  },
   {
    "broker": "Patria",
    "ccy": "CZK",
@@ -260,20 +240,45 @@
    "broker": "Anycoin",
    "ccy": "CZK",
    "bal": 204.0
+  },
+  {
+   "broker": "IBKR",
+   "ccy": "CZK",
+   "bal": 9.85
+  },
+  {
+   "broker": "IBKR",
+   "ccy": "DKK",
+   "bal": 1110.32
+  },
+  {
+   "broker": "IBKR",
+   "ccy": "EUR",
+   "bal": 1832.26
+  },
+  {
+   "broker": "IBKR",
+   "ccy": "GBP",
+   "bal": 3155.18
+  },
+  {
+   "broker": "IBKR",
+   "ccy": "USD",
+   "bal": 3600.0
   }
  ],
  "breakdown_hist": [
   [
    "Nerealizovaný P/L (hist.)",
-   -234848
+   -203173
   ],
   [
    "Realizovaný P/L (hist.)",
-   823511
+   803464
   ],
   [
    "Ostatní (div./daně/úroky/popl.)",
-   87724
+   90680
   ],
   [
    "FX realizovaný",
@@ -285,7 +290,7 @@
   ],
   [
    "Aproximace metody",
-   -13495
+   -13760
   ]
  ],
  "fees": [
@@ -6850,6 +6855,62 @@
    "kurz_hist": 22.589
   },
   {
+   "date": "2026-11-06",
+   "broker": "IBKR",
+   "ticker": "P911",
+   "typ": "Stock",
+   "ccy": "EUR",
+   "qty": -100,
+   "price": 46.32,
+   "mult": 1,
+   "fee": -3.0,
+   "rpl": -588.93,
+   "rplczk": -22121,
+   "kurz_hist": 24.4
+  },
+  {
+   "date": "2026-11-06",
+   "broker": "IBKR",
+   "ticker": "WIZZ",
+   "typ": "Stock",
+   "ccy": "GBP",
+   "qty": -300,
+   "price": 10.52,
+   "mult": 1,
+   "fee": -3.0,
+   "rpl": -369.75,
+   "rplczk": -9858,
+   "kurz_hist": 29.254
+  },
+  {
+   "date": "2026-11-09",
+   "broker": "IBKR",
+   "ticker": "NVDA",
+   "typ": "Stock",
+   "ccy": "USD",
+   "qty": 25,
+   "price": 179.2,
+   "mult": 1,
+   "fee": -1.0,
+   "rpl": 0,
+   "rplczk": 0,
+   "kurz_hist": 21.9316
+  },
+  {
+   "date": "2026-11-09",
+   "broker": "IBKR",
+   "ticker": "000660",
+   "typ": "Stock",
+   "ccy": "KRW",
+   "qty": 5,
+   "price": 1153000,
+   "mult": 1,
+   "fee": -4000,
+   "rpl": 0,
+   "rplczk": 0,
+   "kurz_hist": 0.0161
+  },
+  {
    "date": "2026-11-10",
    "broker": "Patria",
    "ticker": "GOOG",
@@ -6862,6 +6923,20 @@
    "rpl": 0,
    "rplczk": 0,
    "kurz_hist": 26.5626
+  },
+  {
+   "date": "2026-11-27",
+   "broker": "IBKR",
+   "ticker": "KSPI",
+   "typ": "Stock",
+   "ccy": "USD",
+   "qty": -40,
+   "price": 90.0,
+   "mult": 1,
+   "fee": -1.07,
+   "rpl": 528.99,
+   "rplczk": 11932,
+   "kurz_hist": 22.589
   }
  ],
  "others": [
@@ -10547,6 +10622,42 @@
    "czk": 1
   },
   {
+   "date": "2026-09-10",
+   "broker": "IBKR",
+   "typ": "Dividenda",
+   "desc": "MSFT(US5949181045) Cash Dividend USD 0.91 per Share (Ordinary Dividend)",
+   "ccy": "USD",
+   "amt": 13.65,
+   "czk": 308
+  },
+  {
+   "date": "2026-09-10",
+   "broker": "IBKR",
+   "typ": "Srážková daň",
+   "desc": "MSFT(US5949181045) Cash Dividend USD 0.91 per Share - US Tax",
+   "ccy": "USD",
+   "amt": -2.05,
+   "czk": -46
+  },
+  {
+   "date": "2026-09-17",
+   "broker": "IBKR",
+   "typ": "Dividenda",
+   "desc": "KSPI(US48581R2058) Cash Dividend USD 2.174385 per Share (Ordinary Dividend)",
+   "ccy": "USD",
+   "amt": 86.98,
+   "czk": 1965
+  },
+  {
+   "date": "2026-09-17",
+   "broker": "IBKR",
+   "typ": "Poplatek",
+   "desc": "KSPI(US48581R2058) ADR Fee",
+   "ccy": "USD",
+   "amt": -1.2,
+   "czk": -27
+  },
+  {
    "date": "2026-09-18",
    "broker": "Patria",
    "typ": "Poplatek (evidence CP)",
@@ -10581,6 +10692,42 @@
    "ccy": "USD",
    "amt": -3.15,
    "czk": -84
+  },
+  {
+   "date": "2026-09-25",
+   "broker": "IBKR",
+   "typ": "Dividenda",
+   "desc": "PYPL(US70450Y1038) Cash Dividend USD 0.14 per Share (Ordinary Dividend)",
+   "ccy": "USD",
+   "amt": 24.5,
+   "czk": 553
+  },
+  {
+   "date": "2026-09-25",
+   "broker": "IBKR",
+   "typ": "Srážková daň",
+   "desc": "PYPL(US70450Y1038) Cash Dividend USD 0.14 per Share - US Tax",
+   "ccy": "USD",
+   "amt": -3.68,
+   "czk": -83
+  },
+  {
+   "date": "2026-09-30",
+   "broker": "IBKR",
+   "typ": "Dividenda",
+   "desc": "AVGO(US11135F1012) Cash Dividend USD 0.65 per Share (Ordinary Dividend)",
+   "ccy": "USD",
+   "amt": 5.85,
+   "czk": 132
+  },
+  {
+   "date": "2026-09-30",
+   "broker": "IBKR",
+   "typ": "Srážková daň",
+   "desc": "AVGO(US11135F1012) Cash Dividend USD 0.65 per Share - US Tax",
+   "ccy": "USD",
+   "amt": -0.88,
+   "czk": -20
   },
   {
    "date": "2026-10-02",
@@ -10619,6 +10766,24 @@
    "czk": 1
   },
   {
+   "date": "2026-11-04",
+   "broker": "IBKR",
+   "typ": "Dividenda",
+   "desc": "ASML(USN070592100) Cash Dividend USD 2.095824 per Share (Ordinary Dividend)",
+   "ccy": "USD",
+   "amt": 12.57,
+   "czk": 284
+  },
+  {
+   "date": "2026-11-04",
+   "broker": "IBKR",
+   "typ": "Srážková daň",
+   "desc": "ASML(USN070592100) Cash Dividend USD 2.095824 per Share - NL Tax",
+   "ccy": "USD",
+   "amt": -1.89,
+   "czk": -43
+  },
+  {
    "date": "2026-11-13",
    "broker": "Patria",
    "typ": "Poplatek (evidence CP)",
@@ -10644,6 +10809,15 @@
    "ccy": "USD",
    "amt": 0.02,
    "czk": 1
+  },
+  {
+   "date": "2026-12-04",
+   "broker": "IBKR",
+   "typ": "Poplatek",
+   "desc": "4GLD (Xetra-Gold) maintenance fee 0.03 EUR/den, 4.9.-4.12. (91 dní)",
+   "ccy": "EUR",
+   "amt": -2.73,
+   "czk": -67
   }
  ],
  "flows": [

@@ -33,8 +33,8 @@ def fetch_cnb_fx(old_fx):
             if len(parts) != 5: continue
             qty = float(parts[2]); code = parts[3]
             rate = float(parts[4].replace(',', '.')) / qty
-            if code in ('USD', 'EUR', 'GBP', 'SEK', 'DKK', 'HKD'):
-                fx[code] = round(rate, 4)
+            if code in ('USD', 'EUR', 'GBP', 'SEK', 'DKK', 'HKD', 'KRW'):
+                fx[code] = round(rate, 6 if rate < 0.1 else 4)
         fx['CZK'] = 1.0
         src = f'ČNB fixing {date_line}'
     except Exception as e:
@@ -110,7 +110,8 @@ def fetch_prices(seed):
 # ---------- Yahoo Finance záloha ----------
 YAHOO = {'BOSS': ('BOSS.DE', 1), 'P911': ('P911.DE', 1), 'NOV': ('NOV.DE', 1),
          'VOW3': ('VOW3.DE', 1), 'CSPX': ('CSPX.L', 1), 'WIZZ': ('WIZZ.L', 100),
-         'EVO': ('EVO.ST', 1), '4GLD': ('4GLD.DE', 1), 'BTC': ('BTC-USD', 1)}
+         'EVO': ('EVO.ST', 1), '4GLD': ('4GLD.DE', 1), 'BTC': ('BTC-USD', 1),
+         '000660': ('000660.KS', 1)}
 
 # práh pro breaking-news alert v % (výchozí 2.5; krypto se hýbe běžně, proto výš)
 ALERT_TH = {'BTC': 5.0}

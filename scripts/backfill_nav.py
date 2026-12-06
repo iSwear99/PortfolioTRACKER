@@ -40,7 +40,7 @@ YMAP = {'175': '0175.HK', '2318': '2318.HK', 'BAYN': 'BAYN.DE', 'CONd': 'CON.DE'
         'TUI1': 'TUI1.DE', 'ZAL': 'ZAL.DE', 'CSG': 'CSGN.SW', 'CEZ': 'CEZ.PR',
         'KOMB': 'KOMB.PR', 'VUAA': 'VUAA.L', 'DTLA': 'DTLA.L', 'WIZZ': 'WIZZ.L',
         'CSPX': 'CSPX.L', 'BOSS': 'BOSS.DE', 'NOV': 'NOV.DE', 'P911': 'P911.DE',
-        'VOW3': 'VOW3.DE', '4GLD': '4GLD.DE', 'EVO': 'EVO.ST'}
+        'VOW3': 'VOW3.DE', '4GLD': '4GLD.DE', 'EVO': 'EVO.ST', '000660': '000660.KS'}
 DIVIDE = {'WIZZ': 100}
 def ysym(tk):
     if tk in YMAP: return YMAP[tk]

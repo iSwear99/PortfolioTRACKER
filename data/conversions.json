@@ -3830,5 +3830,61 @@
   "qty": 0.42,
   "quote": "EUR",
   "proceeds": -0.36
+ },
+ {
+  "date": "2026-11-06",
+  "broker": "IBKR",
+  "base": "GBP",
+  "qty": 3.0,
+  "quote": "EUR",
+  "proceeds": -3.6
+ },
+ {
+  "date": "2026-11-09",
+  "broker": "IBKR",
+  "base": "USD",
+  "qty": 2891.68,
+  "quote": "EUR",
+  "proceeds": -2595.76
+ },
+ {
+  "date": "2026-11-09",
+  "broker": "IBKR",
+  "base": "USD",
+  "qty": 4480.71,
+  "quote": "EUR",
+  "proceeds": -3994.46
+ },
+ {
+  "date": "2026-11-09",
+  "broker": "IBKR",
+  "base": "KRW",
+  "qty": 5769405.59,
+  "quote": "USD",
+  "proceeds": -4241.0
+ },
+ {
+  "date": "2026-11-09",
+  "broker": "IBKR",
+  "base": "USD",
+  "qty": 0.3,
+  "quote": "KRW",
+  "proceeds": -405.59
+ },
+ {
+  "date": "2026-11-09",
+  "broker": "IBKR",
+  "base": "USD",
+  "qty": -0.07,
+  "quote": "CZK",
+  "proceeds": 1.55
+ },
+ {
+  "date": "2026-11-27",
+  "broker": "IBKR",
+  "base": "USD",
+  "qty": 1.07,
+  "quote": "GBP",
+  "proceeds": -0.82
  }
 ]

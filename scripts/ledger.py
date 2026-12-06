@@ -44,7 +44,8 @@ EPS = 0.01
 # Sané pásmo Ø kurzu (CZK za jednotku měny) — ochrana proti degeneraci CZK báze
 # na mikrozůstatcích (viz README_DIAGNOSTIKA: IBKR EUR Ø 74, Patria USD Ø 24,9).
 BANDS = {'USD': (15, 30), 'EUR': (20, 30), 'GBP': (24, 35),
-         'SEK': (1.5, 3.5), 'DKK': (2.5, 4.5), 'HKD': (2.0, 4.0)}
+         'SEK': (1.5, 3.5), 'DKK': (2.5, 4.5), 'HKD': (2.0, 4.0),
+         'KRW': (0.012, 0.022)}
 MICRO_UNITS = 5.0   # zůstatek pod tolik jednotek měny je nemateriální (fallback + odpis)
 
 def shift(d, n=-3):
