@@ -1,30 +1,16 @@
 [
  {
-  "ticker": "JD",
-  "chg_pct": 3.12,
-  "px_prev": 25.15,
-  "px_now": 25.935,
-  "ts": "2026-12-07T21:56"
+  "ticker": "BYDDY",
+  "chg_pct": 2.74,
+  "px_prev": 6.94,
+  "px_now": 7.13,
+  "ts": "2026-12-08T07:12"
  },
  {
-  "ticker": "NICE",
-  "chg_pct": 2.88,
-  "px_prev": 84.985,
-  "px_now": 87.43,
-  "ts": "2026-12-07T21:56"
- },
- {
-  "ticker": "TTD",
-  "chg_pct": -5.24,
-  "px_prev": 14.97,
-  "px_now": 14.185,
-  "ts": "2026-12-07T21:56"
- },
- {
-  "ticker": "NVDA",
-  "chg_pct": -5.7,
-  "px_prev": 138.63,
-  "px_now": 130.735,
-  "ts": "2026-12-07T21:56"
+  "ticker": "DIDIY",
+  "chg_pct": -5.54,
+  "px_prev": 2.89,
+  "px_now": 2.73,
+  "ts": "2026-12-08T07:12"
  }
 ]
