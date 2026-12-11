@@ -1,6 +1,6 @@
 {
  "4GLD": {
-  "px": 110.3,
+  "px": 110.68,
   "q": "4GLD",
   "exchange": "XETR"
  },
@@ -21,7 +21,7 @@
   "q": "BABA"
  },
  "BTC": {
-  "px": 46613.28,
+  "px": 46809.53,
   "q": "BTC/USD"
  },
  "BYDDY": {
@@ -29,7 +29,7 @@
   "q": "BYDDY"
  },
  "CSPX": {
-  "px": 755.67,
+  "px": 761.41,
   "q": "CSPX",
   "exchange": "LSE"
  },
@@ -42,7 +42,7 @@
   "q": "EEFT"
  },
  "EVO": {
-  "px": 884.2,
+  "px": 880.8,
   "q": "EVO",
   "exchange": "OMX"
  },
@@ -75,7 +75,7 @@
   "q": "NICE"
  },
  "NOV": {
-  "px": 37.815,
+  "px": 37.975,
   "q": "NOV",
   "exchange": "XETR",
   "verify": true
@@ -85,7 +85,7 @@
   "q": "NU"
  },
  "P911": {
-  "px": 44.35,
+  "px": 44.79,
   "q": "P911",
   "exchange": "XETR"
  },
@@ -106,7 +106,7 @@
   "q": "UBER"
  },
  "VOW3": {
-  "px": 63.28,
+  "px": 64.0,
   "q": "VOW3",
   "exchange": "XETR"
  },
@@ -115,7 +115,7 @@
   "q": "WIX"
  },
  "WIZZ": {
-  "px": 11.45,
+  "px": 11.85,
   "q": "WIZZ",
   "exchange": "LSE",
   "divide": 100
