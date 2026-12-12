@@ -510,5 +510,85 @@
   "text": "Bez zjevné zprávy — ADR se korigovalo po silném odrazu z předchozího týdne (+9,8 % za týden, v pátek +3,7 % na 27,35 USD), přestože hongkongský trh v pondělí uzavřel o 0,92 % výše, v doznívající reakci na výsledky za 3Q 2026 ze 17. listopadu, které nesplnily očekávání tržeb ani upraveného zisku a po nichž Zacks snížil rating na strong sell a Barclays cílovou cenu z 38 na 33 USD.",
   "source": null,
   "source_time": null
+ },
+ {
+  "ticker": "ASML",
+  "date": "2026-12-12",
+  "chg_pct": 5.28,
+  "text": "Akcie zpevnila v rámci odrazu polovodičového sektoru, kdy index PHLX Semiconductor rostl po čtvrtečním výprodeji AI titulů spuštěném pozastavením výstavby datacentra firmy Nscale, k čemuž přispěl silný výhled Broadcomu na AI čipy a propad ceny ropy.",
+  "source": "Reuters",
+  "source_time": "2026-12-11"
+ },
+ {
+  "ticker": "AVGO",
+  "date": "2026-12-12",
+  "chg_pct": 8.86,
+  "text": "Akcie prodloužila růst po výsledcích za 4. kvartál fiskálního roku 2026, kdy tržby stouply o 97 % na 35,4 mld. USD, upravený EPS 3,91 USD překonal konsensus 3,83 USD, tržby z AI čipů vzrostly o 245 % na 22,3 mld. USD a výhled na 1. kvartál ve výši 38,7 mld. USD výrazně přesáhl očekávaných 36,98 mld. USD, doplněno zvýšením dividendy o 11 % a odkupem až za 20 mld. USD.",
+  "source": "GuruFocus",
+  "source_time": "2026-12-11"
+ },
+ {
+  "ticker": "BYDDY",
+  "date": "2026-12-12",
+  "chg_pct": 3.77,
+  "text": "ADR zpevnila s plošným růstem čínských titulů v USA, kde index Nasdaq Golden Dragon přidal 2,9 % po závěrech pekingské Centrální hospodářské konference, jež pro rok 2027 staví do popředí rozšiřování domácí poptávky a zaměstnanost, a to i navzdory snížení cílové ceny BYD od Daiwa na 90 HKD ze stejného dne.",
+  "source": "China Daily",
+  "source_time": "2026-12-11"
+ },
+ {
+  "ticker": "DIDIY",
+  "date": "2026-12-12",
+  "chg_pct": 9.09,
+  "text": "Málo likvidní ADR se odrazila od ročního minima spolu s plošným růstem čínských titulů v USA, kde index Nasdaq Golden Dragon přidal 2,9 % po závěrech Centrální hospodářské konference zaměřených na domácí poptávku a zaměstnanost, přičemž titul předtím oslabil po snížení ratingu od JPMorgan z 1. prosince na Neutral s cílovou cenou 4 USD.",
+  "source": "China Daily",
+  "source_time": "2026-12-11"
+ },
+ {
+  "ticker": "GRAB",
+  "date": "2026-12-12",
+  "chg_pct": 2.58,
+  "text": "Bez zjevné zprávy — akcie se u ročního minima 2,67 USD odrazila s celkovým zotavením amerického trhu, kdy index Nasdaq vzrostl o 1,07 % po čtvrtečním výprodeji technologických titulů, bez jakéhokoli firemního oznámení k tomuto pohybu.",
+  "source": null,
+  "source_time": null
+ },
+ {
+  "ticker": "JD",
+  "date": "2026-12-12",
+  "chg_pct": 3.33,
+  "text": "Akcie rostla s plošným růstem čínských titulů v USA, kde index Nasdaq Golden Dragon přidal 2,9 % po závěrech Centrální hospodářské konference z 10. prosince, která pro rok 2027 staví na první místo rozšiřování domácí poptávky, příjmy domácností a zaměstnanost, tedy témata přímo relevantní pro spotřebitelský e-commerce.",
+  "source": "China Daily",
+  "source_time": "2026-12-11"
+ },
+ {
+  "ticker": "KWEB",
+  "date": "2026-12-12",
+  "chg_pct": 3.04,
+  "text": "ETF čínského internetu zpevnilo s plošným růstem čínských titulů v USA, kde index Nasdaq Golden Dragon přidal 2,9 % po závěrech Centrální hospodářské konference z 10. prosince prioritizujících domácí poptávku, příjmy domácností a zaměstnanost pro rok 2027.",
+  "source": "China Daily",
+  "source_time": "2026-12-11"
+ },
+ {
+  "ticker": "NU",
+  "date": "2026-12-12",
+  "chg_pct": 3.31,
+  "text": "Bez zjevné zprávy — akcie se odrazila po čtvrtečním poklesu v rámci obnovené chuti k riziku na zotavujícím se americkém trhu, na pozadí 8. prosince schváleného programu zpětného odkupu akcií za 2 mld. USD s platností od 9. prosince 2026.",
+  "source": null,
+  "source_time": null
+ },
+ {
+  "ticker": "WIX",
+  "date": "2026-12-12",
+  "chg_pct": 6.65,
+  "text": "Bez zjevné zprávy — odraz výrazně oslabeného softwarového titulu na uzavírací ceně 65,94 USD po čtvrtečním výprodeji technologií, kdy Nasdaq vzrostl o 1,07 %, s doznívající reakcí na vystoupení firmy na investorské konferenci Nasdaqu v Londýně z 9. prosince, kde Wix otevřel Studio Two nástrojům třetích stran a uvedl ARR platformy Base44 blízko 250 mil. USD.",
+  "source": null,
+  "source_time": null
+ },
+ {
+  "ticker": "WIZZ",
+  "date": "2026-12-12",
+  "chg_pct": 3.38,
+  "text": "Akcie aerolinky v Londýně zpevnila spolu s ostatními evropskými přepravci, protože ropa Brent spadla o 6 % na 84,77 USD za barel, nejníže od srpna, poté co Sněmovna reprezentantů USA poměrem 213:208 schválila omezení americké účasti ve válce s Íránem a izraelským premiérem se místo Benjamina Netanjahua stal Gadi Eisenkot.",
+  "source": "Reuters",
+  "source_time": "2026-12-11"
  }
 ]

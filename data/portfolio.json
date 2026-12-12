@@ -270,27 +270,27 @@
  "breakdown_hist": [
   [
    "Nerealizovaný P/L (hist.)",
-   -203173
+   -233935
   ],
   [
    "Realizovaný P/L (hist.)",
-   803464
+   803300
   ],
   [
    "Ostatní (div./daně/úroky/popl.)",
-   90680
+   90681
   ],
   [
    "FX realizovaný",
-   -27698
+   -26839
   ],
   [
    "FX nerealizovaný",
-   -5222
+   -5213
   ],
   [
    "Aproximace metody",
-   -13760
+   -13809
   ]
  ],
  "fees": [
@@ -412,7 +412,7 @@
    "fee": -14.9,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.6764
+   "kurz_hist": 22.6761
   },
   {
    "date": "2023-03-20",
@@ -440,7 +440,7 @@
    "fee": -18.16,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.5402
+   "kurz_hist": 22.5401
   },
   {
    "date": "2023-06-12",
@@ -467,8 +467,8 @@
    "mult": 1,
    "fee": -14.95,
    "rpl": 1030.92,
-   "rplczk": 22595,
-   "kurz_hist": 22.589
+   "rplczk": 22331,
+   "kurz_hist": 22.546
   },
   {
    "date": "2023-06-28",
@@ -524,7 +524,7 @@
    "fee": -14.9,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.589
+   "kurz_hist": 22.546
   },
   {
    "date": "2023-08-08",
@@ -552,7 +552,7 @@
    "fee": -14.9,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.5147
+   "kurz_hist": 22.4946
   },
   {
    "date": "2023-08-14",
@@ -566,7 +566,7 @@
    "fee": -14.9,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.5147
+   "kurz_hist": 22.4946
   },
   {
    "date": "2023-08-17",
@@ -580,7 +580,7 @@
    "fee": -14.9,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.5147
+   "kurz_hist": 22.4946
   },
   {
    "date": "2023-08-25",
@@ -594,7 +594,7 @@
    "fee": -14.9,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.5147
+   "kurz_hist": 22.4946
   },
   {
    "date": "2023-09-12",
@@ -608,7 +608,7 @@
    "fee": -14.9,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 23.1102
+   "kurz_hist": 23.1067
   },
   {
    "date": "2023-11-03",
@@ -621,8 +621,8 @@
    "mult": 1,
    "fee": -14.92,
    "rpl": 95.25,
-   "rplczk": 4173,
-   "kurz_hist": 23.9954
+   "rplczk": 4079,
+   "kurz_hist": 23.9497
   },
   {
    "date": "2023-11-21",
@@ -636,7 +636,7 @@
    "fee": -16.9,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 26.5451
+   "kurz_hist": 26.4945
   },
   {
    "date": "2023-12-15",
@@ -650,7 +650,7 @@
    "fee": -14.9,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 23.1886
+   "kurz_hist": 23.1736
   },
   {
    "date": "2023-12-18",
@@ -663,8 +663,8 @@
    "mult": 1,
    "fee": -14.92,
    "rpl": 288.6,
-   "rplczk": 6295,
-   "kurz_hist": 23.1886
+   "rplczk": 6260,
+   "kurz_hist": 23.1736
   },
   {
    "date": "2024-01-04",
@@ -678,7 +678,7 @@
    "fee": -14.9,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 23.1886
+   "kurz_hist": 23.1736
   },
   {
    "date": "2024-01-22",
@@ -692,7 +692,7 @@
    "fee": -14.9,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 23.156
+   "kurz_hist": 23.1457
   },
   {
    "date": "2024-01-22",
@@ -733,8 +733,8 @@
    "mult": 1,
    "fee": -14.92,
    "rpl": 864.9,
-   "rplczk": 19418,
-   "kurz_hist": 22.589
+   "rplczk": 19322,
+   "kurz_hist": 22.546
   },
   {
    "date": "2024-02-08",
@@ -762,7 +762,7 @@
    "fee": -18.18,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.589
+   "kurz_hist": 22.546
   },
   {
    "date": "2024-02-23",
@@ -776,7 +776,7 @@
    "fee": -14.9,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 23.5222
+   "kurz_hist": 23.5144
   },
   {
    "date": "2024-02-26",
@@ -831,8 +831,8 @@
    "mult": 1,
    "fee": -14.92,
    "rpl": 246.3,
-   "rplczk": 3449,
-   "kurz_hist": 22.589
+   "rplczk": 3352,
+   "kurz_hist": 22.546
   },
   {
    "date": "2024-04-03",
@@ -846,7 +846,7 @@
    "fee": -16.9,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 24.9058
+   "kurz_hist": 24.8595
   },
   {
    "date": "2024-04-05",
@@ -888,7 +888,7 @@
    "fee": -16.9,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 25.6124
+   "kurz_hist": 25.6126
   },
   {
    "date": "2024-05-06",
@@ -930,7 +930,7 @@
    "fee": -16.9,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 25.1021
+   "kurz_hist": 25.1023
   },
   {
    "date": "2024-05-30",
@@ -986,7 +986,7 @@
    "fee": -1.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.9354
+   "kurz_hist": 22.9353
   },
   {
    "date": "2024-06-14",
@@ -1000,7 +1000,7 @@
    "fee": 0,
    "rpl": 0.0,
    "rplczk": -1959,
-   "kurz_hist": 24.4
+   "kurz_hist": 24.47
   },
   {
    "date": "2024-06-14",
@@ -1027,8 +1027,8 @@
    "mult": 1,
    "fee": -14.98,
    "rpl": 646.5,
-   "rplczk": 25833,
-   "kurz_hist": 26.5719
+   "rplczk": 25735,
+   "kurz_hist": 26.5213
   },
   {
    "date": "2024-07-23",
@@ -1125,8 +1125,8 @@
    "mult": 1,
    "fee": -1.03862,
    "rpl": 271.063965,
-   "rplczk": 5385,
-   "kurz_hist": 22.6188
+   "rplczk": 5384,
+   "kurz_hist": 22.6186
   },
   {
    "date": "2024-09-26",
@@ -1139,8 +1139,8 @@
    "mult": 1,
    "fee": -15.1,
    "rpl": 1713.56,
-   "rplczk": 37253,
-   "kurz_hist": 22.589
+   "rplczk": 37039,
+   "kurz_hist": 22.546
   },
   {
    "date": "2024-09-30",
@@ -1168,7 +1168,7 @@
    "fee": -4.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.6188
+   "kurz_hist": 22.6186
   },
   {
    "date": "2024-10-11",
@@ -1182,7 +1182,7 @@
    "fee": -1.0072,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.6188
+   "kurz_hist": 22.6186
   },
   {
    "date": "2024-10-11",
@@ -1196,7 +1196,7 @@
    "fee": -1.006,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.6188
+   "kurz_hist": 22.6186
   },
   {
    "date": "2024-10-15",
@@ -1210,7 +1210,7 @@
    "fee": -1.000288,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.6188
+   "kurz_hist": 22.6186
   },
   {
    "date": "2024-10-17",
@@ -1224,7 +1224,7 @@
    "fee": -1.00252,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 23.1072
+   "kurz_hist": 23.1071
   },
   {
    "date": "2024-10-30",
@@ -1308,7 +1308,7 @@
    "fee": -1.0036,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 23.9237
+   "kurz_hist": 23.9236
   },
   {
    "date": "2024-11-12",
@@ -1321,8 +1321,8 @@
    "mult": 1,
    "fee": -16.9,
    "rpl": -23.25,
-   "rplczk": 1299,
-   "kurz_hist": 24.4
+   "rplczk": 1303,
+   "kurz_hist": 24.47
   },
   {
    "date": "2024-11-13",
@@ -1363,8 +1363,8 @@
    "mult": 1,
    "fee": -15.0,
    "rpl": -1082.15,
-   "rplczk": -25943,
-   "kurz_hist": 22.589
+   "rplczk": -25972,
+   "kurz_hist": 22.546
   },
   {
    "date": "2024-11-19",
@@ -1377,8 +1377,8 @@
    "mult": 1,
    "fee": -1.060336958,
    "rpl": 520.042463,
-   "rplczk": 11769,
-   "kurz_hist": 22.5897
+   "rplczk": 11709,
+   "kurz_hist": 22.5467
   },
   {
    "date": "2024-11-20",
@@ -1406,7 +1406,7 @@
    "fee": -1.0072,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 23.4968
+   "kurz_hist": 23.4807
   },
   {
    "date": "2024-11-22",
@@ -1434,7 +1434,7 @@
    "fee": -3.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 25.2547
+   "kurz_hist": 25.2548
   },
   {
    "date": "2024-12-02",
@@ -1461,8 +1461,8 @@
    "mult": 1,
    "fee": -3.0,
    "rpl": 876.0,
-   "rplczk": 18771,
-   "kurz_hist": 24.4
+   "rplczk": 19058,
+   "kurz_hist": 24.47
   },
   {
    "date": "2024-12-09",
@@ -1475,8 +1475,8 @@
    "mult": 1,
    "fee": -4.0,
    "rpl": -156.0,
-   "rplczk": -5821,
-   "kurz_hist": 22.589
+   "rplczk": -5983,
+   "kurz_hist": 22.546
   },
   {
    "date": "2024-12-10",
@@ -1490,7 +1490,7 @@
    "fee": -1.0144,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.5891
+   "kurz_hist": 22.5461
   },
   {
    "date": "2024-12-12",
@@ -1503,8 +1503,8 @@
    "mult": 1,
    "fee": -14.97,
    "rpl": 359.97,
-   "rplczk": 7581,
-   "kurz_hist": 22.589
+   "rplczk": 7508,
+   "kurz_hist": 22.546
   },
   {
    "date": "2024-12-24",
@@ -1518,7 +1518,7 @@
    "fee": -1.0096,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.8705
+   "kurz_hist": 22.8623
   },
   {
    "date": "2024-12-27",
@@ -1532,7 +1532,7 @@
    "fee": -49.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 2.1208
+   "kurz_hist": 2.1269
   },
   {
    "date": "2025-01-03",
@@ -1546,7 +1546,7 @@
    "fee": -4.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 24.4558
+   "kurz_hist": 24.4555
   },
   {
    "date": "2025-01-03",
@@ -1560,7 +1560,7 @@
    "fee": -4.000451338,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 24.4558
+   "kurz_hist": 24.4555
   },
   {
    "date": "2025-01-06",
@@ -1616,7 +1616,7 @@
    "fee": -4.000446343,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 24.4526
+   "kurz_hist": 24.4525
   },
   {
    "date": "2025-02-04",
@@ -1630,7 +1630,7 @@
    "fee": -14.9,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.589
+   "kurz_hist": 22.546
   },
   {
    "date": "2025-02-05",
@@ -1644,7 +1644,7 @@
    "fee": -1.0014,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 24.1244
+   "kurz_hist": 24.1239
   },
   {
    "date": "2025-02-13",
@@ -1658,7 +1658,7 @@
    "fee": -16.9,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 24.6736
+   "kurz_hist": 24.6414
   },
   {
    "date": "2025-02-21",
@@ -1671,8 +1671,8 @@
    "mult": 1,
    "fee": -1.1203192,
    "rpl": 1877.079681,
-   "rplczk": 41322,
-   "kurz_hist": 22.6177
+   "rplczk": 41147,
+   "kurz_hist": 22.5747
   },
   {
    "date": "2025-02-21",
@@ -1686,7 +1686,7 @@
    "fee": -1.0092,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.6177
+   "kurz_hist": 22.5746
   },
   {
    "date": "2025-02-26",
@@ -1713,8 +1713,8 @@
    "mult": 1,
    "fee": -17.72,
    "rpl": 1060.25,
-   "rplczk": 23950,
-   "kurz_hist": 22.589
+   "rplczk": 23904,
+   "kurz_hist": 22.546
   },
   {
    "date": "2025-03-03",
@@ -1728,7 +1728,7 @@
    "fee": -1.00056,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.9623
+   "kurz_hist": 22.9443
   },
   {
    "date": "2025-03-03",
@@ -1741,8 +1741,8 @@
    "mult": 1,
    "fee": -4.0,
    "rpl": 93.241678,
-   "rplczk": -1716,
-   "kurz_hist": 22.9623
+   "rplczk": -1787,
+   "kurz_hist": 22.9443
   },
   {
    "date": "2025-03-03",
@@ -1756,7 +1756,7 @@
    "fee": -4.000445165,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.9616
+   "kurz_hist": 22.9435
   },
   {
    "date": "2025-03-04",
@@ -1770,7 +1770,7 @@
    "fee": -1.000414,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.9618
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-03-04",
@@ -1783,8 +1783,8 @@
    "mult": 1,
    "fee": -1.1396125,
    "rpl": 185.353187,
-   "rplczk": 2299,
-   "kurz_hist": 22.9618
+   "rplczk": 2288,
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-03-10",
@@ -1797,8 +1797,8 @@
    "mult": 1,
    "fee": -2.660416,
    "rpl": 234.869584,
-   "rplczk": 5544,
-   "kurz_hist": 22.9618
+   "rplczk": 5498,
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-03-11",
@@ -1812,7 +1812,7 @@
    "fee": -1.2615,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.9618
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-03-13",
@@ -1826,7 +1826,7 @@
    "fee": -1.007,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.9618
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-03-19",
@@ -1839,8 +1839,8 @@
    "mult": 1,
    "fee": -1.083915912,
    "rpl": 864.883216,
-   "rplczk": 20843,
-   "kurz_hist": 22.9618
+   "rplczk": 20792,
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-03-20",
@@ -1854,7 +1854,7 @@
    "fee": -49.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 2.2694
+   "kurz_hist": 2.2676
   },
   {
    "date": "2025-03-20",
@@ -1867,8 +1867,8 @@
    "mult": 1,
    "fee": -4.0,
    "rpl": 922.269998,
-   "rplczk": 16973,
-   "kurz_hist": 22.9618
+   "rplczk": 16902,
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-03-20",
@@ -1881,8 +1881,8 @@
    "mult": 1,
    "fee": -4.0,
    "rpl": -212.719337,
-   "rplczk": -6653,
-   "kurz_hist": 22.9618
+   "rplczk": -6718,
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-03-21",
@@ -1896,7 +1896,7 @@
    "fee": -4.000368,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.9618
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-04-08",
@@ -1910,7 +1910,7 @@
    "fee": -1.00092,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.9618
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-04-16",
@@ -1924,7 +1924,7 @@
    "fee": -3.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 24.9613
+   "kurz_hist": 24.9691
   },
   {
    "date": "2025-04-16",
@@ -1938,7 +1938,7 @@
    "fee": -1.000023,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.9618
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-04-16",
@@ -1952,7 +1952,7 @@
    "fee": -1.0069,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.9618
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-04-16",
@@ -1966,7 +1966,7 @@
    "fee": -7.43,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.589
+   "kurz_hist": 22.546
   },
   {
    "date": "2025-04-25",
@@ -1979,8 +1979,8 @@
    "mult": 1,
    "fee": -1.15048525,
    "rpl": 454.099492,
-   "rplczk": 10476,
-   "kurz_hist": 22.9618
+   "rplczk": 10468,
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-04-25",
@@ -1994,7 +1994,7 @@
    "fee": -1.000525,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.9618
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-05-21",
@@ -2007,8 +2007,8 @@
    "mult": 1,
    "fee": -1.01855,
    "rpl": 995.57945,
-   "rplczk": 22497,
-   "kurz_hist": 22.9618
+   "rplczk": 22410,
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-05-22",
@@ -2022,7 +2022,7 @@
    "fee": -1.001288,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.9618
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-05-22",
@@ -2036,7 +2036,7 @@
    "fee": -4.133168,
    "rpl": 7.866464,
    "rplczk": 367,
-   "kurz_hist": 22.9618
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-06-30",
@@ -2049,8 +2049,8 @@
    "mult": 1,
    "fee": -1.01272,
    "rpl": 2508.18496,
-   "rplczk": 52649,
-   "kurz_hist": 22.9618
+   "rplczk": 52527,
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-07-07",
@@ -2064,7 +2064,7 @@
    "fee": -1.00066,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.9618
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-07-10",
@@ -2078,7 +2078,7 @@
    "fee": -1.00162,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.9618
+   "kurz_hist": 22.9437
   },
   {
    "date": "2025-07-11",
@@ -2092,7 +2092,7 @@
    "fee": -3.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 31.0921
+   "kurz_hist": 31.0678
   },
   {
    "date": "2025-07-24",
@@ -2105,8 +2105,8 @@
    "mult": 1,
    "fee": -6.4,
    "rpl": 179.7,
-   "rplczk": 3908,
-   "kurz_hist": 22.589
+   "rplczk": 3887,
+   "kurz_hist": 22.546
   },
   {
    "date": "2025-07-24",
@@ -2119,8 +2119,8 @@
    "mult": 1,
    "fee": -16.89,
    "rpl": 272.48,
-   "rplczk": 5880,
-   "kurz_hist": 22.589
+   "rplczk": 5840,
+   "kurz_hist": 22.546
   },
   {
    "date": "2025-07-25",
@@ -2134,7 +2134,7 @@
    "fee": -1.004725,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.4717
+   "kurz_hist": 22.4645
   },
   {
    "date": "2025-07-29",
@@ -2147,8 +2147,8 @@
    "mult": 1,
    "fee": -1.29825,
    "rpl": 3054.22525,
-   "rplczk": 67994,
-   "kurz_hist": 22.589
+   "rplczk": 67792,
+   "kurz_hist": 22.546
   },
   {
    "date": "2025-07-30",
@@ -2161,8 +2161,8 @@
    "mult": 1,
    "fee": -1.297,
    "rpl": 986.3601,
-   "rplczk": 20178,
-   "kurz_hist": 22.589
+   "rplczk": 20059,
+   "kurz_hist": 22.546
   },
   {
    "date": "2025-08-06",
@@ -2176,7 +2176,7 @@
    "fee": -3.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 26.0996
+   "kurz_hist": 26.0538
   },
   {
    "date": "2025-08-12",
@@ -2190,7 +2190,7 @@
    "fee": -1.001053,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.589
+   "kurz_hist": 22.546
   },
   {
    "date": "2025-08-13",
@@ -2203,8 +2203,8 @@
    "mult": 1,
    "fee": -3.0,
    "rpl": 954.0,
-   "rplczk": 22360,
-   "kurz_hist": 29.254
+   "rplczk": 22786,
+   "kurz_hist": 29.34
   },
   {
    "date": "2025-08-13",
@@ -2217,8 +2217,8 @@
    "mult": 1,
    "fee": -49.0,
    "rpl": -693.545455,
-   "rplczk": 2395,
-   "kurz_hist": 2.375
+   "rplczk": 2277,
+   "kurz_hist": 2.3705
   },
   {
    "date": "2025-08-13",
@@ -2231,8 +2231,8 @@
    "mult": 1,
    "fee": -1.0047,
    "rpl": 811.864326,
-   "rplczk": 16802,
-   "kurz_hist": 22.589
+   "rplczk": 16660,
+   "kurz_hist": 22.546
   },
   {
    "date": "2025-08-14",
@@ -2246,7 +2246,7 @@
    "fee": -1.7500945,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.589
+   "kurz_hist": 22.546
   },
   {
    "date": "2025-08-19",
@@ -2260,7 +2260,7 @@
    "fee": -1.12995,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 21.6506
+   "kurz_hist": 21.7135
   },
   {
    "date": "2025-09-11",
@@ -2273,8 +2273,8 @@
    "mult": 1,
    "fee": -2.0772,
    "rpl": 2604.0566,
-   "rplczk": 56145,
-   "kurz_hist": 22.589
+   "rplczk": 55909,
+   "kurz_hist": 22.546
   },
   {
    "date": "2025-09-11",
@@ -2287,8 +2287,8 @@
    "mult": 1,
    "fee": -1.007332,
    "rpl": 1744.141615,
-   "rplczk": 39554,
-   "kurz_hist": 22.6064
+   "rplczk": 39479,
+   "kurz_hist": 22.5634
   },
   {
    "date": "2025-09-15",
@@ -2302,7 +2302,7 @@
    "fee": -3.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 30.0549
+   "kurz_hist": 30.0653
   },
   {
    "date": "2025-09-16",
@@ -2315,8 +2315,8 @@
    "mult": 1,
    "fee": -1.0094,
    "rpl": 1572.391912,
-   "rplczk": 34726,
-   "kurz_hist": 22.6064
+   "rplczk": 34507,
+   "kurz_hist": 22.5634
   },
   {
    "date": "2025-09-16",
@@ -2329,8 +2329,8 @@
    "mult": 100,
    "fee": -1.05344,
    "rpl": 0.0,
-   "rplczk": 3662,
-   "kurz_hist": 22.6064
+   "rplczk": 3655,
+   "kurz_hist": 22.5634
   },
   {
    "date": "2025-09-16",
@@ -2343,8 +2343,8 @@
    "mult": 100,
    "fee": -1.40688,
    "rpl": 0.0,
-   "rplczk": 4386,
-   "kurz_hist": 22.6064
+   "rplczk": 4377,
+   "kurz_hist": 22.5634
   },
   {
    "date": "2025-09-18",
@@ -2358,7 +2358,7 @@
    "fee": -1.00088,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.6064
+   "kurz_hist": 22.5634
   },
   {
    "date": "2025-09-23",
@@ -2372,7 +2372,7 @@
    "fee": -3.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 26.6809
+   "kurz_hist": 26.6302
   },
   {
    "date": "2025-09-23",
@@ -2386,7 +2386,7 @@
    "fee": -3.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 26.6809
+   "kurz_hist": 26.6302
   },
   {
    "date": "2025-09-23",
@@ -2399,8 +2399,8 @@
    "mult": 1,
    "fee": -1.0141,
    "rpl": 1572.2323,
-   "rplczk": 30093,
-   "kurz_hist": 22.6064
+   "rplczk": 29846,
+   "kurz_hist": 22.5634
   },
   {
    "date": "2025-09-24",
@@ -2413,8 +2413,8 @@
    "mult": 1,
    "fee": -1.00658,
    "rpl": 2825.629874,
-   "rplczk": 56887,
-   "kurz_hist": 22.6064
+   "rplczk": 56652,
+   "kurz_hist": 22.5634
   },
   {
    "date": "2025-09-25",
@@ -2427,8 +2427,8 @@
    "mult": 100,
    "fee": -0.84688,
    "rpl": 0.0,
-   "rplczk": 4612,
-   "kurz_hist": 22.6064
+   "rplczk": 4603,
+   "kurz_hist": 22.5634
   },
   {
    "date": "2025-10-10",
@@ -2442,7 +2442,7 @@
    "fee": -1.00044,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.6064
+   "kurz_hist": 22.5634
   },
   {
    "date": "2025-10-10",
@@ -2456,7 +2456,7 @@
    "fee": -1.00165,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.6064
+   "kurz_hist": 22.5634
   },
   {
    "date": "2025-10-16",
@@ -2470,7 +2470,7 @@
    "fee": -3.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 28.0369
+   "kurz_hist": 28.0371
   },
   {
    "date": "2025-10-16",
@@ -2484,7 +2484,7 @@
    "fee": -1.000033,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.6064
+   "kurz_hist": 22.5634
   },
   {
    "date": "2025-10-17",
@@ -2498,7 +2498,7 @@
    "fee": 0.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.6064
+   "kurz_hist": 22.5634
   },
   {
    "date": "2025-10-17",
@@ -2525,8 +2525,8 @@
    "mult": 100,
    "fee": -1.04869,
    "rpl": 0.0,
-   "rplczk": 7754,
-   "kurz_hist": 22.6064
+   "rplczk": 7739,
+   "kurz_hist": 22.5634
   },
   {
    "date": "2025-10-17",
@@ -2554,7 +2554,7 @@
    "fee": -1.0011,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 21.6805
+   "kurz_hist": 21.661
   },
   {
    "date": "2025-10-27",
@@ -2568,7 +2568,7 @@
    "fee": -1.0011,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 21.6805
+   "kurz_hist": 21.661
   },
   {
    "date": "2025-10-27",
@@ -2582,7 +2582,7 @@
    "fee": -1.00088,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 21.6805
+   "kurz_hist": 21.661
   },
   {
    "date": "2025-10-28",
@@ -2707,8 +2707,8 @@
    "mult": 1,
    "fee": -3.0,
    "rpl": 519.6,
-   "rplczk": 5073,
-   "kurz_hist": 24.4
+   "rplczk": 5520,
+   "kurz_hist": 24.47
   },
   {
    "date": "2025-11-04",
@@ -2750,7 +2750,7 @@
    "fee": -3.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 24.3965
+   "kurz_hist": 24.4614
   },
   {
    "date": "2025-11-06",
@@ -2862,7 +2862,7 @@
    "fee": -49.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 2.3491
+   "kurz_hist": 2.3454
   },
   {
    "date": "2025-11-11",
@@ -2875,8 +2875,8 @@
    "mult": 1,
    "fee": -1.0376,
    "rpl": 346.5507,
-   "rplczk": -3275,
-   "kurz_hist": 21.2361
+   "rplczk": -3263,
+   "kurz_hist": 21.234
   },
   {
    "date": "2025-11-11",
@@ -2932,7 +2932,7 @@
    "fee": 0.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 21.4235
+   "kurz_hist": 21.4157
   },
   {
    "date": "2025-11-14",
@@ -3183,8 +3183,8 @@
    "mult": 1,
    "fee": -9.03,
    "rpl": -162.45,
-   "rplczk": -7264,
-   "kurz_hist": 24.4
+   "rplczk": -7090,
+   "kurz_hist": 24.47
   },
   {
    "date": "2025-11-27",
@@ -3520,7 +3520,7 @@
    "fee": -1.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 20.6244
+   "kurz_hist": 20.6238
   },
   {
    "date": "2025-12-24",
@@ -3561,7 +3561,7 @@
    "mult": 1,
    "fee": -2.583,
    "rpl": -1000.583128,
-   "rplczk": -35009,
+   "rplczk": -34698,
    "kurz_hist": 20.5919
   },
   {
@@ -3589,7 +3589,7 @@
    "mult": 1,
    "fee": -1.01992,
    "rpl": -1693.374505,
-   "rplczk": -56060,
+   "rplczk": -55879,
    "kurz_hist": 20.5919
   },
   {
@@ -3617,7 +3617,7 @@
    "mult": 1,
    "fee": -1.0249,
    "rpl": -563.82944,
-   "rplczk": -23599,
+   "rplczk": -23419,
    "kurz_hist": 20.5919
   },
   {
@@ -3645,7 +3645,7 @@
    "mult": 1,
    "fee": -1.00664,
    "rpl": -846.80752,
-   "rplczk": -23218,
+   "rplczk": -23114,
    "kurz_hist": 20.5919
   },
   {
@@ -3673,7 +3673,7 @@
    "mult": 1,
    "fee": -1.02988,
    "rpl": -1293.957329,
-   "rplczk": -45714,
+   "rplczk": -45543,
    "kurz_hist": 20.5919
   },
   {
@@ -3743,7 +3743,7 @@
    "mult": 1,
    "fee": -49.0,
    "rpl": -10408.254543,
-   "rplczk": -23080,
+   "rplczk": -23121,
    "kurz_hist": 2.2468
   },
   {
@@ -4080,7 +4080,7 @@
    "fee": -2.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 20.7511
+   "kurz_hist": 20.751
   },
   {
    "date": "2026-01-20",
@@ -4136,7 +4136,7 @@
    "fee": -3.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 24.2824
+   "kurz_hist": 24.2825
   },
   {
    "date": "2026-01-23",
@@ -4373,8 +4373,8 @@
    "mult": 1,
    "fee": -3.0,
    "rpl": -164.0,
-   "rplczk": -3473,
-   "kurz_hist": 24.4
+   "rplczk": -3257,
+   "kurz_hist": 24.47
   },
   {
    "date": "2026-02-02",
@@ -4401,7 +4401,7 @@
    "mult": 1,
    "fee": -2.5975,
    "rpl": 3389.3739,
-   "rplczk": 47993,
+   "rplczk": 48013,
    "kurz_hist": 20.3098
   },
   {
@@ -4471,8 +4471,8 @@
    "mult": 1,
    "fee": -14.43,
    "rpl": 1416.63,
-   "rplczk": 34767,
-   "kurz_hist": 24.8151
+   "rplczk": 35362,
+   "kurz_hist": 24.8863
   },
   {
    "date": "2026-02-04",
@@ -4528,7 +4528,7 @@
    "fee": -8.89,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 25.6601
+   "kurz_hist": 25.6881
   },
   {
    "date": "2026-02-06",
@@ -4584,7 +4584,7 @@
    "fee": -12.2,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 21.1473
+   "kurz_hist": 21.208
   },
   {
    "date": "2026-02-09",
@@ -4807,8 +4807,8 @@
    "mult": 1,
    "fee": -92.632125,
    "rpl": -305.36367,
-   "rplczk": 1713,
-   "kurz_hist": 2.6485
+   "rplczk": 2095,
+   "kurz_hist": 2.6561
   },
   {
    "date": "2026-02-24",
@@ -4934,7 +4934,7 @@
    "fee": 0.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 20.7999
+   "kurz_hist": 20.8239
   },
   {
    "date": "2026-03-04",
@@ -5157,8 +5157,8 @@
    "mult": 1,
    "fee": -2.078,
    "rpl": 661.922,
-   "rplczk": 26782,
-   "kurz_hist": 22.589
+   "rplczk": 26532,
+   "kurz_hist": 22.546
   },
   {
    "date": "2026-03-18",
@@ -5340,7 +5340,7 @@
    "fee": -1.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.3978
+   "kurz_hist": 22.3703
   },
   {
    "date": "2026-03-30",
@@ -5354,7 +5354,7 @@
    "fee": -2.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.3978
+   "kurz_hist": 22.3703
   },
   {
    "date": "2026-03-30",
@@ -5662,7 +5662,7 @@
    "fee": -1.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 20.7315
+   "kurz_hist": 20.7909
   },
   {
    "date": "2026-04-20",
@@ -5689,8 +5689,8 @@
    "mult": 1,
    "fee": -2.1991692,
    "rpl": 777.800831,
-   "rplczk": 18640,
-   "kurz_hist": 22.589
+   "rplczk": 18527,
+   "kurz_hist": 22.546
   },
   {
    "date": "2026-04-21",
@@ -5900,7 +5900,7 @@
    "fee": -7.5045,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.589
+   "kurz_hist": 22.546
   },
   {
    "date": "2026-05-05",
@@ -6054,7 +6054,7 @@
    "fee": -10.2,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 21.2368
+   "kurz_hist": 21.2366
   },
   {
    "date": "2026-05-15",
@@ -6166,7 +6166,7 @@
    "fee": -12.43,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 21.1575
+   "kurz_hist": 21.1583
   },
   {
    "date": "2026-06-26",
@@ -6179,8 +6179,8 @@
    "mult": 1,
    "fee": -3.0,
    "rpl": 146.25,
-   "rplczk": 3730,
-   "kurz_hist": 24.4
+   "rplczk": 3762,
+   "kurz_hist": 24.47
   },
   {
    "date": "2026-07-10",
@@ -6263,8 +6263,8 @@
    "mult": 1,
    "fee": -3.0,
    "rpl": -265.0,
-   "rplczk": -13200,
-   "kurz_hist": 24.4
+   "rplczk": -12749,
+   "kurz_hist": 24.47
   },
   {
    "date": "2026-07-15",
@@ -6278,7 +6278,7 @@
    "fee": -3.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 24.4
+   "kurz_hist": 24.47
   },
   {
    "date": "2026-07-15",
@@ -6291,8 +6291,8 @@
    "mult": 1,
    "fee": -11.28,
    "rpl": 724.0,
-   "rplczk": 45207,
-   "kurz_hist": 26.5753
+   "rplczk": 44925,
+   "kurz_hist": 26.5247
   },
   {
    "date": "2026-07-15",
@@ -6767,8 +6767,8 @@
    "mult": 1,
    "fee": -1.08,
    "rpl": 1086.88,
-   "rplczk": 24593,
-   "kurz_hist": 22.589
+   "rplczk": 24546,
+   "kurz_hist": 22.546
   },
   {
    "date": "2026-08-26",
@@ -6781,8 +6781,8 @@
    "mult": 1,
    "fee": -1.15,
    "rpl": 220.49,
-   "rplczk": 19986,
-   "kurz_hist": 22.589
+   "rplczk": 19720,
+   "kurz_hist": 22.546
   },
   {
    "date": "2026-08-26",
@@ -6796,7 +6796,7 @@
    "fee": -1.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.589
+   "kurz_hist": 22.546
   },
   {
    "date": "2026-08-26",
@@ -6810,7 +6810,7 @@
    "fee": -1.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 22.589
+   "kurz_hist": 22.546
   },
   {
    "date": "2026-09-03",
@@ -6824,7 +6824,7 @@
    "fee": -1.0,
    "rpl": 0.0,
    "rplczk": 0,
-   "kurz_hist": 21.9257
+   "kurz_hist": 21.9253
   },
   {
    "date": "2026-09-14",
@@ -6837,8 +6837,8 @@
    "mult": 1,
    "fee": -1.12,
    "rpl": 686.47,
-   "rplczk": 15555,
-   "kurz_hist": 22.589
+   "rplczk": 15525,
+   "kurz_hist": 22.546
   },
   {
    "date": "2026-09-17",
@@ -6852,7 +6852,7 @@
    "fee": -2.25,
    "rpl": 0,
    "rplczk": 0,
-   "kurz_hist": 22.589
+   "kurz_hist": 22.546
   },
   {
    "date": "2026-11-06",
@@ -6865,8 +6865,8 @@
    "mult": 1,
    "fee": -3.0,
    "rpl": -588.93,
-   "rplczk": -22121,
-   "kurz_hist": 24.4
+   "rplczk": -21809,
+   "kurz_hist": 24.47
   },
   {
    "date": "2026-11-06",
@@ -6879,8 +6879,8 @@
    "mult": 1,
    "fee": -3.0,
    "rpl": -369.75,
-   "rplczk": -9858,
-   "kurz_hist": 29.254
+   "rplczk": -9606,
+   "kurz_hist": 29.34
   },
   {
    "date": "2026-11-09",
@@ -6894,7 +6894,7 @@
    "fee": -1.0,
    "rpl": 0,
    "rplczk": 0,
-   "kurz_hist": 21.9316
+   "kurz_hist": 21.9778
   },
   {
    "date": "2026-11-09",
@@ -6908,7 +6908,7 @@
    "fee": -4000,
    "rpl": 0,
    "rplczk": 0,
-   "kurz_hist": 0.0161
+   "kurz_hist": 0.0162
   },
   {
    "date": "2026-11-10",
@@ -6922,7 +6922,7 @@
    "fee": -11.52,
    "rpl": 0,
    "rplczk": 0,
-   "kurz_hist": 26.5626
+   "kurz_hist": 26.512
   },
   {
    "date": "2026-11-27",
@@ -6935,8 +6935,8 @@
    "mult": 1,
    "fee": -1.07,
    "rpl": 528.99,
-   "rplczk": 11932,
-   "kurz_hist": 22.589
+   "rplczk": 11910,
+   "kurz_hist": 22.546
   }
  ],
  "others": [
@@ -6965,7 +6965,7 @@
    "desc": "",
    "ccy": "USD",
    "amt": 14.9,
-   "czk": 337
+   "czk": 336
   },
   {
    "date": "2022-04-22",
@@ -7028,7 +7028,7 @@
    "desc": "",
    "ccy": "USD",
    "amt": -1.45,
-   "czk": -39
+   "czk": -38
   },
   {
    "date": "2022-08-22",
@@ -7082,7 +7082,7 @@
    "desc": "VANGUARD TOTAL STOCK MKT ETF - US9229087690",
    "ccy": "USD",
    "amt": 7.96,
-   "czk": 180
+   "czk": 179
   },
   {
    "date": "2022-09-30",
@@ -7235,7 +7235,7 @@
    "desc": "",
    "ccy": "USD",
    "amt": -1.44,
-   "czk": -33
+   "czk": -32
   },
   {
    "date": "2023-03-02",
@@ -7262,7 +7262,7 @@
    "desc": "",
    "ccy": "USD",
    "amt": -1.44,
-   "czk": -33
+   "czk": -32
   },
   {
    "date": "2023-03-28",
@@ -7280,7 +7280,7 @@
    "desc": "VANGUARD TOTAL STOCK MKT ETF - US9229087690",
    "ccy": "USD",
    "amt": 7.86,
-   "czk": 178
+   "czk": 177
   },
   {
    "date": "2023-04-04",
@@ -7379,7 +7379,7 @@
    "desc": "",
    "ccy": "USD",
    "amt": -2.15,
-   "czk": -49
+   "czk": -48
   },
   {
    "date": "2023-06-28",
@@ -7397,7 +7397,7 @@
    "desc": "VANGUARD TOTAL STOCK MKT ETF - US9229087690",
    "ccy": "USD",
    "amt": 8.27,
-   "czk": 187
+   "czk": 186
   },
   {
    "date": "2023-07-03",
@@ -7586,7 +7586,7 @@
    "desc": "AT&T - US00206R1023",
    "ccy": "USD",
    "amt": 41.63,
-   "czk": 940
+   "czk": 939
   },
   {
    "date": "2023-11-01",
@@ -7604,7 +7604,7 @@
    "desc": "CVS - US1266501006",
    "ccy": "USD",
    "amt": 30.25,
-   "czk": 726
+   "czk": 724
   },
   {
    "date": "2023-11-03",
@@ -7721,7 +7721,7 @@
    "desc": "Alibaba Grp Sp ADS - US01609W1027",
    "ccy": "USD",
    "amt": 40.0,
-   "czk": 928
+   "czk": 927
   },
   {
    "date": "2024-01-22",
@@ -7784,7 +7784,7 @@
    "desc": "AT&T - US00206R1023",
    "ccy": "USD",
    "amt": 41.63,
-   "czk": 940
+   "czk": 939
   },
   {
    "date": "2024-02-01",
@@ -7802,7 +7802,7 @@
    "desc": "CVS - US1266501006",
    "ccy": "USD",
    "amt": 33.25,
-   "czk": 751
+   "czk": 750
   },
   {
    "date": "2024-02-05",
@@ -7964,7 +7964,7 @@
    "desc": "AT&T - US00206R1023",
    "ccy": "USD",
    "amt": 41.63,
-   "czk": 940
+   "czk": 939
   },
   {
    "date": "2024-05-01",
@@ -7982,7 +7982,7 @@
    "desc": "CVS - US1266501006",
    "ccy": "USD",
    "amt": 43.23,
-   "czk": 1149
+   "czk": 1147
   },
   {
    "date": "2024-05-02",
@@ -8099,7 +8099,7 @@
    "desc": "VOLKSWAGEN - DE0007664039 - 26,375%",
    "ccy": "EUR",
    "amt": -43.01,
-   "czk": -1049
+   "czk": -1052
   },
   {
    "date": "2024-06-04",
@@ -8108,7 +8108,7 @@
    "desc": "VOLKSWAGEN - DE0007664039",
    "ccy": "EUR",
    "amt": 163.08,
-   "czk": 3979
+   "czk": 3991
   },
   {
    "date": "2024-06-04",
@@ -8144,7 +8144,7 @@
    "desc": "",
    "ccy": "USD",
    "amt": -3.9,
-   "czk": -104
+   "czk": -103
   },
   {
    "date": "2024-07-03",
@@ -8162,7 +8162,7 @@
    "desc": "Alibaba Grp Sp ADS - US01609W1027",
    "ccy": "USD",
    "amt": 42.9,
-   "czk": 1140
+   "czk": 1138
   },
   {
    "date": "2024-07-12",
@@ -8171,7 +8171,7 @@
    "desc": "Alibaba Grp Sp ADS - US01609W1027",
    "ccy": "USD",
    "amt": -1.3,
-   "czk": -35
+   "czk": -34
   },
   {
    "date": "2024-07-12",
@@ -8180,7 +8180,7 @@
    "desc": "Alibaba Grp Sp ADS - US01609W1027",
    "ccy": "USD",
    "amt": 65.0,
-   "czk": 1727
+   "czk": 1724
   },
   {
    "date": "2024-07-22",
@@ -8252,7 +8252,7 @@
    "desc": "AT&T - US00206R1023 - 14,9892%",
    "ccy": "USD",
    "amt": -6.24,
-   "czk": -166
+   "czk": -165
   },
   {
    "date": "2024-08-01",
@@ -8261,7 +8261,7 @@
    "desc": "AT&T - US00206R1023",
    "ccy": "USD",
    "amt": 41.63,
-   "czk": 1106
+   "czk": 1104
   },
   {
    "date": "2024-08-01",
@@ -8279,7 +8279,7 @@
    "desc": "CVS - US1266501006",
    "ccy": "USD",
    "amt": 43.23,
-   "czk": 1149
+   "czk": 1147
   },
   {
    "date": "2024-08-02",
@@ -8315,7 +8315,7 @@
    "desc": "BYDDY(US05606L1008) Cash Dividend USD 0.870454 per Share (Ordinary Div",
    "ccy": "USD",
    "amt": 34.82,
-   "czk": 787
+   "czk": 785
   },
   {
    "date": "2024-08-13",
@@ -8576,7 +8576,7 @@
    "desc": "CVS - US1266501006",
    "ccy": "USD",
    "amt": 43.23,
-   "czk": 977
+   "czk": 975
   },
   {
    "date": "2024-11-04",
@@ -8756,7 +8756,7 @@
    "desc": "HAL(US4062161017) Cash Dividend USD 0.17 per Share (Ordinary Dividend)",
    "ccy": "USD",
    "amt": 23.8,
-   "czk": 538
+   "czk": 537
   },
   {
    "date": "2024-12-26",
@@ -8837,7 +8837,7 @@
    "desc": "CVS(US1266501006) Cash Dividend USD 0.665 per Share (Ordinary Dividend",
    "ccy": "USD",
    "amt": 49.88,
-   "czk": 1127
+   "czk": 1125
   },
   {
    "date": "2025-02-03",
@@ -8891,7 +8891,7 @@
    "desc": "ASML(USN070592100) Cash Dividend USD 1.570464 per Share (Ordinary Divi",
    "ccy": "USD",
    "amt": 9.42,
-   "czk": 213
+   "czk": 212
   },
   {
    "date": "2025-02-19",
@@ -8954,7 +8954,7 @@
    "desc": "PFE(US7170811035) Cash Dividend USD 0.43 per Share (Ordinary Dividend)",
    "ccy": "USD",
    "amt": 64.5,
-   "czk": 1481
+   "czk": 1480
   },
   {
    "date": "2025-03-07",
@@ -8999,7 +8999,7 @@
    "desc": "MSFT(US5949181045) Cash Dividend USD 0.83 per Share (Ordinary Dividend",
    "ccy": "USD",
    "amt": 8.3,
-   "czk": 191
+   "czk": 190
   },
   {
    "date": "2025-03-13",
@@ -9107,7 +9107,7 @@
    "desc": "",
    "ccy": "USD",
    "amt": -2.86,
-   "czk": -65
+   "czk": -64
   },
   {
    "date": "2025-04-30",
@@ -9134,7 +9134,7 @@
    "desc": "CVS(US1266501006) Cash Dividend USD 0.665 per Share (Ordinary Dividend",
    "ccy": "USD",
    "amt": 49.88,
-   "czk": 1145
+   "czk": 1144
   },
   {
    "date": "2025-05-01",
@@ -9206,7 +9206,7 @@
    "desc": "EVO(SE0012673267) Cash Dividend EUR 2.80 per Share (Ordinary Dividend)",
    "ccy": "EUR",
    "amt": 196.0,
-   "czk": 4782
+   "czk": 4796
   },
   {
    "date": "2025-05-20",
@@ -9215,7 +9215,7 @@
    "desc": "EVO(SE0012673267) Cash Dividend EUR 2.80 per Share - SE Tax",
    "ccy": "EUR",
    "amt": -58.8,
-   "czk": -1435
+   "czk": -1439
   },
   {
    "date": "2025-05-21",
@@ -9224,7 +9224,7 @@
    "desc": "VOLKSWAGEN - DE0007664039 - 26,375%",
    "ccy": "EUR",
    "amt": -30.19,
-   "czk": -737
+   "czk": -739
   },
   {
    "date": "2025-05-21",
@@ -9233,7 +9233,7 @@
    "desc": "VOLKSWAGEN - DE0007664039",
    "ccy": "EUR",
    "amt": 114.48,
-   "czk": 2793
+   "czk": 2801
   },
   {
    "date": "2025-05-22",
@@ -9260,7 +9260,7 @@
    "desc": "P911(588392767) Cash Dividend EUR 1.49316331 per Share (Return of Capi",
    "ccy": "EUR",
    "amt": 149.32,
-   "czk": 3643
+   "czk": 3654
   },
   {
    "date": "2025-05-26",
@@ -9269,7 +9269,7 @@
    "desc": "P911(DE000PAG9113) Cash Dividend EUR 0.81683669 per Share (Ordinary Di",
    "ccy": "EUR",
    "amt": 81.68,
-   "czk": 1993
+   "czk": 1999
   },
   {
    "date": "2025-05-26",
@@ -9278,7 +9278,7 @@
    "desc": "P911(DE000PAG9113) Cash Dividend EUR 0.81683669 per Share - DE Tax",
    "ccy": "EUR",
    "amt": -21.54,
-   "czk": -526
+   "czk": -527
   },
   {
    "date": "2025-06-03",
@@ -9323,7 +9323,7 @@
    "desc": "MSFT(US5949181045) Cash Dividend USD 0.83 per Share (Ordinary Dividend",
    "ccy": "USD",
    "amt": 8.3,
-   "czk": 191
+   "czk": 190
   },
   {
    "date": "2025-06-12",
@@ -9341,7 +9341,7 @@
    "desc": "GOOG(US02079K1079) Cash Dividend USD 0.21 per Share (Ordinary Dividend",
    "ccy": "USD",
    "amt": 5.25,
-   "czk": 121
+   "czk": 120
   },
   {
    "date": "2025-06-16",
@@ -9368,7 +9368,7 @@
    "desc": "",
    "ccy": "USD",
    "amt": -3.08,
-   "czk": -70
+   "czk": -69
   },
   {
    "date": "2025-06-25",
@@ -9458,7 +9458,7 @@
    "desc": "BABA(US01609W1027) Cash Dividend USD 0.95 per Share (Bonus Dividend)",
    "ccy": "USD",
    "amt": 38.0,
-   "czk": 873
+   "czk": 872
   },
   {
    "date": "2025-07-23",
@@ -9485,7 +9485,7 @@
    "desc": "CVS(US1266501006) Cash Dividend USD 0.665 per Share (Ordinary Dividend",
    "ccy": "USD",
    "amt": 49.88,
-   "czk": 1127
+   "czk": 1125
   },
   {
    "date": "2025-08-01",
@@ -9593,7 +9593,7 @@
    "desc": "MSFT(US5949181045) Cash Dividend USD 0.83 per Share (Ordinary Dividend",
    "ccy": "USD",
    "amt": 8.3,
-   "czk": 188
+   "czk": 187
   },
   {
    "date": "2025-09-11",
@@ -9629,7 +9629,7 @@
    "desc": "HAL(US4062161017) Cash Dividend USD 0.17 per Share (Ordinary Dividend)",
    "ccy": "USD",
    "amt": 34.0,
-   "czk": 769
+   "czk": 767
   },
   {
    "date": "2025-09-24",
@@ -9755,7 +9755,7 @@
    "desc": "ASML(USN070592100) Cash Dividend USD 1.864032 per Share (Ordinary Divi",
    "ccy": "USD",
    "amt": 11.19,
-   "czk": 253
+   "czk": 252
   },
   {
    "date": "2025-11-06",
@@ -9827,7 +9827,7 @@
    "desc": "PYPL(US70450Y1038) Cash Dividend USD 0.14 per Share (Ordinary Dividend",
    "ccy": "USD",
    "amt": 25.2,
-   "czk": 569
+   "czk": 568
   },
   {
    "date": "2025-12-10",
@@ -9863,7 +9863,7 @@
    "desc": "MSFT(US5949181045) Cash Dividend USD 0.91 per Share (Ordinary Dividend",
    "ccy": "USD",
    "amt": 9.1,
-   "czk": 206
+   "czk": 205
   },
   {
    "date": "2025-12-11",
@@ -10088,7 +10088,7 @@
    "desc": "MSFT(US5949181045) Cash Dividend USD 0.91 per Share (Ordinary Dividend",
    "ccy": "USD",
    "amt": 9.1,
-   "czk": 206
+   "czk": 205
   },
   {
    "date": "2026-03-12",
@@ -10142,7 +10142,7 @@
    "desc": "PYPL(US70450Y1038) Cash Dividend USD 0.14 per Share (Ordinary Dividend",
    "ccy": "USD",
    "amt": 38.5,
-   "czk": 870
+   "czk": 868
   },
   {
    "date": "2026-03-25",
@@ -10151,7 +10151,7 @@
    "desc": "PYPL(US70450Y1038) Cash Dividend USD 0.14 per Share - US Tax",
    "ccy": "USD",
    "amt": -5.78,
-   "czk": -131
+   "czk": -130
   },
   {
    "date": "2026-03-25",
@@ -10169,7 +10169,7 @@
    "desc": "PayPal Holdings-WI - US70450Y1038",
    "ccy": "USD",
    "amt": 21.0,
-   "czk": 474
+   "czk": 473
   },
   {
    "date": "2026-03-31",
@@ -10178,7 +10178,7 @@
    "desc": "NOV(DK0062498333) Cash Dividend DKK 7.95 per Share (Ordinary Dividend)",
    "ccy": "DKK",
    "amt": 1033.5,
-   "czk": 3374
+   "czk": 3384
   },
   {
    "date": "2026-03-31",
@@ -10187,7 +10187,7 @@
    "desc": "NOV(DK0062498333) Cash Dividend DKK 7.95 per Share - DK Tax",
    "ccy": "DKK",
    "amt": -279.05,
-   "czk": -911
+   "czk": -914
   },
   {
    "date": "2026-04-02",
@@ -10205,7 +10205,7 @@
    "desc": "DIDIY(23292E108) ADR Fee USD 0.02 per Share",
    "ccy": "USD",
    "amt": -20.0,
-   "czk": -415
+   "czk": -416
   },
   {
    "date": "2026-04-17",
@@ -10241,7 +10241,7 @@
    "desc": "KSPI(US48581R2058) Cash Dividend USD 1.791359 per Share (Ordinary Divi",
    "ccy": "USD",
    "amt": 134.35,
-   "czk": 3035
+   "czk": 3029
   },
   {
    "date": "2026-04-29",
@@ -10259,7 +10259,7 @@
    "desc": "JD(US47215P1066) Cash Dividend USD 1.00 per Share (Ordinary Dividend)",
    "ccy": "USD",
    "amt": 200.0,
-   "czk": 4518
+   "czk": 4509
   },
   {
    "date": "2026-05-05",
@@ -10367,7 +10367,7 @@
    "desc": "KSPI(US48581R2058) Cash Dividend USD 1.74266 per Share (Ordinary Divid",
    "ccy": "USD",
    "amt": 130.7,
-   "czk": 2952
+   "czk": 2947
   },
   {
    "date": "2026-06-19",
@@ -10394,7 +10394,7 @@
    "desc": "VOW3(DE0007664039) Cash Dividend EUR 5.26 per Share (Ordinary Dividend",
    "ccy": "EUR",
    "amt": 189.36,
-   "czk": 4620
+   "czk": 4634
   },
   {
    "date": "2026-06-23",
@@ -10403,7 +10403,7 @@
    "desc": "VOW3(DE0007664039) Cash Dividend EUR 5.26 per Share - DE Tax",
    "ccy": "EUR",
    "amt": -49.94,
-   "czk": -1219
+   "czk": -1222
   },
   {
    "date": "2026-06-23",
@@ -10412,7 +10412,7 @@
    "desc": "VOLKSWAGEN - DE0007664039 - 26,375%",
    "ccy": "EUR",
    "amt": -24.97,
-   "czk": -620
+   "czk": -621
   },
   {
    "date": "2026-06-23",
@@ -10421,7 +10421,7 @@
    "desc": "VOLKSWAGEN - DE0007664039",
    "ccy": "EUR",
    "amt": 94.68,
-   "czk": 2349
+   "czk": 2356
   },
   {
    "date": "2026-06-25",
@@ -10430,7 +10430,7 @@
    "desc": "PYPL(US70450Y1038) Cash Dividend USD 0.14 per Share (Ordinary Dividend",
    "ccy": "USD",
    "amt": 38.5,
-   "czk": 870
+   "czk": 868
   },
   {
    "date": "2026-06-25",
@@ -10439,7 +10439,7 @@
    "desc": "PYPL(US70450Y1038) Cash Dividend USD 0.14 per Share - US Tax",
    "ccy": "USD",
    "amt": -5.78,
-   "czk": -131
+   "czk": -130
   },
   {
    "date": "2026-06-25",
@@ -10457,7 +10457,7 @@
    "desc": "PayPal Holdings-WI - US70450Y1038",
    "ccy": "USD",
    "amt": 21.0,
-   "czk": 474
+   "czk": 473
   },
   {
    "date": "2026-06-26",
@@ -10466,7 +10466,7 @@
    "desc": "P911(DE000PAG9113) Cash Dividend EUR 1.01 per Share (Ordinary Dividend",
    "ccy": "EUR",
    "amt": 101.0,
-   "czk": 2464
+   "czk": 2471
   },
   {
    "date": "2026-06-26",
@@ -10475,7 +10475,7 @@
    "desc": "P911(DE000PAG9113) Cash Dividend EUR 1.01 per Share - DE Tax",
    "ccy": "EUR",
    "amt": -26.64,
-   "czk": -650
+   "czk": -652
   },
   {
    "date": "2026-07-13",
@@ -10484,7 +10484,7 @@
    "desc": "BABA(01609W102) Cash Dividend USD 1.05 per Share (Ordinary Dividend)",
    "ccy": "USD",
    "amt": 84.0,
-   "czk": 1897
+   "czk": 1894
   },
   {
    "date": "2026-07-13",
@@ -10529,7 +10529,7 @@
    "desc": "ASML(USN070592100) Cash Dividend USD 2.137748 per Share (Ordinary Dividend)",
    "ccy": "USD",
    "amt": 12.82,
-   "czk": 290
+   "czk": 289
   },
   {
    "date": "2026-08-05",
@@ -10547,7 +10547,7 @@
    "desc": "NOV(DK0062498333) Cash Dividend DKK 3.75 per Share (Ordinary Dividend)",
    "ccy": "DKK",
    "amt": 487.5,
-   "czk": 1592
+   "czk": 1596
   },
   {
    "date": "2026-08-18",
@@ -10556,7 +10556,7 @@
    "desc": "NOV(DK0062498333) Cash Dividend DKK 3.75 per Share - DK Tax 27%",
    "ccy": "DKK",
    "amt": -131.63,
-   "czk": -430
+   "czk": -431
   },
   {
    "date": "2026-08-19",
@@ -10583,7 +10583,7 @@
    "desc": "BYDDY(05606L100) Cash Dividend USD 0.052349 per Share (Ordinary Dividend)",
    "ccy": "USD",
    "amt": 26.17,
-   "czk": 591
+   "czk": 590
   },
   {
    "date": "2026-08-20",
@@ -10646,7 +10646,7 @@
    "desc": "KSPI(US48581R2058) Cash Dividend USD 2.174385 per Share (Ordinary Dividend)",
    "ccy": "USD",
    "amt": 86.98,
-   "czk": 1965
+   "czk": 1961
   },
   {
    "date": "2026-09-17",
@@ -10682,7 +10682,7 @@
    "desc": "PayPal Holdings-WI - US70450Y1038",
    "ccy": "USD",
    "amt": 21.0,
-   "czk": 558
+   "czk": 557
   },
   {
    "date": "2026-09-25",
@@ -10700,7 +10700,7 @@
    "desc": "PYPL(US70450Y1038) Cash Dividend USD 0.14 per Share (Ordinary Dividend)",
    "ccy": "USD",
    "amt": 24.5,
-   "czk": 553
+   "czk": 552
   },
   {
    "date": "2026-09-25",
@@ -10754,7 +10754,7 @@
    "desc": "Poplatek - evidence CP",
    "ccy": "USD",
    "amt": -6.05,
-   "czk": -161
+   "czk": -160
   },
   {
    "date": "2026-11-03",
@@ -10772,7 +10772,7 @@
    "desc": "ASML(USN070592100) Cash Dividend USD 2.095824 per Share (Ordinary Dividend)",
    "ccy": "USD",
    "amt": 12.57,
-   "czk": 284
+   "czk": 283
   },
   {
    "date": "2026-11-04",
