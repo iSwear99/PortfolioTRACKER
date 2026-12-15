@@ -1,27 +1,27 @@
 {
  "4GLD": {
-  "px": 110.3,
+  "px": 110.62,
   "q": "4GLD",
   "exchange": "XETR"
  },
  "AMZN": {
-  "px": 253.26,
+  "px": 255.32,
   "q": "AMZN"
  },
  "ASML": {
-  "px": 1271.4399,
+  "px": 1290.63,
   "q": "ASML"
  },
  "AVGO": {
-  "px": 348.11,
+  "px": 351.86,
   "q": "AVGO"
  },
  "BABA": {
-  "px": 85.36,
+  "px": 84.15,
   "q": "BABA"
  },
  "BTC": {
-  "px": 45349.47,
+  "px": 44767.77,
   "q": "BTC/USD"
  },
  "BYDDY": {
@@ -29,7 +29,7 @@
   "q": "BYDDY"
  },
  "CSPX": {
-  "px": 759.92,
+  "px": 752.98,
   "q": "CSPX",
   "exchange": "LSE"
  },
@@ -38,94 +38,94 @@
   "q": "DIDIY"
  },
  "EEFT": {
-  "px": 68.73,
+  "px": 66.02,
   "q": "EEFT"
  },
  "EVO": {
-  "px": 887.2,
+  "px": 884.2,
   "q": "EVO",
   "exchange": "OMX"
  },
  "GRAB": {
-  "px": 2.805,
+  "px": 2.75,
   "q": "GRAB"
  },
  "JD": {
-  "px": 26.795,
+  "px": 26.755,
   "q": "JD"
  },
  "KSPI": {
-  "px": 84.92,
+  "px": 84.24,
   "q": "KSPI"
  },
  "KWEB": {
-  "px": 22.0,
+  "px": 21.89,
   "q": "KWEB"
  },
  "META": {
-  "px": 659.08,
+  "px": 668.23,
   "q": "META"
  },
  "MSFT": {
-  "px": 428.23,
+  "px": 429.92,
   "q": "MSFT"
  },
  "NICE": {
-  "px": 85.02,
+  "px": 87.23,
   "q": "NICE"
  },
  "NOV": {
-  "px": 37.185,
+  "px": 36.53,
   "q": "NOV",
   "exchange": "XETR",
   "verify": true
  },
  "NU": {
-  "px": 12.545,
+  "px": 12.745,
   "q": "NU"
  },
  "P911": {
-  "px": 46.93,
+  "px": 46.71,
   "q": "P911",
   "exchange": "XETR"
  },
  "PYPL": {
-  "px": 54.4,
+  "px": 53.68,
   "q": "PYPL"
  },
  "SOFI": {
-  "px": 12.44,
+  "px": 12.25,
   "q": "SOFI"
  },
  "TTD": {
-  "px": 14.62,
+  "px": 14.415,
   "q": "TTD"
  },
  "UBER": {
-  "px": 60.235,
+  "px": 58.54,
   "q": "UBER"
  },
  "VOW3": {
-  "px": 66.7,
+  "px": 66.28,
   "q": "VOW3",
   "exchange": "XETR"
  },
  "WIX": {
-  "px": 63.9,
+  "px": 62.84,
   "q": "WIX"
  },
  "WIZZ": {
-  "px": 11.45,
+  "px": 11.43,
   "q": "WIZZ",
   "exchange": "LSE",
   "divide": 100
  },
  "GOOG": {
-  "px": 263.0,
+  "px": 262.89,
   "q": "GOOG"
  },
  "NVDA": {
-  "px": 123.55,
+  "px": 120.85,
   "q": "NVDA"
  },
  "000660": {

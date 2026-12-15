@@ -1,9 +1,23 @@
 [
  {
-  "ticker": "WIZZ",
-  "chg_pct": -2.64,
-  "px_prev": 11.76,
-  "px_now": 11.45,
-  "ts": "2026-12-15T15:13"
+  "ticker": "EEFT",
+  "chg_pct": -3.94,
+  "px_prev": 68.73,
+  "px_now": 66.02,
+  "ts": "2026-12-15T16:32"
+ },
+ {
+  "ticker": "NICE",
+  "chg_pct": 2.6,
+  "px_prev": 85.02,
+  "px_now": 87.23,
+  "ts": "2026-12-15T16:32"
+ },
+ {
+  "ticker": "UBER",
+  "chg_pct": -2.81,
+  "px_prev": 60.235,
+  "px_now": 58.54,
+  "ts": "2026-12-15T16:32"
  }
 ]
