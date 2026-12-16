@@ -602,9 +602,33 @@
  {
   "ticker": "WIX",
   "date": "2026-12-16",
-  "chg_pct": -5.14,
-  "text": "Titul klesl druhý den v řadě v doznívající reakci na vystoupení finančního ředitele Liora Shemeshe na londýnské investorské konferenci, kde uvedl, že klíčový byznys zůstane krátkodobě zhruba plochý, zatímco firma agresivně investuje do značky Base44 a buduje enterprise obchodní tým, a že Base44 nebude v roce 2027 samostatně zisková.",
+  "chg_pct": -2.68,
+  "text": "Titul dál oslaboval v doznívající reakci na vystoupení finančního ředitele Liora Shemeshe na 55. výroční londýnské investorské konferenci Nasdaqu, kde uvedl, že klíčový byznys zůstane krátkodobě zhruba plochý, zatímco růst v roce 2027 má přinést až AI nástroj Base44 s ARR blízko 250 mil. USD, Symphony a Wix Headless.",
   "source": "MarketBeat",
-  "source_time": "2026-12-13"
+  "source_time": "2026-12-15"
+ },
+ {
+  "ticker": "ASML",
+  "date": "2026-12-16",
+  "chg_pct": 3.8,
+  "text": "Akcie vyskočila poté, co Sněmovna reprezentantů USA poměrem 212:216 zamítla procedurální návrh k zákonu MATCH Act, který by vyžadoval nové licence pro servis strojů na výrobu čipů již provozovaných v Číně, čímž se norma stává v tomto volebním období neprůchodnou; náladu podpořily i zprávy o zrušení čínských sankcí vůči dodavateli ASML.",
+  "source": "Investing.com",
+  "source_time": "2026-12-16"
+ },
+ {
+  "ticker": "GRAB",
+  "date": "2026-12-16",
+  "chg_pct": -2.93,
+  "text": "Bez zjevné zprávy — titul klesl bez firemního oznámení či podání na nové roční minimum kolem 2,65 USD v rámci slabého amerického trhu, kde Nasdaq Composite den předtím uzavřel o 0,87 % níže na 23 106 bodech, nejníže od 20. listopadu, po zvýšení sazeb Fedu na 4,00–4,25 % a listopadové inflaci 3,7 %.",
+  "source": null,
+  "source_time": null
+ },
+ {
+  "ticker": "WIZZ",
+  "date": "2026-12-16",
+  "chg_pct": -2.99,
+  "text": "Akcie aerolinky klesla spolu se sektorem poté, co ropa Brent vyskočila o 2,8 % na 85,54 USD za barel z úterního zúčtování 83,17 USD, nejníže od začátku srpna, kvůli překvapivému poklesu amerických zásob ropy o 1,43 mil. barelů podle API a útoku dronem na tanker u Basry.",
+  "source": "FinanceFeeds",
+  "source_time": "2026-12-16"
  }
 ]
