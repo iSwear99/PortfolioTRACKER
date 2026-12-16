@@ -1,23 +1,16 @@
 [
  {
-  "ticker": "EEFT",
-  "chg_pct": -3.94,
-  "px_prev": 68.73,
-  "px_now": 66.02,
-  "ts": "2026-12-15T16:32"
+  "ticker": "BYDDY",
+  "chg_pct": -2.95,
+  "px_prev": 7.47,
+  "px_now": 7.25,
+  "ts": "2026-12-16T04:03"
  },
  {
-  "ticker": "NICE",
-  "chg_pct": 2.6,
-  "px_prev": 85.02,
-  "px_now": 87.23,
-  "ts": "2026-12-15T16:32"
- },
- {
-  "ticker": "UBER",
-  "chg_pct": -2.81,
-  "px_prev": 60.235,
-  "px_now": 58.54,
-  "ts": "2026-12-15T16:32"
+  "ticker": "WIX",
+  "chg_pct": -5.14,
+  "px_prev": 62.84,
+  "px_now": 59.61,
+  "ts": "2026-12-16T04:03"
  }
 ]
