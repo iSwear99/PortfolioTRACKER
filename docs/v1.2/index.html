@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio 1.2 (testovací verze)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06402B">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+<script>
+  // Motiv se nastavuje před prvním vykreslením, jinak stránka problikne.
+  (() => {
+    let t = null;
+    try { t = localStorage.getItem('portfolio12-motiv'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#obsah" id="skip">Přejít na obsah</a>
+<header class="bar" id="bar">
+  <div class="wrap top">
+    <h1>Portfolio</h1>
+    <nav class="tabs" id="tabs" aria-label="Oddíly">
+      <a href="#prehled">Přehled</a>
+      <a href="#pozice">Pozice</a>
+      <a href="#obchody">Obchody</a>
+      <a href="#pohyby">Pohyby</a>
+    </nav>
+    <p class="mini" id="mini" hidden></p>
+    <button type="button" id="mapbtn" class="ghost" aria-haspopup="dialog" disabled>
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 1h10v11H1zM13 1h6v6h-6zM13 9h6v3h-6zM1 14h6v5H1zM9 14h10v5H9z"/></svg><span>Mapa portfolia</span>
+    </button>
+    <button type="button" id="theme" class="ghost">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill-rule="evenodd" d="M10 1a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 2.2v13.6a6.8 6.8 0 0 0 0-13.6z"/></svg><span id="themetx">Přepnout motiv</span>
+    </button>
+  </div>
+</header>
+
+<main id="obsah" tabindex="-1">
+<div class="hero" id="prehled">
+  <div class="wrap big" id="sum" hidden>
+    <div class="lead1">
+      <div>
+        <p class="what">Hodnota portfolia</p>
+        <p class="nav" id="nav"></p>
+        <p class="what" id="split"></p>
+      </div>
+      <div id="figs" class="figs" aria-live="polite"></div>
+    </div>
+    <div class="seg" id="seg" role="group" aria-label="Období">
+      <button type="button" data-p="day">Den</button>
+      <button type="button" data-p="7d">7 dní</button>
+      <button type="button" data-p="30d">30 dní</button>
+      <button type="button" data-p="ytd">Letos</button>
+      <button type="button" data-p="all">Celkem</button>
+    </div>
+    <figure id="perfbox">
+      <figcaption id="perft"></figcaption>
+      <div class="chart"><canvas id="perf" role="img"></canvas></div>
+    </figure>
+    <dl class="facts" id="facts"></dl>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="state" id="state" role="status">
+    <p id="statetx">Načítám data portfolia…</p>
+    <button type="button" class="more" id="retry" hidden>Načíst znovu</button>
+    <a class="old" id="old" href="../index.html" hidden>Otevřít verzi 1.1</a>
+  </div>
+  <div id="app" hidden>
+
+      <div class="duo">
+        <section aria-labelledby="mvh">
+          <h2 id="mvh">Kdo změnu způsobil</h2>
+          <p class="sub" id="mvsub"></p>
+          <div id="movers"></div>
+        </section>
+        <section aria-labelledby="h-news">
+          <h2 id="h-news">Proč se hýbaly</h2>
+          <p class="sub">Zprávy k výrazným pohybům, včera a dnes</p>
+          <div id="news"></div>
+        </section>
+      </div>
+
+    <section id="pozice" aria-labelledby="h-pos">
+      <h2 id="h-pos">Otevřené pozice</h2>
+      <p class="sub" id="poslead"></p>
+      <div class="filters k"><div><label for="possort">Řadit podle</label><select id="possort">
+        <option value="mv">Hodnota</option><option value="dch">Denní změna</option><option value="pl">Zisk v Kč</option><option value="plpct">Zisk v %</option><option value="ticker">Název titulu</option><option value="qty">Kusy</option><option value="avg">Průměrný nákup</option><option value="price">Cena</option>
+      </select></div></div>
+      <table id="pos">
+        <thead><tr>
+          <th class="l" data-s="ticker"><button type="button" class="p">Titul</button><span class="k">Titul<br>Váha</span></th>
+          <th data-s="dch"><button type="button" class="p">Den, Kč</button><span class="k">Den, Kč<br>Zisk celkem</span></th>
+          <th data-s="qty"><button type="button" class="p">Kusy</button><span class="k">Kusy<br>Hodnota, Kč</span></th>
+          <th data-s="avg"><button type="button" class="p">Ø nákup</button><span class="k">Ø nákup<br>Cena nyní</span></th>
+          <th class="p" data-s="price"><button type="button">Cena</button></th>
+          <th class="p" data-s="mv"><button type="button">Hodnota, Kč</button></th>
+          <th class="p" data-s="pl"><button type="button">Zisk, Kč</button></th>
+          <th class="p" data-s="plpct"><button type="button">Zisk, %</button></th>
+          <th class="p">Váha</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="zustatky" aria-labelledby="h-cash">
+      <h2 id="h-cash">Finanční zůstatky</h2>
+      <p class="sub">Hotovost podle brokera a měny</p>
+      <table id="cash"><thead><tr><th class="l">Broker</th><th class="l">Měna</th><th>Zůstatek</th><th>Kč</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section id="obchody" aria-labelledby="h-tr">
+      <h2 id="h-tr">Historie obchodů</h2>
+      <p class="sub" id="trlead" aria-live="polite"></p>
+      <div class="filters">
+        <div><label for="fq">Ticker nebo firma</label><input id="fq" type="search" autocomplete="off" spellcheck="false"></div>
+        <div><label for="fb">Broker</label><select id="fb"><option value="">Všichni</option></select></div>
+        <div><label for="ft">Směr</label><select id="ft"><option value="">Nákupy i prodeje</option><option value="BUY">Jen nákupy</option><option value="SELL">Jen prodeje</option></select></div>
+      </div>
+      <table id="tr">
+        <thead><tr>
+          <th class="l" data-s="date"><button type="button">Datum</button></th>
+          <th class="l" data-s="ticker"><button type="button">Titul</button></th>
+          <th class="l s" data-s="side"><button type="button">Směr</button></th>
+          <th data-s="qty"><button type="button">Kusy</button></th>
+          <th class="s" data-s="price"><button type="button">Cena</button></th>
+          <th class="m" data-s="fee"><button type="button">Poplatek</button></th>
+          <th data-s="rplczk"><button type="button">Zisk, Kč</button></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="trempty" class="empty" hidden>Filtru neodpovídá žádný obchod. <button type="button" class="linkbtn" id="trclear">Zrušit filtr</button></p>
+      <button type="button" class="more" id="trmore"></button>
+    </section>
+
+    <section id="pohyby" aria-labelledby="h-oth">
+      <h2 id="h-oth">Ostatní pohyby</h2>
+      <p class="sub">Dividendy, daně, úroky a poplatky, přepočtené historickými kurzy</p>
+      <div class="duo mensi">
+        <div>
+          <h3>Souhrn podle typu</h3>
+          <table id="oagg"><thead><tr><th class="l">Od roku 2022</th><th>Kč</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div>
+          <h3>Jednotlivé pohyby</h3>
+          <table id="oth"><thead><tr><th class="l">Datum</th><th class="l">Typ</th><th>Částka</th><th>Kč</th></tr></thead><tbody></tbody></table>
+          <button type="button" class="more" id="omore"></button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</main>
+
+<dialog id="mapa" class="mapa" aria-labelledby="h-map">
+  <div class="dtop">
+    <div><h2 id="h-map" tabindex="-1">Mapa portfolia</h2><p class="sub" id="mapsub"></p></div>
+    <button type="button" class="more" id="mapclose">Zavřít</button>
+  </div>
+  <div class="head">
+    <div class="seg" id="mapseg" role="group" aria-label="Období mapy">
+      <button type="button" data-p="day">Den</button>
+      <button type="button" data-p="7d">7 dní</button>
+      <button type="button" data-p="30d">30 dní</button>
+      <button type="button" data-p="ytd">Letos</button>
+      <button type="button" data-p="all">Celkem</button>
+    </div>
+    <ul class="legend" id="maplegend" aria-label="Význam barev"></ul>
+  </div>
+  <div class="map" id="map"></div>
+</dialog>
+
+<dialog id="detail" aria-labelledby="dt-h">
+  <div class="dtop">
+    <div><h2 id="dt-h" tabindex="-1"></h2><p class="sub" id="dt-sub"></p></div>
+    <button type="button" class="more" id="dt-close">Zavřít</button>
+  </div>
+  <div id="dt-body"></div>
+</dialog>
+
+<footer class="wrap" id="foot" hidden></footer>
+<noscript><p class="wrap">Stránka potřebuje JavaScript, bez něj nenačte data.</p></noscript>
+</body>
+</html>

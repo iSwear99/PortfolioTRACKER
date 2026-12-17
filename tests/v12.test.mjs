@@ -1,0 +1,114 @@
+// Testy výpočtů testovací verze 1.2. Pouští skutečný docs/v1.2/app.js nad malými daty,
+// kde se výsledek dá spočítat z hlavy.   Spuštění: node --test tests/v12.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const cti = f => readFileSync(new URL('../docs/' + f, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+const text = s => String(s).replace(/<[^>]+>/g, ' ').replace(/[\s  ]+/g, ' ').trim();
+
+// Prohlížeč nahrazuje jen prázdná kostra; grafy si pamatují, co měly vykreslit
+function prostredi(extra = {}) {
+  const ids = {}, grafy = [];
+  const el = () => {
+    const e = { innerHTML: '', textContent: '', className: '', value: '', hidden: false, style: {}, dataset: {}, children: [], options: [{}, {}],
+      classList: { add() {}, remove() {}, toggle() {} }, setAttribute() {}, getAttribute: () => null, addEventListener() {}, append() {}, removeAttribute() {}, focus() {}, showModal() {}, scrollIntoView() {}, getBoundingClientRect: () => ({ top: 0, bottom: 100, left: 0, right: 900 }), close() {}, clientWidth: 900, clientHeight: 500,
+      querySelectorAll: () => [], closest: () => el(), appendChild() {}, insertAdjacentHTML() {}, getContext: () => ({ createLinearGradient: () => ({ addColorStop() {} }) }) };
+    const deti = {};
+    e.querySelector = q => deti[q] ??= el();
+    Object.defineProperty(e, 'parentElement', { get: () => deti.rodic ??= el() });
+    Object.defineProperty(e, 'tHead', { get: () => deti.thead ??= el() });
+    Object.defineProperty(e, 'tBodies', { get: () => [deti.tbody ??= el()] });
+    return e;
+  };
+  class Chart { constructor(_, cfg) { grafy.push(cfg); } destroy() {} static register() {} }
+  const document = { getElementById: i => ids[i] ??= el(), querySelector: q => ids[q] ??= el(), querySelectorAll: () => [],
+    createElement: el, addEventListener() {}, documentElement: el(), head: { append: s => setImmediate(() => s.onload?.()) } };
+  const ctx = vm.createContext({ document, Chart, console, setTimeout, localStorage: { getItem: () => null, setItem() {} },
+    getComputedStyle: () => ({ getPropertyValue: () => '#000' }), matchMedia: () => ({ matches: false, addEventListener() {} }),
+    addEventListener() {}, innerWidth: 1280, innerHeight: 800, scrollY: 0, location: { hash: '' }, scrollTo() {}, ResizeObserver: class { observe() {} }, ...extra });
+  ctx.window = ctx;
+  return { ctx, ids, grafy };
+}
+async function v12(D) {
+  const html = cti('template.html').replace('__DATA__', () => JSON.stringify(D));
+  const p = prostredi({ fetch: async () => ({ ok: true, text: async () => html }) });
+  vm.runInContext(cti('v1.2/app.js'), p.ctx);
+  for (let i = 0; i < 5; i++) await new Promise(setImmediate);
+  return { zahlavi: text(p.ids.facts.innerHTML), figs: text(p.ids.figs.innerHTML), hybatele: text(p.ids.movers.innerHTML),
+    grafy: p.grafy, zahlaviTed: () => text(p.ids.facts.innerHTML), rozvrh: (...a) => p.ctx.rozvrh(...a),
+    pozice: text(p.ids.pos.tBodies[0].innerHTML),
+    graf: async o => { vm.runInContext(`setPeriod('${o}')`, p.ctx); await new Promise(setImmediate); return p.grafy.at(-1).data.datasets[0].data.at(-1).y; } };
+}
+
+// 10 ks AAA, kurz 20 Kč: hodnota = cena × 200. Večerní běh končí až po půlnoci.
+const snimek = (ts, cena, nav = cena * 200) => ({ ts, nav, mv: nav, cash: 0, px: { AAA: cena }, fx: { USD: 20, CZK: 1 }, cashccy: { CZK: 0 } });
+function data(history, flows = []) {
+  const h = history.at(-1), cena = h.px.AAA;
+  return { history, flows, news: [], series: {}, trades: [], others: [], cash: [{ broker: 'IBKR', ccy: 'CZK', bal: 0, czk: 0 }], fx: h.fx,
+    positions: [{ broker: 'IBKR', ticker: 'AAA', ccy: 'USD', qty: 10, avg: 100, price: cena, mv: h.nav, pl: 0, plpct: 0, dch: 0 }],
+    meta: { nav: h.nav, mv: h.nav, cash: 0, deposits: 100000, gain: 15800, gainpct: 15.8, irr: 5, asof: h.ts, fx_src: 'x', price_note: 'x' } };
+}
+const TYDEN = [
+  snimek('2026-12-14T19:00', 99), snimek('2026-12-15T02:00', 100),    // závěr 14. 12. = 100
+  snimek('2026-12-15T19:00', 90), snimek('2026-12-16T02:00', 110),    // závěr 15. 12. = 110
+  snimek('2026-12-16T19:00', 105), snimek('2026-12-17T02:00', 120),   // závěr 16. 12. = 120
+  snimek('2026-12-17T15:45', 130)];                                   // dnes, burza běží
+
+test('denní změna porovnává závěrečné ceny, ne snímky z průběhu obchodování', async () => {
+  const s = await v12(data(TYDEN));
+  assert.match(s.zahlavi, /Denní změna \+2 000 Kč/);
+  assert.match(s.figs, /^\+2 000 Kč .*15\. 12\. 2026 až 16\. 12\. 2026/);
+});
+test('u denní změny je skutečný čas obou porovnávaných stavů', async () => {
+  const s = await v12(data(TYDEN));
+  assert.match(s.zahlavi, /stav k 17\. 12\. 02:00/);
+  assert.match(s.figs, /Stav k 16\. 12\. 02:00 a 17\. 12\. 02:00/);
+});
+test('hybatelé za den dají dohromady denní změnu', async () => {
+  assert.match((await v12(data(TYDEN))).hybatele, /Obchody, dividendy, poplatky 0 Kč Změna celkem \+2 000 Kč/);
+});
+test('sloupec Den u pozic vychází ze stejných závěrů jako denní změna, ne ze skriptu v1.1', async () => {
+  const D = data(TYDEN); D.positions[0].dch = -777;
+  const s = await v12(D);
+  assert.match(s.pozice, /Celkem \+2 000/);
+  assert.doesNotMatch(s.pozice, /777/);
+});
+test('sloupec Den počítá každý závěr kurzem téhož dne', async () => {
+  const h = structuredClone(TYDEN); h[5].fx.USD = 21; h[6].fx.USD = 30;
+  assert.match((await v12(data(h))).pozice, /Celkem \+3 200/);       // 10 × (120 × 21 − 110 × 20)
+});
+test('po nočním běhu platí právě skončený den, i když je v datech už další datum', async () => {
+  assert.match((await v12(data(TYDEN.slice(0, 6)))).figs, /^\+2 000 Kč .*15\. 12\. 2026 až 16\. 12\. 2026/);
+});
+test('v pondělí se porovnává pátek se čtvrtkem, víkend se nepočítá', async () => {
+  const s = await v12(data([snimek('2026-12-11T02:00', 100), snimek('2026-12-12T02:00', 103),
+    snimek('2026-12-13T02:00', 150), snimek('2026-12-14T02:00', 160), snimek('2026-12-14T10:00', 170)]));
+  assert.match(s.figs, /^\+600 Kč .*10\. 12\. 2026 až 11\. 12\. 2026/);
+});
+test('vklad v uzavřeném dni se do denní změny nepočítá', async () => {
+  const h = [...TYDEN.slice(0, 5), snimek('2026-12-17T02:00', 120, 29000), snimek('2026-12-17T15:45', 130, 31000)];
+  assert.match((await v12(data(h, [{ date: '2026-12-16', broker: 'IBKR', amt: 5000 }]))).figs, /^\+2 000 Kč/);
+});
+test('graf za celou dobu končí na celkovém zisku z vložených peněz', async () => {
+  const h = [snimek('2022-02-28T17:00', 5), snimek('2026-12-16T02:00', 570), snimek('2026-12-17T15:45', 579)];
+  const toky = [{ date: '2022-02-01', broker: 'IBKR', amt: 1000 }, { date: '2024-01-02', broker: 'IBKR', amt: 99000 }];
+  assert.ok(Math.abs(await (await v12(data(h, toky))).graf('all') - 15.8) < 0.001);
+});
+test('denní změna v záhlaví zůstává stejná při každém zvoleném období', async () => {
+  const s = await v12(data(TYDEN));
+  for (const o of ['7d', '30d', 'ytd', 'all']) { await s.graf(o).catch(() => {}); assert.match(s.zahlaviTed(), /Denní změna \+2 000 Kč/, o); }
+});
+test('graf dne ukazuje změny mezi po sobě jdoucími závěry', async () => {
+  const s = await v12(data(TYDEN));
+  assert.deepEqual([...s.grafy.at(-1).data.datasets[0].data], [2000, 2000]);   // 100 → 110 → 120, vždy × 200 Kč
+});
+test('mapa dá každému titulu plochu podle jeho hodnoty a vyplní celý obdélník', async () => {
+  const s = await v12(data(TYDEN));
+  const r = s.rozvrh([{ v: 500 }, { v: 300 }, { v: 150 }, { v: 50 }], 400, 250);   // 100 000 px² na 1000
+  assert.deepEqual([...r.map(x => Math.round(x.w * x.h))], [50000, 30000, 15000, 5000]);
+  for (const x of r) assert.ok(x.x >= -1e-6 && x.y >= -1e-6 && x.x + x.w <= 400 + 1e-6 && x.y + x.h <= 250 + 1e-6);
+  for (const [i, a] of r.entries()) for (const b of r.slice(i + 1))
+    assert.ok(a.x + a.w <= b.x + 1e-6 || b.x + b.w <= a.x + 1e-6 || a.y + a.h <= b.y + 1e-6 || b.y + b.h <= a.y + 1e-6, 'dlaždice se překrývají');
+});
