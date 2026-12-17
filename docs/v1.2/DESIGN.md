@@ -13,6 +13,7 @@ na mobilu i počítači. ENERGY 2 / RHYTHM 2 / MOTION 1.
 |---|---|
 | Celé záhlaví je zelené, nebo vínové podle výsledku zvoleného období | Výsledek je vidět dřív, než se přečte číslo. Znaménko a text ho říkají také, barva není jediný nositel. Mimo přehled platí pro denní změnu, která je v liště |
 | Graf v záhlaví patří k velkému číslu | Den ukazuje denní změny za sebou, takže je hned vidět, jestli byl den výjimečný. Ostatní období ukazují zhodnocení |
+| Závěr dne používá závěrečné ceny burz | Noční běh chodí v různou dobu a některé dny chybí, snímek sám by den vynechal nebo smíchal s další seancí |
 | Zlatá jen pro právě zvolené (období, záložka, poslední bod grafu) a fokus | Jeden akcent, navazuje na černozlatou ikonu aplikace |
 | Mapa portfolia se otevírá ikonou v záhlaví | Pohled na všechny tituly najednou, když o něj stojím; jinak nezabírá místo. Plocha = hodnota, barva = změna ceny, procento je v každé dlaždici |
 | Barva mapy má sedm stupňů a neutrální střed | Malé pohyby nekřičí; krajní stupeň se mění s obdobím (3 % za den, 40 % za rok) a je v legendě |

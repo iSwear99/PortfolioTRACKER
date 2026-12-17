@@ -22,7 +22,9 @@ obchody s typ Crypto v CZK, pozice vedená v USD). Jazyk komunikace i commitů:
 - `data/conversions.json` — měnové konverze {date, broker, base, qty
   (nákup base kladně), quote, proceeds (v quote, opačné znaménko)}
 - `data/prices.json` — poslední ceny + mapování na Twelve Data
-  {TICKER: {px, q, exchange?, divide?}}
+  {TICKER: {px, q, name, exchange?, divide?}}
+- `data/cnb.json` — historické fixingy ČNB {YYYY-MM-DD: {měna: Kč za jednotku}},
+  záložní kurz pro ledger.py; plní `scripts/kurzy.py`, NIKDY needitovat ručně
 
 ## Povinný postup při každé změně dat
 
@@ -37,7 +39,8 @@ obchody s typ Crypto v CZK, pozice vedená v USD). Jazyk komunikace i commitů:
 
 - Nákup: přidej řádek do `trades`; pokud jde o nový ticker, přidej ho do
   `positions` (avg = cena) a do `prices.json` (px = cena, q = ticker,
-  exchange dle burzy). U existující pozice přepočti `qty` a `avg`
+  exchange dle burzy, name = plný název firmy a trh, podle něj news agent hledá
+  zprávy; název doplň i do `FIRMY` v `docs/v1.2/app.js`). U existující pozice přepočti `qty` a `avg`
   metodou průměrných nákladů: avg_new = (qty*avg + qty_buy*price)/(qty+qty_buy).
 - Prodej: řádek do `trades` (qty záporně), u pozice sniž `qty`
   (avg beze změny); při qty=0 pozici z `positions` odstraň
@@ -55,6 +58,8 @@ obchody s typ Crypto v CZK, pozice vedená v USD). Jazyk komunikace i commitů:
   předchozímu stavu (znamenalo by chybějící konverzi k nákupu).
 - Kusy v `positions` musí sedět na součet `trades` per (ticker, broker)
   — ledger.py to kontroluje sám a při nesouladu selže.
+- Po update.py spusť testy: `node --test tests/v12.test.mjs`
+  a `python -m unittest discover tests`.
 
 ## Čeho se nedotýkat
 
