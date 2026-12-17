@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<!-- Předloha ikony. Nápis potřebuje písmo Archivo, proto se na stránce používají až PNG z ní. -->
+<path fill="#06402B" d="M0 0h1024v1024H0z"/>
+<g transform="translate(0 -50)">
+<path fill="#2F7558" d="M170 506h684v12H170z"/>
+<g fill="#CFE6DB"><rect x="190" y="366" width="120" height="146" rx="26"/><rect x="365" y="512" width="120" height="236" rx="26"/><rect x="540" y="286" width="120" height="226" rx="26"/></g>
+<rect x="715" y="196" width="120" height="316" rx="26" fill="#FFC83D"/>
+</g>
+<text x="512" y="862" font-family="Archivo" font-weight="800" font-size="124" text-anchor="middle" textLength="800" lengthAdjust="spacingAndGlyphs" fill="#fff">TRACKER <tspan fill="#FFC83D">v1.2</tspan></text>
+</svg>

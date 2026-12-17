@@ -23,6 +23,7 @@ na mobilu i počítači. ENERGY 2 / RHYTHM 2 / MOTION 1.
 | Písmo Archivo, jediná rodina s proměnnou šířkou | Široký řez nese hlavní čísla, úzký drží tabulky čitelné; má české znaky |
 | Sekce dělí mezery, ne karty | Rámečky by ubíraly místo číslům |
 | Pohyb jen jako odezva na ovládání | U čísel kontrolovaných několikrát denně by animace zdržovala |
+| Ikona na ploše: denní sloupce, dnešek zlatě, pod nimi TRACKER v1.2 | Nejvýraznější prvek záhlaví ve dvou barvách, čitelný i v 64 bodech. Předloha je [ikona.svg](ikona.svg), v záložce prohlížeče je bez nápisu |
 
 Paleta je v `:root` v [style.css](style.css). Běžný text má kontrast aspoň 5,6 : 1,
 popisky v mapě aspoň 4,8 : 1, v obou režimech.

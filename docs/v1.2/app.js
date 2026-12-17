@@ -74,24 +74,32 @@ const chartLib = new Promise((ok, fail) => {
 });
 chartLib.catch(() => {});                   // chybu ukáže až graf, který knihovnu potřebuje
 
+let nactene = '';                           // blok dat tak, jak přišel; pozná, jestli se něco změnilo
+async function stahni() {
+  const r = await fetch(ZDROJ, { cache: 'no-cache' });
+  if (!r.ok) throw new Error('server vrátil chybu ' + r.status);
+  const s = await r.text(), a = s.indexOf('const D = '), b = a + s.slice(a).search(/;\r?\nconst CZK/);
+  if (a < 0 || b < a) throw new Error('ve stránce 1.1 chybí blok s daty');
+  const blok = s.slice(a + 10, b);
+  if (blok === nactene) return false;
+  D = JSON.parse(blok);
+  H = D.history || [];
+  Z = zavery();
+  denPozic();
+  skupiny();
+  nactene = blok;
+  return true;
+}
 async function load() {
   $('retry').hidden = $('old').hidden = true;
   $('statetx').textContent = 'Načítám data portfolia…';
   try {
-    const r = await fetch(ZDROJ, { cache: 'no-cache' });
-    if (!r.ok) throw new Error('server vrátil chybu ' + r.status);
-    const s = await r.text(), a = s.indexOf('const D = '), b = a + s.slice(a).search(/;\r?\nconst CZK/);
-    if (a < 0 || b < a) throw new Error('ve stránce 1.1 chybí blok s daty');
-    D = JSON.parse(s.slice(a + 10, b));
+    await stahni();
   } catch (e) {
     $('statetx').textContent = `Data se nepodařilo načíst (${e.message}). Zkontrolujte připojení a zkuste to znovu.`;
     $('retry').hidden = $('old').hidden = false;
     return;
   }
-  H = D.history || [];
-  Z = zavery();
-  denPozic();
-  skupiny();
   $('state').hidden = true;
   $('app').hidden = $('foot').hidden = $('sum').hidden = false;
   $('mapbtn').disabled = false;
@@ -101,6 +109,14 @@ async function load() {
   drawBar();
 }
 $('retry').addEventListener('click', load);
+// Aplikace na ploše iPhonu nemá tlačítko pro obnovení, nová data si proto vezme při návratu
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState !== 'visible') return;
+  if (!D) { load(); return; }
+  try { if (!await stahni()) return; } catch (e) { return; }      // bez připojení platí poslední načtená data
+  render();
+  setPeriod(per);
+});
 
 /* ---------- Výpočty období ---------- */
 // Závěr obchodního dne = závěrečné ceny burz z denních svíček, hotovost a kurz ze snímku.

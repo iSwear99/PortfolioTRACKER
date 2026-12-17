@@ -201,3 +201,36 @@ test('pruhy u hybatelů neschová pravidlo pro sloupce tabulek', () => {
   const pruhy = cti('v1.2/app.js').match(/class="track"[^`]*?<i class="\$\{v > 0 \? '(\w+)' : '(\w+)'\}/).slice(1);
   assert.deepEqual(pruhy.filter(c => skryte.includes('.' + c)), []);
 });
+// Aplikace na ploše iPhonu nemá tlačítko pro obnovení stránky
+async function otevrena(D) {
+  const stav = { html: cti('template.html').replace('__DATA__', () => JSON.stringify(D)), spojeni: true }, udalosti = {};
+  const p = prostredi({ fetch: async () => { if (!stav.spojeni) throw new Error('offline'); return { ok: true, text: async () => stav.html }; } });
+  p.ctx.document.addEventListener = (u, f) => { udalosti[u] = f; };
+  p.ctx.document.visibilityState = 'visible';
+  vm.runInContext(cti('v1.2/app.js'), p.ctx);
+  const pockej = async () => { for (let i = 0; i < 5; i++) await new Promise(setImmediate); };
+  await pockej();
+  return { stav, ids: p.ids, ctx: p.ctx, vrat: async () => { udalosti.visibilitychange?.(); await pockej(); }, nav: () => text(p.ids.nav.innerHTML) };
+}
+test('po návratu do aplikace se načtou nová data a zvolené období zůstane', async () => {
+  const a = await otevrena(data(TYDEN));
+  vm.runInContext("setPeriod('7d')", a.ctx);
+  a.stav.html = cti('template.html').replace('__DATA__', () => JSON.stringify(data([...TYDEN, snimek('2026-12-17T19:00', 140)])));
+  await a.vrat();
+  assert.match(a.nav(), /^28 000/);
+  assert.equal(vm.runInContext('per', a.ctx), '7d');
+});
+test('bez připojení zůstanou po návratu poslední data', async () => {
+  const a = await otevrena(data(TYDEN)), pred = a.nav();
+  a.stav.spojeni = false;
+  await a.vrat();
+  assert.equal(a.nav(), pred);
+  assert.equal(a.ids.state.hidden, true);
+});
+test('ikona a nastavení pro plochu iPhonu vedou na existující soubory', () => {
+  const html = cti('v1.2/index.html'), m = JSON.parse(cti('v1.2/manifest.webmanifest'));
+  const soubory = [...html.matchAll(/<link rel="(?:apple-touch-icon|icon|manifest)"[^>]*href="([^"]+)"/g)].map(x => x[1]).concat(m.icons.map(i => i.src));
+  assert.equal(soubory.length, 5);
+  soubory.forEach(f => readFileSync(new URL('../docs/v1.2/' + f, import.meta.url)));
+  assert.match(html, /apple-mobile-web-app-capable" content="yes"/);
+});
