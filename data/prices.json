@@ -6,27 +6,27 @@
   "name": "Xetra-Gold (zlato, Xetra)"
  },
  "AMZN": {
-  "px": 259.925,
+  "px": 259.6,
   "q": "AMZN",
   "name": "Amazon"
  },
  "ASML": {
-  "px": 1391.99,
+  "px": 1394.03,
   "q": "ASML",
   "name": "ASML Holding (Nasdaq)"
  },
  "AVGO": {
-  "px": 385.79,
+  "px": 389.05,
   "q": "AVGO",
   "name": "Broadcom"
  },
  "BABA": {
-  "px": 83.55,
+  "px": 83.59,
   "q": "BABA",
   "name": "Alibaba Group (ADR)"
  },
  "BTC": {
-  "px": 45838.55,
+  "px": 45884.83,
   "q": "BTC/USD",
   "name": "Bitcoin"
  },
@@ -42,12 +42,12 @@
   "name": "iShares Core S&P 500 UCITS ETF"
  },
  "DIDIY": {
-  "px": 2.84,
+  "px": 2.8,
   "q": "DIDIY",
   "name": "DiDi Global (ADR)"
  },
  "EEFT": {
-  "px": 67.68,
+  "px": 67.43,
   "q": "EEFT",
   "name": "Euronet Worldwide"
  },
@@ -58,35 +58,35 @@
   "name": "Evolution AB (Stockholm)"
  },
  "GRAB": {
-  "px": 2.705,
+  "px": 2.695,
   "q": "GRAB",
   "name": "Grab Holdings"
  },
  "JD": {
-  "px": 26.315,
+  "px": 26.36,
   "q": "JD",
   "name": "JD.com (ADR)"
  },
  "KSPI": {
-  "px": 87.15,
+  "px": 86.6096,
   "q": "KSPI"
  },
  "KWEB": {
-  "px": 21.78,
+  "px": 21.785,
   "q": "KWEB",
   "name": "KraneShares CSI China Internet ETF"
  },
  "META": {
-  "px": 705.91,
+  "px": 703.84,
   "q": "META"
  },
  "MSFT": {
-  "px": 440.74,
+  "px": 439.51,
   "q": "MSFT",
   "name": "Microsoft"
  },
  "NICE": {
-  "px": 90.925,
+  "px": 90.28,
   "q": "NICE",
   "name": "NICE Ltd. (ADR, software)"
  },
@@ -98,7 +98,7 @@
   "name": "Novo Nordisk B (Xetra, EUR), ne NOV Inc."
  },
  "NU": {
-  "px": 12.743,
+  "px": 12.65,
   "q": "NU",
   "name": "Nu Holdings (Nubank)"
  },
@@ -108,22 +108,22 @@
   "exchange": "XETR"
  },
  "PYPL": {
-  "px": 54.154,
+  "px": 54.23,
   "q": "PYPL",
   "name": "PayPal"
  },
  "SOFI": {
-  "px": 12.705,
+  "px": 12.62,
   "q": "SOFI",
   "name": "SoFi Technologies"
  },
  "TTD": {
-  "px": 14.732,
+  "px": 14.705,
   "q": "TTD",
   "name": "The Trade Desk"
  },
  "UBER": {
-  "px": 58.86,
+  "px": 58.93,
   "q": "UBER",
   "name": "Uber Technologies"
  },
@@ -134,7 +134,7 @@
   "name": "Volkswagen, přednostní akcie (Xetra)"
  },
  "WIX": {
-  "px": 57.04,
+  "px": 57.22,
   "q": "WIX",
   "name": "Wix.com"
  },
@@ -146,12 +146,12 @@
   "name": "Wizz Air Holdings (Londýn)"
  },
  "GOOG": {
-  "px": 275.77,
+  "px": 275.36,
   "q": "GOOG",
   "name": "Alphabet, třída C"
  },
  "NVDA": {
-  "px": 138.219,
+  "px": 137.97,
   "q": "NVDA",
   "name": "Nvidia"
  },
