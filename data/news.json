@@ -638,5 +638,37 @@
   "text": "Akcie dál oslabila poté, co Goldman Sachs snížila cílovou cenu BYD na 91 HKD ze 124 HKD při ponechání doporučení Buy a zároveň predikovala pro rok 2027 další pokles zisků čínského odvětví elektromobilů o 9 % po očekávaném propadu o 22 % v roce 2026 kvůli dražším materiálům, nižším vývozním daňovým rabatům a silnějšímu jüanu; tlak přidalo varování BYD před možnými britskými cly na vozy vyrobené v Číně a nárůst krátkých pozic na hongkongských akciích o 37 % za měsíc.",
   "source": "ad-hoc-news.de / boerse-global",
   "source_time": "2026-12-16 18:43"
+ },
+ {
+  "ticker": "SOFI",
+  "date": "2026-12-17",
+  "chg_pct": 2.54,
+  "text": "Bez zjevné zprávy — titul se odrazil od ročního minima okolo 11,94 USD v rámci druhého dne širšího návratu chuti k riziku na technologické a růstové akcie, zatímco tlak z vyhlídky dalšího zvyšování sazeb Fedu (trh oceňuje lednové zvýšení o 25 bps pravděpodobností kolem 83 %) i z navrhovaného 10% stropu na úroky z kreditních karet trvá.",
+  "source": null,
+  "source_time": null
+ },
+ {
+  "ticker": "NVDA",
+  "date": "2026-12-17",
+  "chg_pct": 7.86,
+  "text": "Akcie vyskočila v pokračující úlevové vlně na čipech poté, co podle čínské agentury Xinhua dala schůzka Trumpa a Si v Miami najevo ochotu USA povolit širší vývoz čipů do Číny, trh zároveň vyhlížel slyšení ministra obchodu Lutnicka k vymáhání exportních restrikcí na pokročilé AI čipy a Bloomberg informoval o jednání Anthropicu o úvěru zhruba 17 mld. USD na nákup čipů Nvidia, přičemž Bank of America zopakovala doporučení Buy s cílovou cenou 280 USD.",
+  "source": "Investing.com",
+  "source_time": "2026-12-17 07:20"
+ },
+ {
+  "ticker": "ASML",
+  "date": "2026-12-17",
+  "chg_pct": 4.36,
+  "text": "Bez zjevné zprávy — akcie rostla s druhým dnem široké rally polovodičů, kterou živila naděje na uvolnění vývozu amerických čipů do Číny po schůzce Trumpa a Si v Miami a očekávané slyšení ministra obchodu Lutnicka k exportním restrikcím, bez vlastní firemní zprávy ASML k tomuto dni.",
+  "source": null,
+  "source_time": null
+ },
+ {
+  "ticker": "AVGO",
+  "date": "2026-12-17",
+  "chg_pct": 3.32,
+  "text": "Bez zjevné zprávy — titul pokračoval v růstu spolu s celým čipovým sektorem díky optimismu ohledně širšího přístupu amerických čipů na čínský trh a očekávání výsledků Micronu po závěru obchodování, zatímco předchozí den akcie přidala zhruba 3 % po zprávě o spolupráci se SpaceX na AI čipu, kterou Elon Musk následně označil za nepravdivou.",
+  "source": null,
+  "source_time": null
  }
 ]
