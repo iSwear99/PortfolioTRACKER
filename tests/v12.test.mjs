@@ -136,9 +136,14 @@ test('kurz chybějícího závěru je fixing téhož dne z příštího snímku'
   const h = [k('2026-12-15T10:00', 90, 18000, 20), k('2026-12-16T10:00', 112, 23520, 21), k('2026-12-17T02:00', 120, 25200, 21)];
   assert.match((await v12({ ...data(h), series: sv(CENY) })).figs, /^\+2 100 Kč/);
 });
-test('svátek na burze znamená nulovou změnu', async () => {
+test('svátek v Koreji znamená nulovou změnu, i když noční snímek už nese cenu z další seance', async () => {
+  const D = { ...data(TYDEN), series: sv({ '2026-12-14': 100, '2026-12-16': 120 }) };
+  D.positions[0].ccy = 'KRW'; D.history = TYDEN.map(x => ({ ...x, fx: { KRW: 20, CZK: 1 } })); D.fx = { KRW: 20, CZK: 1 };
+  assert.deepEqual(sloupce(await v12(D)), [0, 4000]);
+});
+test('když Yahoo zatím nemá včerejší svíčku, platí noční snímek, ne předvčerejší cena', async () => {
   const s = await v12({ ...data(TYDEN), series: sv({ '2026-12-14': 100, '2026-12-16': 120 }) });
-  assert.deepEqual(sloupce(s), [0, 4000]);
+  assert.deepEqual(sloupce(s), [2000, 2000]);
 });
 test('když svíčky končí dřív, platí cena ze snímku', async () => {
   const s = await v12({ ...data(TYDEN), series: sv({ '2026-12-14': 100, '2026-12-15': 110 }) });

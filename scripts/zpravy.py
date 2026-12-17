@@ -10,8 +10,9 @@ import json, math, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def chybejici(alerty, zpravy):
-    mam = {(z['ticker'], z['date']) for z in zpravy if z['text'].strip()}
+def chybejici(alerty, stare, nove):
+    """Tituly bez nové zprávy. Nezměněný záznam z téhož dne vysvětluje dřívější pohyb, ne tenhle."""
+    mam = {(z['ticker'], z['date']) for z in nove if z['text'].strip() and z not in stare}
     return [a['ticker'] for a in alerty if (a['ticker'], a['ts'][:10]) not in mam]
 
 
@@ -49,13 +50,14 @@ def uloz(txt, *cesta):
 def main(cesta, koren=ROOT, vystup=None):
     try:
         nove = json.loads(cti(cesta))
-        zkontroluj(json.loads(cti(koren, 'data', 'news.json')), nove)
+        stare = json.loads(cti(koren, 'data', 'news.json'))
+        zkontroluj(stare, nove)
         html = vloz(cti(koren, 'docs', 'index.html'), nove)
     except (OSError, ValueError) as e:
         print(f'::error::Zprávy se neuložily: {e}')
         return 2
     alerty = json.loads(cti(koren, 'data', 'alerts_pending.json'))
-    chybi = chybejici(alerty, nove)
+    chybi = chybejici(alerty, stare, nove)
     uloz(json.dumps(nove, ensure_ascii=False, indent=1), koren, 'data', 'news.json')
     uloz(json.dumps([a for a in alerty if a['ticker'] in chybi], ensure_ascii=False, indent=1),
          koren, 'data', 'alerts_pending.json')

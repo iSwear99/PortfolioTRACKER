@@ -68,6 +68,12 @@ class ZalozniKurzy(unittest.TestCase):
         self.assertEqual(update.fetch_fx(STARE, zdroje(ecb=ECB.format('2026-12-10'))),
                          (STARE['fx'], 'ČNB fixing 10.12.2026', '2026-12-10', None))
 
+    def test_upozorneni_trva_po_celou_dobu_vypadku(self):
+        fx, src, den, _ = update.fetch_fx(STARE, zdroje(ecb=ECB.format('2026-12-14')))
+        dalsi = update.fetch_fx({'fx': fx, 'src': src, 'date': den}, zdroje(ecb=ECB.format('2026-12-14')))
+        self.assertEqual(dalsi, (fx, 'ECB 14.12.2026', '2026-12-14',
+                                 'Kurzy ČNB se nepodařilo stáhnout, platí kurzy ECB k 14. 12. 2026.'))
+
     def test_vypadek_obou_zdroju(self):
         fx, src, den, varovani = update.fetch_fx(STARE, zdroje())
         self.assertEqual((fx, src, den), (STARE['fx'], 'ČNB fixing 10.12.2026', '2026-12-10'))

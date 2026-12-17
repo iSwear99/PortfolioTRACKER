@@ -47,11 +47,12 @@ def fetch_fx(old, get=http_get):
         return {**old['fx'], **fx}, f'ČNB fixing {tecky(den)}', den, None
     except Exception as e:
         print(f'[WARN] ČNB nedostupná ({e}).', file=sys.stderr)
+    ecb = lambda den: f'Kurzy ČNB se nepodařilo stáhnout, platí kurzy ECB k {tecky(den, " ")}.'
     try:
         den, fx = kurzy.z_ecb(get(kurzy.ECB_DEN))
-        if den <= den_old: return dict(old['fx']), old['src'], den_old, None   # novější kurzy nejsou, např. víkend
-        return ({**old['fx'], **fx}, f'ECB {tecky(den)}', den,
-                f'Kurzy ČNB se nepodařilo stáhnout, platí kurzy ECB k {tecky(den, " ")}.')
+        if den <= den_old:      # nic novějšího není (např. víkend); kurzy ECB z dřívějška ale dál znamenají výpadek
+            return dict(old['fx']), old['src'], den_old, ecb(den_old) if old['src'].startswith('ECB') else None
+        return {**old['fx'], **fx}, f'ECB {tecky(den)}', den, ecb(den)
     except Exception as e:
         print(f'[WARN] ECB nedostupná ({e}).', file=sys.stderr)
     k_datu = f'kurzy k {tecky(den_old, " ")}' if den_old else 'poslední známé kurzy'

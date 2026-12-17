@@ -18,10 +18,14 @@ def cti(*cesta):
 
 class Zpravy(unittest.TestCase):
     def test_titul_bez_zpravy_se_ohlasi(self):
-        self.assertEqual(zpravy.chybejici(ALERTY, [NU]), ['WIX'])
+        self.assertEqual(zpravy.chybejici(ALERTY, [], [NU]), ['WIX'])
 
     def test_prazdny_text_neni_zprava(self):
-        self.assertEqual(zpravy.chybejici(ALERTY, [dict(NU, text=' ')]), ['NU', 'WIX'])
+        self.assertEqual(zpravy.chybejici(ALERTY, [], [dict(NU, text=' ')]), ['NU', 'WIX'])
+
+    def test_dopoledni_zprava_nevyridi_vecerni_pohyb(self):
+        self.assertEqual(zpravy.chybejici(ALERTY[:1], [NU], [NU]), ['NU'])
+        self.assertEqual(zpravy.chybejici(ALERTY[:1], [NU], [dict(NU, chg_pct=5.2, text='Nový pohyb.')]), [])
 
     def test_smazana_historie_neprojde(self):
         with self.assertRaises(ValueError): zpravy.zkontroluj([STARA], [NU])
@@ -73,6 +77,14 @@ class Zapis(unittest.TestCase):
                 self.assertEqual(kod, 2)
                 self.assertEqual(json.loads(cti(r, 'data', 'news.json')), [STARA])
                 self.assertEqual(cti(r, 'docs', 'index.html'), STRANKA)
+
+
+class Workflow(unittest.TestCase):
+    def test_agent_dostane_jen_token_pro_cteni(self):
+        """Bez github_token si akce vymění přihlášení za token aplikace s právem zápisu."""
+        uloha = cti(KOREN, '.github', 'workflows', 'news.yml').split('\n  zapis:')[0]
+        self.assertIn('contents: read', uloha)
+        self.assertIn('github_token: ${{ github.token }}', uloha)
 
 
 if __name__ == '__main__':

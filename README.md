@@ -54,7 +54,8 @@ Denní změna se tu počítá jinak než ve verzi 1.1, čísla se proto mohou li
 
 - závěr dne = závěrečné ceny burz z denních svíček, hotovost ze snímku a fixing ČNB
   z téhož dne; nezáleží na tom, v kolik hodin GitHub běh spustí,
-- když svíčka chybí nebo se od snímku liší o víc než 25 % (split), platí cena ze snímku,
+- když svíčka chybí nebo se od snímku liší o víc než 25 % (split), platí cena ze snímku;
+  jen u asijských burz se chybějící den bere jako svátek,
 - obchody po závěru dne se odečtou, 7 a 30 dní začíná závěrem dne.
 
 Testy:

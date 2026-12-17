@@ -18,7 +18,6 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
-      id-token: write
     outputs:
       has: ${{ steps.chk.outputs.has }}
     steps:
@@ -38,6 +37,8 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Bez něj by akce agentovi vyměnila přihlášení za token aplikace s právem zápisu
+          github_token: ${{ github.token }}
           prompt: |
             Přečti data/alerts_pending.json. Název firmy ke každému tickeru najdi
             v data/prices.json v poli name a zprávy hledej podle něj, ne podle

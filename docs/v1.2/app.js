@@ -107,6 +107,9 @@ $('retry').addEventListener('click', load);
 // Běhy chodí v různou dobu a některá noc chybí, snímek sám proto závěr spolehlivě nenese.
 // Svíčka vzdálená o víc než čtvrtinu ukazuje na split, po kterém Yahoo přepočte celou historii.
 const MAX_ODCHYLKA = .25;
+// Asijské burzy otevírají dřív, než přijde noční snímek, ten už proto může nést další seanci.
+// U ostatních snímek drží poslední závěr, chybějící svíčka tam znamená svátek i zpoždění Yahoo.
+const ASIE = new Set(['KRW', 'HKD']);
 const pracovni = d => new Date(d + 'T12:00:00Z').getUTCDay() % 6 !== 0;
 function zavery() {
   const dny = new Set(), drzim = {};
@@ -128,7 +131,7 @@ function zaver(d, drzim) {
   let nav = b.nav, burza = false;
   for (const [t, { ccy, qty }] of Object.entries(drzim)) {
     const p0 = b.px[t]; if (!p0) continue;
-    const s = D.series?.[t] || [], c = s.find(x => x[0] === d) ?? (s.at(-1)?.[0] > d ? s.findLast(x => x[0] < d) : null);
+    const s = D.series?.[t] || [], c = s.find(x => x[0] === d) ?? (ASIE.has(ccy) && s.at(-1)?.[0] > d ? s.findLast(x => x[0] < d) : null);
     if (c && Math.abs(c[4] / p0 - 1) <= MAX_ODCHYLKA) { px[t] = c[4]; burza = true; }
     const tehdy = qty - total(D.trades.filter(o => String(o.ticker) === t && o.typ !== 'Option' && o.date > d).map(o => o.qty));
     nav += tehdy * (px[t] * kurz(fx, ccy) - p0 * kurz(b.fx, ccy));
