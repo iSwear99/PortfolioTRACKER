@@ -4,13 +4,14 @@
 Ledger z nich bere kurz ke dni obchodu, výsledek proto nezávisí na dnešním kurzu.
 Doplnění chybějících dní: python scripts/kurzy.py (update.py to dělá sám).
 """
-import json, os
+import json, os, re
 from datetime import date
 
 MENY = ('USD', 'EUR', 'GBP', 'SEK', 'DKK', 'HKD', 'KRW')
 CNB_ROK = ('https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/'
            'kurzy-devizoveho-trhu/rok.txt?rok=')
 PRVNI_ROK = 2022
+ECB_DEN = 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml'
 
 
 def z_cnb_rok(txt):
@@ -26,6 +27,18 @@ def z_cnb_rok(txt):
         tab[f'{r}-{m}-{d}'] = {mena: round(float(v.replace(',', '.')) / mnozstvi, 6)
                                for (mnozstvi, mena), v in zip(sloupce, pole[1:]) if mena in MENY and v.strip()}
     return tab
+
+
+def z_ecb(xml):
+    """Denní kurzy ECB (jednotek měny za euro) -> (den, {měna: Kč za jednotku})."""
+    den = re.search(r"time=['\"]([\d-]+)", xml)[1]
+    za_euro = {m: float(k) for m, k in re.findall(r"currency=['\"](\w+)['\"] rate=['\"]([\d.]+)", xml)}
+    za_euro['EUR'] = 1.0
+    fx = {'CZK': 1.0}
+    for m in MENY:
+        k = za_euro['CZK'] / za_euro[m]
+        fx[m] = round(k, 6 if k < 0.1 else 4)
+    return den, fx
 
 
 def kurz(tab, mena, den):

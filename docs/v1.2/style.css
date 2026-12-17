@@ -53,6 +53,7 @@ h1{font-size:1.125rem;font-weight:800;font-stretch:118%;letter-spacing:-.01em}
 .ghost:active{color:var(--gold)}
 .tabs a{display:flex;align-items:center;justify-content:center;min-height:52px;text-decoration:none;font-weight:600}
 .what{color:var(--hmut)}
+#fxwarn{color:inherit;font-weight:600;margin-top:.375rem}
 .big{padding-block:12px 8px}
 .lead1{display:grid;gap:20px}
 .nav{font-size:clamp(2.5rem,12.4vw,6.5rem);line-height:1;font-weight:700;font-stretch:108%;letter-spacing:-.035em;margin:6px 0 10px;white-space:nowrap}

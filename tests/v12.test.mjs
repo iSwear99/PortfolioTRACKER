@@ -36,7 +36,7 @@ async function stranka(html) {
   const p = prostredi({ fetch: async () => ({ ok: true, text: async () => html }) });
   vm.runInContext(cti('v1.2/app.js'), p.ctx);
   for (let i = 0; i < 5; i++) await new Promise(setImmediate);
-  return { nav: text(p.ids.nav.innerHTML), firmy: vm.runInContext('FIRMY', p.ctx),
+  return { nav: text(p.ids.nav.innerHTML), varovani: p.ids.fxwarn?.textContent ?? '', firmy: vm.runInContext('FIRMY', p.ctx),
     vse: Object.values(p.ids).map(e => text(`${e.innerHTML} ${e.textContent} ${e.tBodies[0].innerHTML}`)).join(' '),
     zahlavi: text(p.ids.facts.innerHTML), figs: text(p.ids.figs.innerHTML), hybatele: text(p.ids.movers.innerHTML),
     grafy: p.grafy, figsTed: () => text(p.ids.figs.innerHTML), zahlaviTed: () => text(p.ids.facts.innerHTML), rozvrh: (...a) => p.ctx.rozvrh(...a),
@@ -178,4 +178,10 @@ test('v1.2 přečte skutečnou stránku 1.1 a nic v ní nechybí', async () => {
   assert.equal(s.nav.replace(/\D/g, ''), String(D.meta.nav));
   assert.doesNotMatch(s.vse, /NaN|undefined|Infinity/);
   assert.deepEqual(D.positions.map(p => p.ticker).filter(t => !s.firmy[t]), []);
+});
+test('výpadek kurzů je vidět u hodnoty portfolia', async () => {
+  const D = data(TYDEN), klid = await v12(D);
+  assert.equal(klid.varovani, '');
+  D.meta.fx_warn = 'Kurzy ČNB se nepodařilo stáhnout, platí kurzy ECB k 14. 12. 2026.';
+  assert.equal((await v12(D)).varovani, D.meta.fx_warn);
 });

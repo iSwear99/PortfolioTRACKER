@@ -537,6 +537,8 @@ function render() {
   const M = D.meta;
   $('nav').innerHTML = `${int(M.nav)}<small>Kč</small>`;
   $('split').innerHTML = `<span class="nw">Cenné papíry a BTC ${int(M.mv)} Kč</span>, <span class="nw">hotovost ${int(M.cash)} Kč</span>`;
+  $('fxwarn').textContent = M.fx_warn ?? '';
+  $('fxwarn').hidden = !M.fx_warn;
   if (!$('fb').options[1]) {
     sortable($('pos'), posS, drawPos); sortable($('tr'), trS, drawTr);
     [...new Set(D.trades.map(t => t.broker))].sort().forEach(b => $('fb').append(new Option(b)));

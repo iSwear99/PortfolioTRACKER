@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 """Aktualizace portfolia: Twelve Data + záloha Yahoo Finance + kurzy ČNB."""
-import json, os, sys, time, urllib.request, urllib.parse
+import json, os, re, sys, time, urllib.request, urllib.parse
 from datetime import datetime, timezone
 try:
     from zoneinfo import ZoneInfo
     PRAGUE = ZoneInfo('Europe/Prague')
 except Exception:  # fallback, kdyby chyběla tzdata
     PRAGUE = None
+import kurzy
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def p(*a): return os.path.join(ROOT, *a)
@@ -21,25 +22,40 @@ def http_get(url, timeout=25):
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode('utf-8')
 
-def fetch_cnb_fx(old_fx):
-    fx = dict(old_fx); src = 'poslední známé kurzy'
+def z_cnb_den(txt):
+    """Denní kurzovní lístek ČNB -> (den, {měna: Kč za jednotku}). Neúplný lístek je chyba."""
+    radky = txt.strip().split('\n')
+    d, m, r = radky[0].split(' ')[0].split('.')
+    fx = {'CZK': 1.0}
+    for line in radky[2:]:
+        parts = line.split('|')
+        if len(parts) != 5 or parts[3] not in kurzy.MENY: continue
+        rate = float(parts[4].replace(',', '.')) / float(parts[2])
+        fx[parts[3]] = round(rate, 6 if rate < 0.1 else 4)
+    chybi = set(kurzy.MENY) - set(fx)
+    if chybi: raise ValueError(f'v lístku chybí {", ".join(sorted(chybi))}')
+    return f'{r}-{m}-{d}', fx
+
+def fetch_fx(old, get=http_get):
+    """Kurzy ČNB, při výpadku ECB, jinak poslední známé. `old` je obsah data/fx.json.
+    Vrací (kurzy, popis zdroje, den kurzů, varování pro web nebo None)."""
+    den_old = old.get('date') or '-'.join(reversed((re.findall(r'(\d+)\.(\d+)\.(\d{4})', old.get('src', '')) or [()])[0]))
+    tecky = lambda den, mezera='': f'{mezera}'.join(f'{int(x)}.' for x in den.split('-')[:0:-1]) + mezera + den[:4]
     try:
-        txt = http_get('https://www.cnb.cz/cs/financni-trhy/devizovy-trh/'
-                       'kurzy-devizoveho-trhu/kurzy-devizoveho-trhu/denni_kurz.txt')
-        lines = txt.strip().split('\n')
-        date_line = lines[0].split(' ')[0]
-        for line in lines[2:]:
-            parts = line.split('|')
-            if len(parts) != 5: continue
-            qty = float(parts[2]); code = parts[3]
-            rate = float(parts[4].replace(',', '.')) / qty
-            if code in ('USD', 'EUR', 'GBP', 'SEK', 'DKK', 'HKD', 'KRW'):
-                fx[code] = round(rate, 6 if rate < 0.1 else 4)
-        fx['CZK'] = 1.0
-        src = f'ČNB fixing {date_line}'
+        den, fx = z_cnb_den(get('https://www.cnb.cz/cs/financni-trhy/devizovy-trh/'
+                                'kurzy-devizoveho-trhu/kurzy-devizoveho-trhu/denni_kurz.txt'))
+        return {**old['fx'], **fx}, f'ČNB fixing {tecky(den)}', den, None
     except Exception as e:
         print(f'[WARN] ČNB nedostupná ({e}).', file=sys.stderr)
-    return fx, src
+    try:
+        den, fx = kurzy.z_ecb(get(kurzy.ECB_DEN))
+        if den <= den_old: return dict(old['fx']), old['src'], den_old, None   # novější kurzy nejsou, např. víkend
+        return ({**old['fx'], **fx}, f'ECB {tecky(den)}', den,
+                f'Kurzy ČNB se nepodařilo stáhnout, platí kurzy ECB k {tecky(den, " ")}.')
+    except Exception as e:
+        print(f'[WARN] ECB nedostupná ({e}).', file=sys.stderr)
+    k_datu = f'kurzy k {tecky(den_old, " ")}' if den_old else 'poslední známé kurzy'
+    return dict(old['fx']), old['src'], den_old, f'Kurzy ČNB ani ECB se nepodařilo stáhnout, platí {k_datu}.'
 
 def fetch_cnb_prev(old_fx):
     """Předchozí ČNB fixing (předposlední vyhlášený den) — pro denní změnu s kurzem.
@@ -224,10 +240,16 @@ def xirr(flows, nav, asof):
 def main():
     static = jload(p('data', 'portfolio.json'))
     seed = jload(p('data', 'prices.json'))
-    fxold = jload(p('data', 'fx.json'))['fx']
+    fxold = jload(p('data', 'fx.json'))
 
-    fx, fx_src = fetch_cnb_fx(fxold)
-    fx_prev = fetch_cnb_prev(fxold)
+    fx, fx_src, fx_den, fx_warn = fetch_fx(fxold)
+    if fx_warn: print(f'::warning::{fx_warn}')
+    try:                                    # historické fixingy pro ledger.py, dny z výpadku se doplní samy
+        cnb = p('data', 'cnb.json')
+        kurzy.uloz(cnb, kurzy.dopln(kurzy.nacti(cnb), http_get))
+    except Exception as e:
+        print(f'[WARN] historické kurzy ČNB nedoplněny ({e}).', file=sys.stderr)
+    fx_prev = fetch_cnb_prev(fxold['fx'])
     prices, ok, failed = fetch_prices(seed)
     rec = fetch_yahoo(prices, failed)
     prev_px, series = fetch_prev_close(static['positions'])
@@ -240,6 +262,7 @@ def main():
     meta['asof'] = now
     meta['irr'] = xirr(static['flows'], meta['nav'], now[:10])
     meta['fx_src'] = fx_src
+    meta['fx_warn'] = fx_warn
     note = f'{len(ok)}/{len(prices)} cen z Twelve Data'
     if rec: note += f'; {len(rec)} z Yahoo ({", ".join(rec)})'
     if failed: note += f'; bez aktualizace: {", ".join(failed)}'
@@ -271,7 +294,7 @@ def main():
     hist = thin_history(hist, now[:10])
 
     jsave(p('data', 'prices.json'), prices)
-    jsave(p('data', 'fx.json'), dict(fx=fx, src=fx_src))
+    jsave(p('data', 'fx.json'), dict(fx=fx, src=fx_src, date=fx_den))
     jsave(p('data', 'nav_history.json'), hist)
 
     news_path = p('data', 'news.json')
