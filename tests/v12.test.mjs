@@ -31,12 +31,14 @@ function prostredi(extra = {}) {
   ctx.window = ctx;
   return { ctx, ids, grafy };
 }
-async function v12(D) {
-  const html = cti('template.html').replace('__DATA__', () => JSON.stringify(D));
+const v12 = D => stranka(cti('template.html').replace('__DATA__', () => JSON.stringify(D)));
+async function stranka(html) {
   const p = prostredi({ fetch: async () => ({ ok: true, text: async () => html }) });
   vm.runInContext(cti('v1.2/app.js'), p.ctx);
   for (let i = 0; i < 5; i++) await new Promise(setImmediate);
-  return { zahlavi: text(p.ids.facts.innerHTML), figs: text(p.ids.figs.innerHTML), hybatele: text(p.ids.movers.innerHTML),
+  return { nav: text(p.ids.nav.innerHTML), firmy: vm.runInContext('FIRMY', p.ctx),
+    vse: Object.values(p.ids).map(e => text(`${e.innerHTML} ${e.textContent} ${e.tBodies[0].innerHTML}`)).join(' '),
+    zahlavi: text(p.ids.facts.innerHTML), figs: text(p.ids.figs.innerHTML), hybatele: text(p.ids.movers.innerHTML),
     grafy: p.grafy, figsTed: () => text(p.ids.figs.innerHTML), zahlaviTed: () => text(p.ids.facts.innerHTML), rozvrh: (...a) => p.ctx.rozvrh(...a),
     pozice: text(p.ids.pos.tBodies[0].innerHTML),
     graf: async o => { vm.runInContext(`setPeriod('${o}')`, p.ctx); await new Promise(setImmediate); return p.grafy.at(-1).data.datasets[0].data.at(-1).y; } };
@@ -169,4 +171,11 @@ test('když období začíná o víkendu, platí páteční závěr', async () =
   const s = await v12(data([snimek('2026-12-05T02:00', 100), snimek('2026-12-06T17:00', 104), snimek('2026-12-13T10:00', 130)]));
   await s.graf('7d');
   assert.match(s.figsTed(), /^\+6 000 Kč .*4\. 12\. 2026 až 13\. 12\. 2026/);
+});
+test('v1.2 přečte skutečnou stránku 1.1 a nic v ní nechybí', async () => {
+  const html = cti('index.html'), s = await stranka(html);
+  const D = JSON.parse(html.match(/const D = (.*);\nconst CZK/)[1]);
+  assert.equal(s.nav.replace(/\D/g, ''), String(D.meta.nav));
+  assert.doesNotMatch(s.vse, /NaN|undefined|Infinity/);
+  assert.deepEqual(D.positions.map(p => p.ticker).filter(t => !s.firmy[t]), []);
 });
