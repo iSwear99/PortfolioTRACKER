@@ -3,4 +3,4 @@ __pycache__/
 .env
 .claude/
 .superpowers/
-docs/v1.2/nahled-iphone.html
+docs/v1.2/nahled*.html
