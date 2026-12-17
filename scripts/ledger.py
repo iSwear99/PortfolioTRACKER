@@ -6,7 +6,8 @@ mimo repozitář.
 
 Vstupy:  data/portfolio.json   (trades, others, flows, positions, cash)
          data/conversions.json (měnové konverze IBKR + Patria)
-         data/fx.json          (aktuální kurzy — pro nerealizovaný FX a fallback)
+         data/fx.json          (aktuální kurzy — jen pro nerealizovaný FX a ocenění)
+         data/cnb.json         (historické fixingy ČNB — záložní kurz ke dni události)
 Výstupy: - do data/portfolio.json zapíše u obchodů `kurz_hist` a `rplczk`
            (realizovaný P/L v CZK historickými kurzy) a u položek `others`
            pole `czk` (hist. přepočet),
@@ -25,11 +26,12 @@ Metodika (shodná s původní validovanou verzí):
   prodeje − CZK pořizovací cena prodaného podílu,
 - Patria konverze se řadí o 3 dny dříve (probíhají k vypořádání, obchod je
   datem pokynu — jinak by nákup předběhl vlastní konverzi),
-- nekryté čerpání měny (chybějící konverze v datech) se ocení aktuálním
-  kurzem a vykáže v summary jako `shortfall`.
+- nekryté čerpání měny (chybějící konverze v datech) se ocení kurzem
+  ČNB ke dni události a vykáže v summary jako `shortfall`.
 """
 import json, os, sys, collections
 from datetime import date, timedelta
+from kurzy import kurz
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def p(*a): return os.path.join(ROOT, *a)
@@ -55,7 +57,8 @@ def shift(d, n=-3):
 def run():
     port = jload(p('data', 'portfolio.json'))
     conv = jload(p('data', 'conversions.json'))
-    NOW = jload(p('data', 'fx.json'))['fx']          # aktuální kurzy (fallback + ocenění)
+    NOW = jload(p('data', 'fx.json'))['fx']          # aktuální kurzy, jen pro ocenění v souhrnech
+    CNB = jload(p('data', 'cnb.json'))               # historické fixingy pro záložní kurz
 
     # ---------- fronta událostí (datum, priorita) ----------
     # priorita: 0 vklad/výběr, 1 konverze, 2 obchod, 3 ostatní položky
@@ -71,6 +74,15 @@ def run():
         if x['amt'] != 0:
             ev.append((x['date'], 3, 'item', i))
     ev.sort(key=lambda e: (e[0], e[1]))
+
+    den = ev[-1][0] if ev else ''
+    if den and (date.fromisoformat(den) - date.fromisoformat(max(CNB))).days > 7:
+        print(f'VAROVÁNÍ: kurzy ČNB končí {max(CNB)}, poslední událost je {den}; doplň kurzy: python scripts/kurzy.py')
+        sys.exit(2)
+
+    def zaloha(ccy):
+        """Kurz ČNB ke dni právě zpracovávané události."""
+        return kurz(CNB, ccy, den)
 
     # ---------- ledger ----------
     cur = {}                                  # (broker, ccy) -> {q, czk}
@@ -93,7 +105,7 @@ def run():
             s['czk'] = 0.0
             return
         if s['q'] < MICRO_UNITS:                       # nemateriální zbytek → fallback
-            target = s['q'] * NOW[ccy]
+            target = s['q'] * zaloha(ccy)
             if abs(s['czk'] - target) > EPS:
                 fx_writeoff[(br, ccy)] += s['czk'] - target
                 s['czk'] = target
@@ -101,10 +113,10 @@ def run():
     def rate(br, ccy):
         if ccy == 'CZK': return 1.0
         s = cur.get((br, ccy))
-        if not s or s['q'] <= EPS: return NOW[ccy]
+        if not s or s['q'] <= EPS: return zaloha(ccy)
         r = s['czk'] / s['q']
         lo, hi = BANDS.get(ccy, (None, None))
-        if lo is not None and not (lo <= r <= hi): return NOW[ccy]  # Ø mimo pásmo → fallback
+        if lo is not None and not (lo <= r <= hi): return zaloha(ccy)  # Ø mimo pásmo → fallback
         return r
 
     def add(br, ccy, amt, czk):
@@ -114,7 +126,7 @@ def run():
         # jinak nedůvěryhodný Ø kurz mikrozůstatku kontaminuje nový příliv (kořen
         # Patria USD Ø 24,9: přežívající ~6 USD z 2022 přebíjel čerstvé USD z 2024).
         if ccy != 'CZK' and amt > EPS and EPS < s['q'] < max(MICRO_UNITS, 0.01 * amt):
-            target = s['q'] * NOW[ccy]
+            target = s['q'] * zaloha(ccy)
             fx_writeoff[(br, ccy)] += s['czk'] - target
             s['czk'] = target
         s['q'] += amt; s['czk'] += czk
@@ -132,7 +144,7 @@ def run():
         else:
             sh = amt - max(s['q'], 0)
             shortfall[(br, ccy)] += sh
-            czk = (s['czk'] if s['q'] > EPS else 0) + sh * NOW[ccy]
+            czk = (s['czk'] if s['q'] > EPS else 0) + sh * zaloha(ccy)
             s['q'] -= amt
             s['czk'] = 0.0
         if -EPS < s['q'] < EPS: s['q'] = 0.0; s['czk'] = 0.0
@@ -140,9 +152,10 @@ def run():
         return czk
 
     for d, prio, kind, pl in ev:
+        den = d
         if kind == 'cash':
             ccy, a, br = pl
-            add(br, ccy, a, a if ccy == 'CZK' else a * NOW[ccy])
+            add(br, ccy, a, a if ccy == 'CZK' else a * zaloha(ccy))
 
         elif kind == 'fx':
             br = pl['broker']; b = pl['base']; q = pl['quote']
