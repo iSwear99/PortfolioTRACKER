@@ -191,3 +191,8 @@ test('každý držený titul má v prices.json název pro news agenta', () => {
   assert.deepEqual(json('portfolio.json').positions.map(p => p.ticker).filter(t => !ceny[t]?.name), []);
   assert.match(ceny.NOV.name, /Novo Nordisk/);
 });
+test('pruhy u hybatelů neschová pravidlo pro sloupce tabulek', () => {
+  const skryte = [...cti('v1.2/style.css').matchAll(/([^{}]+)\{display:none\}/g)].flatMap(m => m[1].split(',').map(s => s.trim()));
+  const pruhy = cti('v1.2/app.js').match(/class="track"[^`]*?<i class="\$\{v > 0 \? '(\w+)' : '(\w+)'\}/).slice(1);
+  assert.deepEqual(pruhy.filter(c => skryte.includes('.' + c)), []);
+});

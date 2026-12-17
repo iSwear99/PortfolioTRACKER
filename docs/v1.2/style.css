@@ -115,7 +115,7 @@ h3{font-size:1rem;font-weight:700}
 .mv .val{text-align:right;font-weight:600}
 .track{position:relative;height:20px;background:linear-gradient(var(--ctl),var(--ctl)) 50% 0/1px 100% no-repeat}
 .track i{position:absolute;top:0;bottom:0;min-width:2px}
-.track .p{left:50%;background:var(--up);border-radius:0 4px 4px 0} .track .n{right:50%;background:var(--dn);border-radius:4px 0 0 4px}
+.track .plus{left:50%;background:var(--up);border-radius:0 4px 4px 0} .track .minus{right:50%;background:var(--dn);border-radius:4px 0 0 4px}
 .recon{margin-top:14px;border-top:1px solid var(--ctl)}
 .recon div{display:flex;justify-content:space-between;gap:16px;padding:7px 0}
 .recon dt{color:var(--mut)} .recon dd{text-align:right;white-space:nowrap}

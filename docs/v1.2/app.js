@@ -308,7 +308,7 @@ function drawMovers() {
   const other = sum - total(rows.map(x => x[1])) - (fx ?? 0);
   const line = (label, v, c = '') => `<div class="${c}"><dt>${label}</dt><dd class="${cls(v)}">${sign(v)} Kč</dd></div>`;
   box.innerHTML = (top.length ? top.map(([t, v]) => `<button type="button" class="mv" data-t="${esc(t)}"><b>${jmeno(t)}</b>
-      <span class="track" aria-hidden="true"><i class="${v > 0 ? 'p' : 'n'}" style="width:${(Math.abs(v) / max * 50).toFixed(1)}%"></i></span><span class="val ${cls(v)}">${sign(v)}</span></button>`).join('')
+      <span class="track" aria-hidden="true"><i class="${v > 0 ? 'plus' : 'minus'}" style="width:${(Math.abs(v) / max * 50).toFixed(1)}%"></i></span><span class="val ${cls(v)}">${sign(v)}</span></button>`).join('')
     : '<p class="empty">Žádný titul se v tomto období nepohnul.</p>')
     + '<dl class="recon">' + (rest.length ? line(`Ostatní tituly (${rest.length})`, total(rest.map(x => x[1]))) : '')
     + (fx == null ? '' : line('Kurzy měn', fx))
