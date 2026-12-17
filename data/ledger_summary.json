@@ -1,25 +1,23 @@
 {
- "basis_hist_czk": 4448995,
- "realized_hist_czk": 803300,
- "others_hist_czk": 90681,
+ "basis_hist_czk": 4398715,
+ "realized_hist_czk": 762982,
+ "others_hist_czk": 89985,
  "fx_realized_czk": {
-  "Patria|USD": -9792,
-  "IBKR|USD": -17046,
+  "Patria|USD": -10456,
+  "IBKR|USD": -26937,
   "IBKR|EUR": 0,
   "IBKR|GBP": 0
  },
- "fx_unrealized_cash_czk": -5213,
+ "fx_unrealized_cash_czk": -540,
  "fx_writeoff_czk": {
-  "Patria|USD": 26468,
-  "Patria|EUR": 69,
-  "IBKR|USD": 18701,
-  "IBKR|EUR": 18,
-  "IBKR|SEK": 8,
-  "IBKR|GBP": -3,
-  "IBKR|HKD": -10
+  "Patria|USD": 24553,
+  "Patria|EUR": 70,
+  "IBKR|USD": 18729,
+  "IBKR|SEK": 2,
+  "IBKR|GBP": 22
  },
- "fx_writeoff_total_czk": 45250,
- "residual_czk": -13809,
+ "fx_writeoff_total_czk": 43376,
+ "residual_czk": -15985,
  "currency_ledger": {
   "Patria|CZK": {
    "q": 0.42,
@@ -28,13 +26,13 @@
   },
   "Patria|USD": {
    "q": 1257.01,
-   "czk": 33325.9,
-   "avg": 26.512
+   "czk": 31616.57,
+   "avg": 25.1522
   },
   "Patria|EUR": {
    "q": 546.04,
-   "czk": 13588.79,
-   "avg": 24.8863
+   "czk": 13455.38,
+   "avg": 24.642
   },
   "IBKR|CZK": {
    "q": 11.36,
@@ -43,8 +41,8 @@
   },
   "IBKR|USD": {
    "q": 3599.8,
-   "czk": 81161.12,
-   "avg": 22.546
+   "czk": 80318.76,
+   "avg": 22.312
   },
   "IBKR|HKD": {
    "q": 0.0,
@@ -53,8 +51,8 @@
   },
   "IBKR|EUR": {
    "q": 1832.26,
-   "czk": 44835.4,
-   "avg": 24.47
+   "czk": 44523.92,
+   "avg": 24.3
   },
   "IBKR|SEK": {
    "q": 0.0,
@@ -63,8 +61,8 @@
   },
   "IBKR|GBP": {
    "q": 3155.18,
-   "czk": 92572.98,
-   "avg": 29.34
+   "czk": 92099.7,
+   "avg": 29.19
   },
   "Anycoin|CZK": {
    "q": 204.0,
@@ -73,8 +71,8 @@
   },
   "IBKR|DKK": {
    "q": 1110.32,
-   "czk": 3635.19,
-   "avg": 3.274
+   "czk": 3641.85,
+   "avg": 3.28
   },
   "IBKR|KRW": {
    "q": 0.0,
@@ -85,11 +83,11 @@
  "stock_ledger": {
   "Patria|CSPX": {
    "q": 30.0,
-   "czk_cost": 290444.84
+   "czk_cost": 290443.63
   },
   "Patria|PYPL": {
    "q": 150.0,
-   "czk_cost": 188909.47
+   "czk_cost": 186794.71
   },
   "Patria|VOW3": {
    "q": 18.0,
@@ -97,11 +95,11 @@
   },
   "IBKR|BYDDY": {
    "q": 950.0,
-   "czk_cost": 233811.79
+   "czk_cost": 225915.31
   },
   "Patria|KWEB": {
    "q": 175.0,
-   "czk_cost": 100861.64
+   "czk_cost": 100848.06
   },
   "Patria|SOFI": {
    "q": 300.0,
@@ -109,43 +107,43 @@
   },
   "IBKR|DIDIY": {
    "q": 1000.0,
-   "czk_cost": 100031.03
+   "czk_cost": 100030.45
   },
   "IBKR|MSFT": {
    "q": 15.0,
-   "czk_cost": 135124.27
+   "czk_cost": 132981.09
   },
   "IBKR|SOFI": {
    "q": 650.0,
-   "czk_cost": 288899.41
+   "czk_cost": 288898.26
   },
   "IBKR|ASML": {
    "q": 6.0,
-   "czk_cost": 98119.21
+   "czk_cost": 98120.25
   },
   "IBKR|BABA": {
    "q": 120.0,
-   "czk_cost": 326867.67
+   "czk_cost": 323358.71
   },
   "IBKR|EEFT": {
    "q": 120.0,
-   "czk_cost": 189210.68
+   "czk_cost": 189193.89
   },
   "IBKR|NU": {
    "q": 1000.0,
-   "czk_cost": 310479.11
+   "czk_cost": 314023.26
   },
   "IBKR|EVO": {
    "q": 80.0,
-   "czk_cost": 112483.82
+   "czk_cost": 112481.83
   },
   "IBKR|WIZZ": {
    "q": 300.0,
-   "czk_cost": 102203.4
+   "czk_cost": 98981.77
   },
   "IBKR|WIX": {
    "q": 50.0,
-   "czk_cost": 100226.32
+   "czk_cost": 100225.5
   },
   "IBKR|JD 17OCT25 34 P": {
    "q": 1.0,
@@ -157,11 +155,11 @@
   },
   "IBKR|PYPL": {
    "q": 175.0,
-   "czk_cost": 209761.17
+   "czk_cost": 209746.98
   },
   "IBKR|VOW3": {
    "q": 36.0,
-   "czk_cost": 88774.39
+   "czk_cost": 82173.59
   },
   "IBKR|PFE 21NOV25 24 P": {
    "q": 2.0,
@@ -169,7 +167,7 @@
   },
   "IBKR|JD": {
    "q": 200.0,
-   "czk_cost": 120606.72
+   "czk_cost": 120596.02
   },
   "IBKR|PYPL 14NOV25 65 P": {
    "q": 1.0,
@@ -177,11 +175,11 @@
   },
   "IBKR|NICE": {
    "q": 40.0,
-   "czk_cost": 92884.35
+   "czk_cost": 92876.11
   },
   "IBKR|NOV": {
    "q": 130.0,
-   "czk_cost": 137405.51
+   "czk_cost": 137405.07
   },
   "Anycoin|BTC": {
    "q": 0.1095,
@@ -189,7 +187,7 @@
   },
   "IBKR|TTD": {
    "q": 150.0,
-   "czk_cost": 98303.22
+   "czk_cost": 98302.65
   },
   "IBKR|NU 06MAR26 17 P": {
    "q": 5.0,
@@ -197,35 +195,35 @@
   },
   "Patria|AMZN": {
    "q": 30.0,
-   "czk_cost": 131427.85
+   "czk_cost": 130137.58
   },
   "IBKR|UBER": {
    "q": 65.0,
-   "czk_cost": 104693.59
+   "czk_cost": 103960.27
   },
   "IBKR|GRAB": {
    "q": 1500.0,
-   "czk_cost": 123608.44
+   "czk_cost": 113230.07
   },
   "IBKR|4GLD": {
    "q": 30.0,
-   "czk_cost": 83305.67
+   "czk_cost": 82726.92
   },
   "IBKR|AVGO": {
    "q": 9.0,
-   "czk_cost": 71689.52
+   "czk_cost": 65670.34
   },
   "IBKR|NVDA": {
    "q": 25.0,
-   "czk_cost": 98460.7
+   "czk_cost": 96710.79
   },
   "IBKR|000660": {
    "q": 5.0,
-   "czk_cost": 93136.86
+   "czk_cost": 91481.57
   },
   "Patria|GOOG": {
    "q": 15.0,
-   "czk_cost": 114329.18
+   "czk_cost": 108465.09
   }
  },
  "shortfalls": {

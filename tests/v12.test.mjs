@@ -185,3 +185,9 @@ test('výpadek kurzů je vidět u hodnoty portfolia', async () => {
   D.meta.fx_warn = 'Kurzy ČNB se nepodařilo stáhnout, platí kurzy ECB k 14. 12. 2026.';
   assert.equal((await v12(D)).varovani, D.meta.fx_warn);
 });
+test('každý držený titul má v prices.json název pro news agenta', () => {
+  const json = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url), 'utf8'));
+  const ceny = json('prices.json');
+  assert.deepEqual(json('portfolio.json').positions.map(p => p.ticker).filter(t => !ceny[t]?.name), []);
+  assert.match(ceny.NOV.name, /Novo Nordisk/);
+});
