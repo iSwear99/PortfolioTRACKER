@@ -6,19 +6,21 @@ on:
     types: [completed]
   workflow_dispatch: {}
 
-permissions:
-  contents: write
-  id-token: write
-
 concurrency:
   group: update
   cancel-in-progress: false
 
 jobs:
+  # Agent zprávy jen napíše. Čte cizí weby, proto nemá právo zápisu ani klíč k cenám.
   news:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      has: ${{ steps.chk.outputs.has }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,27 +33,20 @@ jobs:
           else
             echo "has=false" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/setup-python@v5
-        if: steps.chk.outputs.has == 'true'
-        with:
-          python-version: '3.12'
-      - name: Git identita pro commit agenta
-        if: steps.chk.outputs.has == 'true'
-        run: |
-          git config user.name  "portfolio-news-bot"
-          git config user.email "actions@users.noreply.github.com"
       - name: Vysvětlit pohyby (Claude)
         if: steps.chk.outputs.has == 'true'
         uses: anthropics/claude-code-action@v1
-        env:
-          TWELVE_DATA_KEY: ${{ secrets.TWELVE_DATA_KEY }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
-            Přečti data/alerts_pending.json. Pro každý titul vyhledej na webu
+            Přečti data/alerts_pending.json. Název firmy ke každému tickeru najdi
+            v data/prices.json v poli name a zprávy hledej podle něj, ne podle
+            samotného tickeru (NOV je Novo Nordisk, ne NOV Inc.). Pro každý titul
+            vyhledej na webu
             cenotvornou příčinu pohybu (výsledky, guidance, up/downgrade, M&A,
             regulace, korporátní akce, sektorová zpráva). Do data/news.json PŘIDEJ
-            záznamy {ticker, date, chg_pct, text, source, source_time}: text = JEDNA
+            záznamy {ticker, date, chg_pct, text, source, source_time}: date = datum
+            z pole ts daného alertu, text = JEDNA
             česká věta, věcná, bez doporučení. Pokud pohyb souvisí s konkrétní
             datovatelnou událostí — klidně i starší než dnešní (doznívající reakce
             na výsledky, downgrade, regulaci apod.) — uveď ji jako příčinu a vyplň
@@ -59,7 +54,51 @@ jobs:
             + nejpravděpodobnější tržní/sektorový kontext se source = null použij
             JEN tehdy, když k pohybu žádná konkrétní ověřitelná událost neexistuje.
             NIKDY si zdroj ani událost nevymýšlej. Starší záznamy v news.json
-            zachovej (historie), duplicitní ticker+date přepiš. Vyprázdni
-            alerts_pending.json (zapiš []), spusť python scripts/update.py,
-            commitni a pushni do main.
-          claude_args: --allowedTools "WebSearch,WebFetch,Bash(python*),Edit,Read,Write,Bash(git*)" --max-turns 60 --model claude-opus-5 --verbose
+            zachovej (historie), duplicitní ticker+date přepiš. Texty piš bez HTML
+            a bez znaku <. Měň jen data/news.json a ulož ho průběžně po každém
+            titulu. Skripty nespouštěj a necommituj, zápis udělá další krok.
+          claude_args: --allowedTools "WebSearch,WebFetch,Read,Edit,Write" --max-turns 60 --model claude-opus-5 --verbose
+      - name: Předat zprávy k zápisu
+        if: ${{ !cancelled() && steps.chk.outputs.has == 'true' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: zpravy
+          path: data/news.json
+          retention-days: 7
+
+  # Samostatná úloha: akce agenta po sobě maže přihlášení ke gitu, push by v ní neprošel.
+  zapis:
+    needs: news
+    if: ${{ !cancelled() && needs.news.outputs.has == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v8
+        with:
+          name: zpravy
+          path: nove
+      - name: Zkontrolovat a vložit zprávy
+        id: zapis
+        run: python scripts/zpravy.py nove/news.json
+      - name: Commit zpráv
+        run: |
+          git config user.name  "portfolio-news-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/news.json data/alerts_pending.json docs/index.html
+          git diff --cached --quiet || git commit -m "zprávy: příčiny pohybů $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push
+      - name: Ohlásit tituly bez zprávy
+        if: steps.zapis.outputs.chybi != ''
+        env:
+          CHYBI: ${{ steps.zapis.outputs.chybi }}
+        run: |
+          echo "::error::Bez zprávy zůstaly: $CHYBI"
+          exit 1
