@@ -650,10 +650,10 @@
  {
   "ticker": "NVDA",
   "date": "2026-12-17",
-  "chg_pct": 7.86,
-  "text": "Akcie vyskočila v pokračující úlevové vlně na čipech poté, co podle čínské agentury Xinhua dala schůzka Trumpa a Si v Miami najevo ochotu USA povolit širší vývoz čipů do Číny, trh zároveň vyhlížel slyšení ministra obchodu Lutnicka k vymáhání exportních restrikcí na pokročilé AI čipy a Bloomberg informoval o jednání Anthropicu o úvěru zhruba 17 mld. USD na nákup čipů Nvidia, přičemž Bank of America zopakovala doporučení Buy s cílovou cenou 280 USD.",
-  "source": "Investing.com",
-  "source_time": "2026-12-17 07:20"
+  "chg_pct": 3.45,
+  "text": "Akcie pokračovala v rally, v průběhu seance až o 10 %, kterou nastartoval čínský výklad schůzky Trumpa a Si o ochotě USA povolit širší vývoz čipů do Číny, a zisky udržela i během slyšení ministra obchodu Lutnicka v senátním bankovním výboru, kde odmítl osobní odpovědnost za pašování čipů do Číny, rozhodnutí neuvést singapurskou firmu Megaspeed na sankční seznam přičetl obchodním vyjednavačům a uvedl, že obžaloba Alice Huang spojené s Megaspeedem přijde velmi brzy, takže ze slyšení nevzešla žádná nová omezení přímo pro Nvidii.",
+  "source": "Yahoo Finance / CBS News",
+  "source_time": "2026-12-17"
  },
  {
   "ticker": "ASML",
@@ -666,8 +666,24 @@
  {
   "ticker": "AVGO",
   "date": "2026-12-17",
-  "chg_pct": 3.32,
-  "text": "Bez zjevné zprávy — titul pokračoval v růstu spolu s celým čipovým sektorem díky optimismu ohledně širšího přístupu amerických čipů na čínský trh a očekávání výsledků Micronu po závěru obchodování, zatímco předchozí den akcie přidala zhruba 3 % po zprávě o spolupráci se SpaceX na AI čipu, kterou Elon Musk následně označil za nepravdivou.",
+  "chg_pct": 3.62,
+  "text": "Akcie zrychlila růst v pokračující rally polovodičů, během níž index Nasdaq Composite přidával 3,9 %, přičemž dozníval i efekt analýzy Bernsteinu z 15. prosince, jež označila Broadcom za svou nejlepší volbu v polovodičích s cílovou cenou 475 USD kvůli expozici vůči AI výdajům Anthropicu a OpenAI, a stejný krok udělala i Bank of America, která vyměnila Nvidii za Broadcom jako svůj hlavní čipový tip s cílem 425 USD.",
+  "source": "Yahoo Finance / Longbridge",
+  "source_time": "2026-12-15"
+ },
+ {
+  "ticker": "DIDIY",
+  "date": "2026-12-17",
+  "chg_pct": -4.38,
+  "text": "Bez zjevné zprávy — málo likvidní ADR oslabila proti trhu v den, kdy index Nasdaq Composite přidával 3,9 % díky návratu zájmu o americké AI tituly, a odevzdala tak část skoku o 9 % z 12. prosince, zatímco v pozadí dál působí snížení ratingu od JPMorgan z 1. prosince na Neutral s cílovou cenou 4 USD a chybějící termín přesunu listingu do Hongkongu.",
+  "source": null,
+  "source_time": null
+ },
+ {
+  "ticker": "NICE",
+  "date": "2026-12-17",
+  "chg_pct": 2.57,
+  "text": "Bez zjevné zprávy — ADR pokračovalo v odrazu ode dna spolu se širokým růstem technologických akcií, kdy index Nasdaq Composite přidával 3,9 %, bez vlastní firemní zprávy k tomuto dni, přičemž titul zůstává pod tlakem snížení ratingu od Wedbushe z 8. prosince na Neutral s cílovou cenou sraženou ze 170 na 120 USD a snížení výhledu marže volného cash flow na 10 až 12 % oznámeného na konferenci Nasdaqu v Londýně 9. prosince.",
   "source": null,
   "source_time": null
  }
