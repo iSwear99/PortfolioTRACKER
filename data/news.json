@@ -630,5 +630,13 @@
   "text": "Akcie aerolinky klesla spolu se sektorem poté, co ropa Brent vyskočila o 2,8 % na 85,54 USD za barel z úterního zúčtování 83,17 USD, nejníže od začátku srpna, kvůli překvapivému poklesu amerických zásob ropy o 1,43 mil. barelů podle API a útoku dronem na tanker u Basry.",
   "source": "FinanceFeeds",
   "source_time": "2026-12-16"
+ },
+ {
+  "ticker": "BYDDY",
+  "date": "2026-12-17",
+  "chg_pct": -3.03,
+  "text": "Akcie dál oslabila poté, co Goldman Sachs snížila cílovou cenu BYD na 91 HKD ze 124 HKD při ponechání doporučení Buy a zároveň predikovala pro rok 2027 další pokles zisků čínského odvětví elektromobilů o 9 % po očekávaném propadu o 22 % v roce 2026 kvůli dražším materiálům, nižším vývozním daňovým rabatům a silnějšímu jüanu; tlak přidalo varování BYD před možnými britskými cly na vozy vyrobené v Číně a nárůst krátkých pozic na hongkongských akciích o 37 % za měsíc.",
+  "source": "ad-hoc-news.de / boerse-global",
+  "source_time": "2026-12-16 18:43"
  }
 ]
