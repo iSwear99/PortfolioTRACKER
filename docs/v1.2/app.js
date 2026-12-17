@@ -30,7 +30,7 @@ const jmeno = t => esc(t === '000660' ? 'HYNIX' : t);              // samotné �
 const firma = t => esc(FIRMY[t] || '');
 const newsText = s => esc(s).replace(/\s+\u2014\s+/g, ', ');       // news agent píše dlouhé pomlčky
 
-let D, H, G = {}, per = 'day';
+let D, H, Z = [], G = {}, per = 'day';             // Z = závěry obchodních dnů
 
 /* ---------- Motiv ---------- */
 const root = document.documentElement;
@@ -89,6 +89,7 @@ async function load() {
     return;
   }
   H = D.history || [];
+  Z = zavery();
   denPozic();
   skupiny();
   $('state').hidden = true;
@@ -102,19 +103,42 @@ async function load() {
 $('retry').addEventListener('click', load);
 
 /* ---------- Výpočty období ---------- */
-// Závěr obchodního dne nese snímek z doby 22:00 až 9:00, večerní běh totiž často skončí až po půlnoci
+// Závěr obchodního dne = závěrečné ceny burz z denních svíček, hotovost a kurz ze snímku.
+// Běhy chodí v různou dobu a některá noc chybí, snímek sám proto závěr spolehlivě nenese.
+// Svíčka vzdálená o víc než čtvrtinu ukazuje na split, po kterém Yahoo přepočte celou historii.
+const MAX_ODCHYLKA = .25;
+const pracovni = d => new Date(d + 'T12:00:00Z').getUTCDay() % 6 !== 0;
 function zavery() {
-  const close = {};
+  const dny = new Set(), drzim = {};
   H.forEach(x => {
-    const h = +x.ts.slice(11, 13); if (h >= 9 && h < 22) return;
-    const d = h < 9 ? isoBack(dateOf(x), 1) : dateOf(x);
-    if (new Date(d + 'T12:00:00Z').getUTCDay() % 6) close[d] = x;      // 0 a 6 = víkend
+    const h = +x.ts.slice(11, 13);
+    if (h < 9 || h >= 22) dny.add(h < 9 ? isoBack(dateOf(x), 1) : dateOf(x));
   });
-  return Object.keys(close).sort().map(d => ({ d, s: close[d] }));
+  // Bitcoin se obchoduje nepřetržitě, obchodní dny proto neurčuje
+  for (const [t, s] of Object.entries(D.series || {})) if (t !== 'BTC') s.forEach(([d]) => { if (H.at(-1)?.ts >= d + 'T22:00') dny.add(d); });
+  D.positions.forEach(p => { (drzim[p.ticker] ??= { ccy: p.ccy, qty: 0 }).qty += p.qty; });
+  return [...dny].filter(pracovni).sort().map(d => ({ d, s: zaver(d, drzim) })).filter(z => z.s);
+}
+function zaver(d, drzim) {
+  const zitra = isoBack(d, -1), b = H.findLast(x => x.ts < zitra + 'T09:00' && x.px);
+  if (!b) return null;
+  // Fixing vychází ve 14:30, snímek z doby před ním nese ještě včerejší kurz
+  const fx = (b.ts >= d + 'T14:45' ? b.fx : H.find(x => x.ts >= d + 'T14:45' && x.ts < zitra + 'T14:30' && x.fx)?.fx) ?? b.fx ?? {};
+  const px = { ...b.px }, kurz = (f, c) => f?.[c] ?? D.fx?.[c] ?? 1;
+  let nav = b.nav, burza = false;
+  for (const [t, { ccy, qty }] of Object.entries(drzim)) {
+    const p0 = b.px[t]; if (!p0) continue;
+    const s = D.series?.[t] || [], c = s.find(x => x[0] === d) ?? (s.at(-1)?.[0] > d ? s.findLast(x => x[0] < d) : null);
+    if (c && Math.abs(c[4] / p0 - 1) <= MAX_ODCHYLKA) { px[t] = c[4]; burza = true; }
+    const tehdy = qty - total(D.trades.filter(o => String(o.ticker) === t && o.typ !== 'Option' && o.date > d).map(o => o.qty));
+    nav += tehdy * (px[t] * kurz(fx, ccy) - p0 * kurz(b.fx, ccy));
+  }
+  for (const [c, bal] of Object.entries(b.cashccy || {})) nav += bal * (kurz(fx, c) - kurz(b.fx, c));
+  return { ts: b.ts, nav, px, fx, cashccy: b.cashccy, burza };
 }
 // Denní změna = rozdíl posledních dvou uzavřených obchodních dnů
 function lastTradDays() {
-  const z = zavery(), a = z.at(-2), b = z.at(-1);
+  const a = Z.at(-2), b = Z.at(-1);
   return a ? { ref: a.s, cur: b.s, since: a.d, upto: b.d } : null;
 }
 // Sloupec Den u pozic ze stejných závěrů jako celá denní změna, cena i kurz téhož dne
@@ -126,11 +150,13 @@ function denPozic() {
     p.dch = Number.isFinite(d) ? d : null;
   });
 }
-// Snímky na začátku a konci období
+// Začátek a konec období; 7 a 30 dní začíná závěrem dne, snímek téhož data může být dopolední
 function span(p) {
   if (!H.length || p === 'all') return null;
   if (p === 'day') return lastTradDays();
   const cur = H.at(-1), cd = dateOf(cur), lim = isoBack(cd, p === '7d' ? 7 : 30);
+  const z = p === 'ytd' ? null : Z.findLast(x => x.d <= lim);
+  if (z) return { ref: z.s, cur, since: z.d, upto: cd };
   const ref = H.findLast(x => p === 'ytd' ? dateOf(x).slice(0, 4) < cd.slice(0, 4) : dateOf(x) <= lim);
   return ref ? { ref, cur } : null;
 }
@@ -154,7 +180,7 @@ function xirr(cf) {
 function irr(p) {
   const w = p === 'all' ? null : span(p === 'ytd' ? 'ytd' : '30d');
   if (!w) return { v: D.meta.irr, lab: 'od února 2022' };
-  const a = dateOf(w.ref), cd = dateOf(w.cur);
+  const a = w.since ?? dateOf(w.ref), cd = dateOf(w.cur);
   return { v: xirr([[a, -w.ref.nav], ...(D.flows || []).filter(f => f.date > a && f.date <= cd).map(f => [f.date, -f.amt]), [cd, D.meta.nav]]),
     lab: p === 'ytd' ? 'od začátku roku' : 'za posledních 30 dní' };
 }
@@ -188,12 +214,12 @@ function drawFigs() {
   $('figs').innerHTML = !r ? '<p class="what">Historie hodnoty tohle období zatím nepokrývá. Doplňuje se každou aktualizací.</p>' : `
     <p class="chg ${cls(r.chg)}">${sign(r.chg)} Kč <b>${pct(r.pct, all ? 1 : 2)}</b></p>
     <p class="what">${all ? 'Celkový zisk od února 2022, v procentech vložených peněz' : `${OBDOBI[per]}, <span class="nw">${day(r.since)} až ${day(r.upto)}</span>`}</p>
-    ${per === 'day' ? `<p class="what">Stav k ${cas(r.ref.ts)} a ${cas(r.cur.ts)}</p>` : ''}`;
+    ${per === 'day' ? `<p class="what">${r.cur.burza ? 'Závěrečné ceny burz, hotovost' : 'Stav'} k ${cas(r.ref.ts)} a ${cas(r.cur.ts)}</p>` : ''}`;
 }
 // Denní změna tu zůstává stejná při každém období, mění se jen IRR
 function drawFacts() {
   const M = D.meta, d = change('day'), i = irr(per);
-  $('facts').innerHTML = `<div><dt>Denní změna</dt>${d ? `<dd>${sign(d.chg)} Kč</dd><dd class="note">${pct(d.pct)}, závěr ${dm(d.upto)} proti ${dm(d.since)}<br>stav k ${cas(d.cur.ts)}</dd>` : '<dd class="note">zatím bez historie</dd>'}</div>
+  $('facts').innerHTML = `<div><dt>Denní změna</dt>${d ? `<dd>${sign(d.chg)} Kč</dd><dd class="note">${pct(d.pct)}, závěr ${dm(d.upto)} proti ${dm(d.since)}<br>${d.cur.burza ? 'závěrečné ceny burz' : `stav k ${cas(d.cur.ts)}`}</dd>` : '<dd class="note">zatím bez historie</dd>'}</div>
     <div><dt>Celkový zisk</dt><dd>${sign(M.gain)} Kč</dd><dd class="note">${pct(M.gainpct, 1)} z vložených peněz</dd></div>
     <div><dt>Vložené peníze</dt><dd>${int(M.deposits)} Kč</dd><dd class="note">vklady po odečtení výběrů</dd></div>
     <div><dt>Roční výnos (IRR)</dt><dd>${i.v == null ? 'nelze spočítat' : pct(i.v, 1)}</dd><dd class="note">${i.lab}</dd></div>`;
@@ -319,7 +345,7 @@ async function drawPerf() {
 }
 // Den: sloupce denních změn, poslední je ten, o kterém mluví velké číslo
 function grafDnu() {
-  const z = zavery().slice(narrow() ? -21 : -41);
+  const z = Z.slice(narrow() ? -21 : -41);
   const dny = z.slice(1).map((b, i) => { const a = z[i], c = b.s.nav - a.s.nav - flowsIn(a.d, b.d); return { d: b.d, od: a.d, c, p: c / (a.s.nav || 1) * 100 }; });
   if (!dny.length) return null;
   const last = dny.length - 1;
@@ -331,9 +357,9 @@ function grafDnu() {
     tip: { title: c => `${day(dny[c[0].dataIndex].d)} proti ${dm(dny[c[0].dataIndex].od)}`, label: c => `${sign(dny[c.dataIndex].c)} Kč, ${pct(dny[c.dataIndex].p)}` } };
 }
 function grafObdobi(p) {
-  const w = span(p), S = H.slice(w ? H.indexOf(w.ref) : 0);
+  const w = span(p), S = w ? [w.ref, ...H.filter(x => x.ts > w.ref.ts)] : H;
   if (S.length < 2) return null;
-  const b = S[0], bd = dateOf(b), ms = s => Date.parse(s.length <= 16 ? s + ':00' : s), t0 = ms(b.ts);
+  const b = S[0], bd = w?.since ?? dateOf(b), ms = s => Date.parse(s.length <= 16 ? s + ':00' : s), t0 = ms(b.ts);
   // Celé období se vztahuje k vloženým penězům (konto začínalo skoro od nuly), ostatní k hodnotě na začátku
   const y = h => {
     if (p === 'all') { const dep = flowsIn('', dateOf(h)); return dep > 0 ? (h.nav / dep - 1) * 100 : 0; }

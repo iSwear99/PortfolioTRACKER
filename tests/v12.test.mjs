@@ -37,7 +37,7 @@ async function v12(D) {
   vm.runInContext(cti('v1.2/app.js'), p.ctx);
   for (let i = 0; i < 5; i++) await new Promise(setImmediate);
   return { zahlavi: text(p.ids.facts.innerHTML), figs: text(p.ids.figs.innerHTML), hybatele: text(p.ids.movers.innerHTML),
-    grafy: p.grafy, zahlaviTed: () => text(p.ids.facts.innerHTML), rozvrh: (...a) => p.ctx.rozvrh(...a),
+    grafy: p.grafy, figsTed: () => text(p.ids.figs.innerHTML), zahlaviTed: () => text(p.ids.facts.innerHTML), rozvrh: (...a) => p.ctx.rozvrh(...a),
     pozice: text(p.ids.pos.tBodies[0].innerHTML),
     graf: async o => { vm.runInContext(`setPeriod('${o}')`, p.ctx); await new Promise(setImmediate); return p.grafy.at(-1).data.datasets[0].data.at(-1).y; } };
 }
@@ -111,4 +111,62 @@ test('mapa dá každému titulu plochu podle jeho hodnoty a vyplní celý obdél
   for (const x of r) assert.ok(x.x >= -1e-6 && x.y >= -1e-6 && x.x + x.w <= 400 + 1e-6 && x.y + x.h <= 250 + 1e-6);
   for (const [i, a] of r.entries()) for (const b of r.slice(i + 1))
     assert.ok(a.x + a.w <= b.x + 1e-6 || b.x + b.w <= a.x + 1e-6 || a.y + a.h <= b.y + 1e-6 || b.y + b.h <= a.y + 1e-6, 'dlaždice se překrývají');
+});
+
+// Závěr dne ze svíček: svíčka má všechny čtyři ceny stejné
+const sv = c => ({ AAA: Object.entries(c).map(([d, x]) => [d, x, x, x, x, 1]) });
+const CENY = { '2026-12-14': 100, '2026-12-15': 110, '2026-12-16': 120 };
+const POSUN = TYDEN.with(3, snimek('2026-12-16T02:00', 111)).with(5, snimek('2026-12-17T02:00', 118));
+const sloupce = s => [...s.grafy.at(-1).data.datasets[0].data];
+
+test('závěr dne bere cenu ze svíčky, ne z nočního snímku', async () => {
+  const s = await v12({ ...data(POSUN), series: sv(CENY) });
+  assert.match(s.figs, /^\+2 000 Kč/);
+  assert.match(s.figs, /Závěrečné ceny burz, hotovost k 16\. 12\. 02:00 a 17\. 12\. 02:00/);
+});
+test('chybějící noční běh den nevynechá', async () => {
+  const s = await v12({ ...data(TYDEN.toSpliced(3, 1)), series: sv(CENY) });
+  assert.match(s.figs, /^\+2 000 Kč .*15\. 12\. 2026 až 16\. 12\. 2026/);
+  assert.deepEqual(sloupce(s), [2000, 2000]);
+});
+test('kurz chybějícího závěru je fixing téhož dne z příštího snímku', async () => {
+  const k = (ts, c, nav, usd) => ({ ...snimek(ts, c, nav), fx: { USD: usd, CZK: 1 } });
+  const h = [k('2026-12-15T10:00', 90, 18000, 20), k('2026-12-16T10:00', 112, 23520, 21), k('2026-12-17T02:00', 120, 25200, 21)];
+  assert.match((await v12({ ...data(h), series: sv(CENY) })).figs, /^\+2 100 Kč/);
+});
+test('svátek na burze znamená nulovou změnu', async () => {
+  const s = await v12({ ...data(TYDEN), series: sv({ '2026-12-14': 100, '2026-12-16': 120 }) });
+  assert.deepEqual(sloupce(s), [0, 4000]);
+});
+test('když svíčky končí dřív, platí cena ze snímku', async () => {
+  const s = await v12({ ...data(TYDEN), series: sv({ '2026-12-14': 100, '2026-12-15': 110 }) });
+  assert.match(s.figs, /^\+2 000 Kč/);
+});
+test('svíčky přepočtené splitem se nepoužijí', async () => {
+  const s = await v12({ ...data(TYDEN), series: sv({ '2026-12-14': 10, '2026-12-15': 11, '2026-12-16': 12 }) });
+  assert.match(s.figs, /^\+2 000 Kč/);
+});
+test('závěr se opravuje tehdejším počtem kusů', async () => {
+  const h = POSUN.map(x => x.ts < '2026-12-17T09' ? { ...x, nav: x.nav / 2 } : x);
+  const D = { ...data(h), series: sv(CENY) };
+  D.trades = [{ date: '2026-12-17', broker: 'IBKR', ticker: 'AAA', typ: 'Stock', ccy: 'USD', qty: 5, price: 130, mult: 1, fee: 0, rpl: 0, rplczk: 0 }];
+  assert.match((await v12(D)).figs, /^\+1 000 Kč/);
+});
+
+const TYD = [snimek('2026-12-10T10:50', 90), snimek('2026-12-11T01:26', 100), snimek('2026-12-17T15:45', 130)];
+test('7 dní začíná závěrem dne, ne dopoledním snímkem', async () => {
+  const s = await v12(data(TYD));
+  assert.equal(await s.graf('7d'), 30);
+  assert.match(s.figsTed(), /^\+6 000 Kč .*10\. 12\. 2026 až 17\. 12\. 2026/);
+});
+test('vklad den po začátku období se ze 7denní změny odečte', async () => {
+  const h = TYD.with(2, snimek('2026-12-17T15:45', 130, 31000));
+  const s = await v12(data(h, [{ date: '2026-12-11', broker: 'IBKR', amt: 5000 }]));
+  assert.equal(await s.graf('7d'), 30);
+  assert.match(s.figsTed(), /^\+6 000 Kč/);
+});
+test('když období začíná o víkendu, platí páteční závěr', async () => {
+  const s = await v12(data([snimek('2026-12-05T02:00', 100), snimek('2026-12-06T17:00', 104), snimek('2026-12-13T10:00', 130)]));
+  await s.graf('7d');
+  assert.match(s.figsTed(), /^\+6 000 Kč .*4\. 12\. 2026 až 13\. 12\. 2026/);
 });
