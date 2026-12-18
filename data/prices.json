@@ -1,6 +1,6 @@
 {
  "4GLD": {
-  "px": 110.4,
+  "px": 109.43,
   "q": "4GLD",
   "exchange": "XETR",
   "name": "Xetra-Gold (zlato, Xetra)"
@@ -26,7 +26,7 @@
   "name": "Alibaba Group (ADR)"
  },
  "BTC": {
-  "px": 45162.8,
+  "px": 44017.97,
   "q": "BTC/USD",
   "name": "Bitcoin"
  },
@@ -36,7 +36,7 @@
   "name": "BYD Company (ADR)"
  },
  "CSPX": {
-  "px": 774.32,
+  "px": 775.89,
   "q": "CSPX",
   "exchange": "LSE",
   "name": "iShares Core S&P 500 UCITS ETF"
@@ -52,7 +52,7 @@
   "name": "Euronet Worldwide"
  },
  "EVO": {
-  "px": 896.4,
+  "px": 896.8,
   "q": "EVO",
   "exchange": "OMX",
   "name": "Evolution AB (Stockholm)"
@@ -91,7 +91,7 @@
   "name": "NICE Ltd. (ADR, software)"
  },
  "NOV": {
-  "px": 37.26,
+  "px": 37.155,
   "q": "NOV",
   "exchange": "XETR",
   "verify": true,
@@ -103,7 +103,7 @@
   "name": "Nu Holdings (Nubank)"
  },
  "P911": {
-  "px": 45.0,
+  "px": 45.17,
   "q": "P911",
   "exchange": "XETR"
  },
@@ -128,7 +128,7 @@
   "name": "Uber Technologies"
  },
  "VOW3": {
-  "px": 64.54,
+  "px": 64.4,
   "q": "VOW3",
   "exchange": "XETR",
   "name": "Volkswagen, přednostní akcie (Xetra)"
@@ -139,7 +139,7 @@
   "name": "Wix.com"
  },
  "WIZZ": {
-  "px": 10.98,
+  "px": 10.92,
   "q": "WIZZ",
   "exchange": "LSE",
   "divide": 100,
@@ -156,7 +156,7 @@
   "name": "Nvidia"
  },
  "000660": {
-  "px": 1227000.0,
+  "px": 1225000.0,
   "q": "000660",
   "exchange": "KRX",
   "name": "SK Hynix (Korea)"
