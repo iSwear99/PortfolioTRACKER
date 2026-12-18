@@ -686,5 +686,45 @@
   "text": "Bez zjevné zprávy — ADR pokračovalo v odrazu ode dna spolu se širokým růstem technologických akcií, kdy index Nasdaq Composite přidával 3,9 %, bez vlastní firemní zprávy k tomuto dni, přičemž titul zůstává pod tlakem snížení ratingu od Wedbushe z 8. prosince na Neutral s cílovou cenou sraženou ze 170 na 120 USD a snížení výhledu marže volného cash flow na 10 až 12 % oznámeného na konferenci Nasdaqu v Londýně 9. prosince.",
   "source": null,
   "source_time": null
+ },
+ {
+  "ticker": "ASML",
+  "date": "2026-12-18",
+  "chg_pct": 3.02,
+  "text": "Akcie přidala třetí růstovou seanci v řadě, jak trh dál oceňoval úlevu z toho, že Sněmovna reprezentantů 16. prosince poměrem 216 ku 205 odmítla obranný rozpočet za 1,15 bilionu dolarů, jehož součástí je MATCH Act omezující prodej a servis litografických strojů ASML v Číně, v kombinaci s pokračujícím oteplením vztahů Washingtonu a Pekingu kolem vývozu čipů.",
+  "source": "The Inference / NL Times",
+  "source_time": "2026-12-16"
+ },
+ {
+  "ticker": "EEFT",
+  "date": "2026-12-18",
+  "chg_pct": 3.94,
+  "text": "Bez zjevné zprávy — platební firma, která nevydala vlastní zprávu od partnerství s Upgrade z 30. listopadu, se svezla s třetím růstovým dnem na Wall Street, kdy index S&P 500 přidal 1,46 % díky lepším firemním výsledkům a pokles indexu volatility VIX na 18,03 vracel zájem o dříve odprodané tituly, a odrazila se tak od úrovní pod 50denním klouzavým průměrem, kam se dostala v polovině prosince.",
+  "source": null,
+  "source_time": null
+ },
+ {
+  "ticker": "MSFT",
+  "date": "2026-12-18",
+  "chg_pct": 3.01,
+  "text": "Akcie pokračovala v odrazu po letošním propadu o zhruba pětinu poté, co ji Morgan Stanley označila za svůj hlavní softwarový tip na rok 2027 s doporučením Overweight a cílovou cenou 650 dolarů a JPMorgan ji s cílem 625 dolarů zařadil na svůj Analyst Focus List, zatímco Citi sice srazila cílovou cenu ze 680 na 650 dolarů kvůli možnému zpomalení růstu Microsoft 365, ale ponechala doporučení Buy.",
+  "source": "International Business Times",
+  "source_time": "2026-12-18"
+ },
+ {
+  "ticker": "SOFI",
+  "date": "2026-12-18",
+  "chg_pct": 4.0,
+  "text": "Akcie vyskočila poté, co institucionální krypto burza EDX Markets oznámila partnerství se SoFi, v jehož rámci zalistuje dolarový stablecoin SoFiUSD pro obchodování, převody i jako kolaterál, stane se jedním z prvních institucionálních partnerů úročeného tokenizovaného depozita SoFi Earn, přejde na nepřetržité vypořádání přes SoFi Exchange Network a bude dodávat likviditu krypto obchodování SoFi.",
+  "source": "PR Newswire",
+  "source_time": "2026-12-18"
+ },
+ {
+  "ticker": "TTD",
+  "date": "2026-12-18",
+  "chg_pct": 5.34,
+  "text": "Bez zjevné zprávy — titul bez vlastní firemní zprávy k tomuto dni pokračoval v odrazu od ročního dna v rámci třetího růstového dne na Wall Street a svezl se s náladou v reklamních technologiích, kde AppLovin přidával kolem 8 % po závazné hotovostní nabídce 1,5 miliardy dolarů za Criteo po 27,50 dolaru za akcii, zatímco v pozadí dál působí zahájení pokrytí od Mizuho ze 16. prosince s doporučením Underperform, cílovou cenou 12 dolarů a odhadem poklesu tržeb o 7,5 % v roce 2027.",
+  "source": null,
+  "source_time": null
  }
 ]
