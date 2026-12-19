@@ -6,7 +6,7 @@
   "name": "Xetra-Gold (zlato, Xetra)"
  },
  "AMZN": {
-  "px": 264.68,
+  "px": 264.71,
   "q": "AMZN",
   "name": "Amazon"
  },
@@ -26,12 +26,12 @@
   "name": "Alibaba Group (ADR)"
  },
  "BTC": {
-  "px": 45849.38,
+  "px": 46222.85,
   "q": "BTC/USD",
   "name": "Bitcoin"
  },
  "BYDDY": {
-  "px": 6.96,
+  "px": 7.0,
   "q": "BYDDY",
   "name": "BYD Company (ADR)"
  },
