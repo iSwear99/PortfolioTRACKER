@@ -726,5 +726,29 @@
   "text": "Bez zjevné zprávy — titul bez vlastní firemní zprávy k tomuto dni pokračoval v odrazu od ročního dna v rámci třetího růstového dne na Wall Street a svezl se s náladou v reklamních technologiích, kde AppLovin přidával kolem 8 % po závazné hotovostní nabídce 1,5 miliardy dolarů za Criteo po 27,50 dolaru za akcii, zatímco v pozadí dál působí zahájení pokrytí od Mizuho ze 16. prosince s doporučením Underperform, cílovou cenou 12 dolarů a odhadem poklesu tržeb o 7,5 % v roce 2027.",
   "source": null,
   "source_time": null
+ },
+ {
+  "ticker": "ASML",
+  "date": "2026-12-21",
+  "chg_pct": -3.34,
+  "text": "Akcie smazala růst z minulého týdne poté, co Senát bez námitek schválil Export Controls Modernization Act a Sněmovna reprezentantů zamířila k hlasování o tomto balíčku obsahujícím MATCH Act, který by Washingtonu dal větší pravomoc tlačit na Nizozemsko, aby omezilo prodej a servis pokročilých litografických strojů do Číny, odkud ASML bere zhruba pětinu tržeb; propad zasáhl celý sektor včetně KLA a Applied Materials a nezmírnilo ho ani oznámení o dokončení programu zpětného odkupu akcií.",
+  "source": "Investing.com",
+  "source_time": "2026-12-21"
+ },
+ {
+  "ticker": "VOW3",
+  "date": "2026-12-21",
+  "chg_pct": 3.25,
+  "text": "Bez zjevné zprávy — vlastní firemní zprávou dne bylo spíše negativní jednomyslné schválení varovných stávek tarifní komisí IG Metall po dvou neúspěšných kolech vyjednávání, titul se ale svezl s celým sektorem v rámci růstu indexu DAX zhruba o 1,25 % taženého zisky asijských burz a pozitivními indikacemi amerických technologických akcií, k čemuž se přidal víkendový rozhovor ministra životního prostředí Carstena Schneidera o pokračujícím boomu elektromobilů v roce 2027 a blížící se dokončení prodeje většiny v Everllence investorovi Bain Capital za zhruba 7,4 miliardy eur.",
+  "source": null,
+  "source_time": null
+ },
+ {
+  "ticker": "GOOG",
+  "date": "2026-12-21",
+  "chg_pct": 2.52,
+  "text": "Akcie rostla po páteční premiéře modelu Gemini Helium, u kterého nezávislé testování Artificial Analysis potvrdilo špičkový výkon na úrovni nejlepších konkurenčních modelů při zhruba třetinové ceně za úlohu a vlastní testy Googlu ukazují snížení nákladů na programování o 20 až 30 %, a současně po navýšení zakázky americké armády pro Google Cloud o 395,9 milionu dolarů, což je pro obchod Googlu s Pentagonem strategický průlom.",
+  "source": "Investing.com",
+  "source_time": "2026-12-21"
  }
 ]
