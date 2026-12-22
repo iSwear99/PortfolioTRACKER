@@ -750,5 +750,29 @@
   "text": "Akcie rostla po páteční premiéře modelu Gemini Helium, u kterého nezávislé testování Artificial Analysis potvrdilo špičkový výkon na úrovni nejlepších konkurenčních modelů při zhruba třetinové ceně za úlohu a vlastní testy Googlu ukazují snížení nákladů na programování o 20 až 30 %, a současně po navýšení zakázky americké armády pro Google Cloud o 395,9 milionu dolarů, což je pro obchod Googlu s Pentagonem strategický průlom.",
   "source": "Investing.com",
   "source_time": "2026-12-21"
+ },
+ {
+  "ticker": "ASML",
+  "date": "2026-12-22",
+  "chg_pct": -4.99,
+  "text": "Akcie odepsala dalších 5 % poté, co Sněmovna reprezentantů v pondělí jednomyslně poměrem 331:0 schválila balíček exportních kontrol včetně MATCH Act a poslala ho k podpisu prezidentu Trumpovi; zákon má tlačit spojence k omezení vývozu i méně pokročilých strojů a servisu do Číny, odkud ASML bere zhruba pětinu tržeb, a firma varovala, že sice nepřináší okamžité provozní změny, ale ohrožuje plnění servisních závazků i její duševní vlastnictví a urychlí vývoj čínských alternativ, zatímco předseda výboru Evropského parlamentu pro obchod Bernd Lange označil mimoúzemní dopad zákona za překročení červené linie.",
+  "source": "CNBC",
+  "source_time": "2026-12-22"
+ },
+ {
+  "ticker": "AVGO",
+  "date": "2026-12-22",
+  "chg_pct": -5.01,
+  "text": "Akcie se propadla o 5 % spolu s celým čipovým sektorem poté, co Sněmovna reprezentantů jednomyslně poměrem 331:0 schválila balíček exportních kontrol mířících na čínský vývoj AI čipů a poslala ho k podpisu prezidentu Trumpovi, a to i přes zprávu Financial Times z 20. prosince, že Broadcom bude ručit za většinu financování nasazení zakázkového čipu Jalapeño pro OpenAI, na které titul v pondělí ještě rostl.",
+  "source": "Benzinga",
+  "source_time": "2026-12-22"
+ },
+ {
+  "ticker": "NVDA",
+  "date": "2026-12-22",
+  "chg_pct": -4.09,
+  "text": "Akcie ztratila přes 4 % a táhla dolů celý čipový sektor poté, co Sněmovna reprezentantů jednomyslně poměrem 331:0 schválila balíček exportních kontrol omezujících přístup zahraničí k nejpokročilejším americkým AI technologiím a poslala ho k podpisu prezidentu Trumpovi; v sektoru zároveň oslabily AMD zhruba o 5 %, Micron o necelých 6 %, Intel o 4 % a z firem napojených na AI infrastrukturu i CoreWeave o 3 % a Nebius o 5 %.",
+  "source": "Yahoo Finance",
+  "source_time": "2026-12-22"
  }
 ]
