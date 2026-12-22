@@ -774,5 +774,21 @@
   "text": "Akcie ztratila přes 4 % a táhla dolů celý čipový sektor poté, co Sněmovna reprezentantů jednomyslně poměrem 331:0 schválila balíček exportních kontrol omezujících přístup zahraničí k nejpokročilejším americkým AI technologiím a poslala ho k podpisu prezidentu Trumpovi; v sektoru zároveň oslabily AMD zhruba o 5 %, Micron o necelých 6 %, Intel o 4 % a z firem napojených na AI infrastrukturu i CoreWeave o 3 % a Nebius o 5 %.",
   "source": "Yahoo Finance",
   "source_time": "2026-12-22"
+ },
+ {
+  "ticker": "BTC",
+  "date": "2026-12-23",
+  "chg_pct": 6.66,
+  "text": "Bitcoin vyskočil o necelých 7 % nad 48 tisíc dolarů poté, co Anthropic zveřejnil na GitHubu nový výzkum o tom, jak stavět digitální peněženky odolné vůči budoucím kvantovým počítačům, včetně vyhodnocení návrhu vývojáře Antoina Poinsota a devíti spoluautorů na nový typ bitcoinového transakčního výstupu; šlo o úlevovou reakci po prosincovém propadu pod 41 tisíc dolarů, který vyvolaly obavy z kvantového prolomení kryptografie, a spolu s kurzem rostly i navázané akcie Strategy o více než 6 %, Coinbase o více než 4 % a Robinhood o 3,7 %.",
+  "source": "Yahoo Finance",
+  "source_time": "2026-12-22"
+ },
+ {
+  "ticker": "WIX",
+  "date": "2026-12-23",
+  "chg_pct": 3.86,
+  "text": "Bez zjevné zprávy — firemní oznámení z 22. prosince chybí a titul rostl v rámci přeskupení trhu, kdy Nasdaq Composite odepsal 1,08 % kvůli exportním kontrolám dopadajícím na čipy, ale devět z jedenácti sektorů indexu S&P 500 uzavřelo v plusu a kapitál se přeléval do levných softwarových firem bez přímé vazby na AI infrastrukturu; na pozadí působí povýšení ratingu na buy od Wall Street Zen z 19. prosince a screening Investing.com z 21. prosince, který Wix zařadil mezi dvanáct kandidátů na odkup do soukromých rukou v roce 2027 s 15% výnosem volného cash flow a cenou 45,7 % pod ročním maximem.",
+  "source": null,
+  "source_time": null
  }
 ]
