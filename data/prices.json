@@ -1,32 +1,32 @@
 {
  "4GLD": {
-  "px": 108.15,
+  "px": 108.25,
   "q": "4GLD",
   "exchange": "XETR",
   "name": "Xetra-Gold (zlato, Xetra)"
  },
  "AMZN": {
-  "px": 272.85,
+  "px": 272.47,
   "q": "AMZN",
   "name": "Amazon"
  },
  "ASML": {
-  "px": 1349.98,
+  "px": 1344.95,
   "q": "ASML",
   "name": "ASML Holding (Nasdaq)"
  },
  "AVGO": {
-  "px": 388.83,
+  "px": 395.815,
   "q": "AVGO",
   "name": "Broadcom"
  },
  "BABA": {
-  "px": 84.66,
+  "px": 84.64,
   "q": "BABA",
   "name": "Alibaba Group (ADR)"
  },
  "BTC": {
-  "px": 47304.85,
+  "px": 46842.53,
   "q": "BTC/USD",
   "name": "Bitcoin"
  },
@@ -36,7 +36,7 @@
   "name": "BYD Company (ADR)"
  },
  "CSPX": {
-  "px": 788.77,
+  "px": 793.89,
   "q": "CSPX",
   "exchange": "LSE",
   "name": "iShares Core S&P 500 UCITS ETF"
@@ -47,116 +47,116 @@
   "name": "DiDi Global (ADR)"
  },
  "EEFT": {
-  "px": 70.745,
+  "px": 70.88,
   "q": "EEFT",
   "name": "Euronet Worldwide"
  },
  "EVO": {
-  "px": 903.4,
+  "px": 910.0,
   "q": "EVO",
   "exchange": "OMX",
   "name": "Evolution AB (Stockholm)"
  },
  "GRAB": {
-  "px": 2.705,
+  "px": 2.725,
   "q": "GRAB",
   "name": "Grab Holdings"
  },
  "JD": {
-  "px": 26.875,
+  "px": 26.96,
   "q": "JD",
   "name": "JD.com (ADR)"
  },
  "KSPI": {
-  "px": 88.11,
+  "px": 88.53,
   "q": "KSPI"
  },
  "KWEB": {
-  "px": 22.21,
+  "px": 22.29,
   "q": "KWEB",
   "name": "KraneShares CSI China Internet ETF"
  },
  "META": {
-  "px": 732.19,
+  "px": 732.71,
   "q": "META"
  },
  "MSFT": {
-  "px": 458.9,
+  "px": 459.14,
   "q": "MSFT",
   "name": "Microsoft"
  },
  "NICE": {
-  "px": 89.52,
+  "px": 89.71,
   "q": "NICE",
   "name": "NICE Ltd. (ADR, software)"
  },
  "NOV": {
-  "px": 36.45,
+  "px": 36.89,
   "q": "NOV",
   "exchange": "XETR",
   "verify": true,
   "name": "Novo Nordisk B (Xetra, EUR), ne NOV Inc."
  },
  "NU": {
-  "px": 13.11,
+  "px": 13.135,
   "q": "NU",
   "name": "Nu Holdings (Nubank)"
  },
  "P911": {
-  "px": 47.61,
+  "px": 48.14,
   "q": "P911",
   "exchange": "XETR"
  },
  "PYPL": {
-  "px": 55.615,
+  "px": 55.895,
   "q": "PYPL",
   "name": "PayPal"
  },
  "SOFI": {
-  "px": 12.97,
+  "px": 13.01,
   "q": "SOFI",
   "name": "SoFi Technologies"
  },
  "TTD": {
-  "px": 15.435,
+  "px": 15.07,
   "q": "TTD",
   "name": "The Trade Desk"
  },
  "UBER": {
-  "px": 60.935,
+  "px": 61.07,
   "q": "UBER",
   "name": "Uber Technologies"
  },
  "VOW3": {
-  "px": 68.32,
+  "px": 69.56,
   "q": "VOW3",
   "exchange": "XETR",
   "name": "Volkswagen, přednostní akcie (Xetra)"
  },
  "WIX": {
-  "px": 60.56,
+  "px": 59.97,
   "q": "WIX",
   "name": "Wix.com"
  },
  "WIZZ": {
-  "px": 10.98,
+  "px": 11.22,
   "q": "WIZZ",
   "exchange": "LSE",
   "divide": 100,
   "name": "Wizz Air Holdings (Londýn)"
  },
  "GOOG": {
-  "px": 286.0,
+  "px": 285.85,
   "q": "GOOG",
   "name": "Alphabet, třída C"
  },
  "NVDA": {
-  "px": 134.91,
+  "px": 136.52,
   "q": "NVDA",
   "name": "Nvidia"
  },
  "000660": {
-  "px": 1196000.0,
+  "px": 1177000.0,
   "q": "000660",
   "exchange": "KRX",
   "name": "SK Hynix (Korea)"
