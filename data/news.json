@@ -790,5 +790,21 @@
   "text": "Bez zjevné zprávy — firemní oznámení z 22. prosince chybí a titul rostl v rámci přeskupení trhu, kdy Nasdaq Composite odepsal 1,08 % kvůli exportním kontrolám dopadajícím na čipy, ale devět z jedenácti sektorů indexu S&P 500 uzavřelo v plusu a kapitál se přeléval do levných softwarových firem bez přímé vazby na AI infrastrukturu; na pozadí působí povýšení ratingu na buy od Wall Street Zen z 19. prosince a screening Investing.com z 21. prosince, který Wix zařadil mezi dvanáct kandidátů na odkup do soukromých rukou v roce 2027 s 15% výnosem volného cash flow a cenou 45,7 % pod ročním maximem.",
   "source": null,
   "source_time": null
+ },
+ {
+  "ticker": "NVDA",
+  "date": "2026-12-24",
+  "chg_pct": 3.08,
+  "text": "Akcie přidala přes 3 % v odrazu po úterním téměř pětiprocentním propadu poté, co prezident Trump vyjádřil výhrady k podpisu zákona Export Controls Modernization Act of 2026, který obě komory Kongresu schválily jednomyslně a který vzbudil obavy ze ztráty tržeb z prodeje AI čipů do Číny; podporu přidalo i potvrzené doporučení buy od UBS s tím, že snižování odhadů už z velké části proběhlo, strong buy od Tigress Financial se sníženým cílem 360 dolarů z 425 a zprávy o tom, že SpaceX by příští rok mohl za čipy Nvidie utratit zhruba 250 miliard dolarů, zatímco S&P Global naopak snížila dlouhodobý rating firmy na AA- z AA kvůli rizikům exportních kontrol.",
+  "source": "Investing.com",
+  "source_time": "2026-12-23"
+ },
+ {
+  "ticker": "WIX",
+  "date": "2026-12-24",
+  "chg_pct": -5.8,
+  "text": "Bez zjevné zprávy — firma žádné oznámení nevydala a titul odepsal skoro 6 % spolu s dalšími středně velkými softwarovými akciemi, které klesaly navzdory rostoucímu trhu kvůli obavám z narušení SaaS modelu umělou inteligencí, jádrové inflaci PCE na 3,4 % a trhem oceňovanému zvýšení sazeb Fedu v lednu, přičemž u Wixu navíc doznívá listopadové snížení ratingu na underperform od Bank of America s cílovou cenou 68 dolarů, odůvodněné tím, že růst Base44 k roční opakované tržbě blízko 250 milionů dolarů zakrývá jen zhruba tří až čtyřprocentní růst jádrového byznysu.",
+  "source": null,
+  "source_time": null
  }
 ]
