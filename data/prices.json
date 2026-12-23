@@ -26,7 +26,7 @@
   "name": "Alibaba Group (ADR)"
  },
  "BTC": {
-  "px": 48473.44,
+  "px": 47304.85,
   "q": "BTC/USD",
   "name": "Bitcoin"
  },
@@ -156,7 +156,7 @@
   "name": "Nvidia"
  },
  "000660": {
-  "px": 1182000.0,
+  "px": 1196000.0,
   "q": "000660",
   "exchange": "KRX",
   "name": "SK Hynix (Korea)"
