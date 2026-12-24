@@ -26,7 +26,7 @@
   "name": "Alibaba Group (ADR)"
  },
  "BTC": {
-  "px": 47044.89,
+  "px": 47067.54,
   "q": "BTC/USD",
   "name": "Bitcoin"
  },
@@ -42,7 +42,7 @@
   "name": "iShares Core S&P 500 UCITS ETF"
  },
  "DIDIY": {
-  "px": 2.78,
+  "px": 2.83,
   "q": "DIDIY",
   "name": "DiDi Global (ADR)"
  },
@@ -156,7 +156,7 @@
   "name": "Nvidia"
  },
  "000660": {
-  "px": 1177000.0,
+  "px": 1180000.0,
   "q": "000660",
   "exchange": "KRX",
   "name": "SK Hynix (Korea)"
