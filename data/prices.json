@@ -26,12 +26,12 @@
   "name": "Alibaba Group (ADR)"
  },
  "BTC": {
-  "px": 49948.77,
+  "px": 49332.4,
   "q": "BTC/USD",
   "name": "Bitcoin"
  },
  "BYDDY": {
-  "px": 7.28,
+  "px": 7.27,
   "q": "BYDDY",
   "name": "BYD Company (ADR)"
  },
