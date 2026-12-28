@@ -1,7 +1,7 @@
 # Portfolio tracker 1.3: směr návrhu
 
 Třetí podoba. Michal schválil záhlaví, mapu chtěl jen na kliknutí a pod záhlavím původní
-oddíly s daty z verze 1.1. Slouží jako podklad pro pravidla
+oddíly s daty. Slouží jako podklad pro pravidla
 [anti-slop](https://github.com/miqdadbadjuber/anti-slop) (MIT, commit 823aa67).
 
 **Čtení zadání:** osobní přehled portfolia pro jednoho majitele, otevíraný několikrát denně
@@ -20,7 +20,7 @@ na mobilu i počítači. ENERGY 2 / RHYTHM 2 / MOTION 1.
 | Cena nese čas obchodu, na mobilu až v detailu | Burzy zavírají různě a německé ceny jsou zpožděné; na úzké obrazovce by čas v tabulce ubral místo číslům |
 | Mapa portfolia se otevírá ikonou v záhlaví | Pohled na všechny tituly najednou, když o něj stojím; jinak nezabírá místo. Plocha = hodnota, barva = změna ceny, procento je v každé dlaždici |
 | Barva mapy má sedm stupňů a neutrální střed | Malé pohyby nekřičí; krajní stupeň se mění s obdobím (3 % za den, 40 % za rok) a je v legendě |
-| Jedna stránka s původními oddíly | Pozice, zůstatky, obchody a ostatní pohyby ve stejném pořadí a se stejnými údaji jako ve verzi 1.1. Odkazy v liště (na mobilu dole u palce) na ně jen posouvají |
+| Jedna stránka s původními oddíly | Pozice, zůstatky, obchody a ostatní pohyby ve stejném pořadí a se stejnými údaji jako v původní verzi. Odkazy v liště (na mobilu dole u palce) na ně jen posouvají |
 | Jeden panel s detailem titulu odkudkoliv | Mapa, hybatelé, zprávy i tabulka vedou na stejné místo, nic se nerozbaluje uprostřed stránky |
 | Tabulka pozic má všechny původní sloupce | Pod 1000 px jsou údaje pod sebou (den a zisk, kusy a hodnota, nákup a cena), nic se neposouvá do stran; řadí se výběrem nad tabulkou |
 | Písmo Archivo, jediná rodina s proměnnou šířkou | Široký řez nese hlavní čísla, úzký drží tabulky čitelné; má české znaky |

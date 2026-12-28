@@ -1,6 +1,6 @@
 # Pravidla projektu — portfolio tracker
 
-Repozitář automaticky publikuje investiční tracker (docs/index.html přes
+Repozitář automaticky publikuje investiční tracker (docs/v1.3/ přes
 GitHub Pages). Data v CZK bázi, tři účty: IBKR, Patria a Anycoin (BTC,
 obchody s typ Crypto v CZK, pozice vedená v USD). Jazyk komunikace i commitů:
 čeština. Čísla účtů do repa nepatří (veřejný repozitář).
@@ -32,7 +32,8 @@ obchody s typ Crypto v CZK, pozice vedená v USD). Jazyk komunikace i commitů:
 2. Spusť `python scripts/ledger.py` — přepočte historické CZK hodnoty
    a rozpad P/L. Nesmí skončit chybou; varování o nesouladu zůstatků
    znamená chybu v zadaných datech (oprav data, neignoruj).
-3. Spusť `python scripts/update.py` — přegeneruje docs/index.html.
+3. Spusť `python scripts/update.py` — přegeneruje docs/v1.3/data.json
+   a docs/index.html.
 4. Commitni s výstižnou českou zprávou (např. "obchod: nákup 50 PYPL @44.20").
 
 ## Pravidla pro zápis obchodu
@@ -65,7 +66,8 @@ obchody s typ Crypto v CZK, pozice vedená v USD). Jazyk komunikace i commitů:
 
 ## Čeho se nedotýkat
 
-- `docs/template.html` needituj kvůli datům — data tečou přes __DATA__. Je to verze 1.1
-  a zdroj dat pro hlavní verzi 1.3 (`docs/v1.3/`), na kterou hlavní adresa přesměruje.
+- `docs/template.html` needituj kvůli datům — data tečou přes __DATA__. Je to stará
+  verze 1.1; hlavní je 1.3 (`docs/v1.3/`), na kterou hlavní adresa přesměruje.
+- `docs/v1.3/data.json` needituj ručně, zapisuje ho update.py; do commitu ale patří.
 - Sekce `breakdown_hist` v portfolio.json přepisuje ledger.py.
 - Necommituj API klíče; TWELVE_DATA_KEY žije jen v GitHub Secrets.

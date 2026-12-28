@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 export const cti = f => readFileSync(new URL('../docs/' + f, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+// Podoba, ve které verze čte data: 1.3 má vlastní soubor, starší verze čtou blok ze stránky 1.1
+export const zabal = (verze, D) => verze === 'v1.3' ? JSON.stringify(D) : `const D = ${JSON.stringify(D)};\nconst CZK`;
 export const text = s => String(s).replace(/<[^>]+>/g, ' ').replace(/[\s  ]+/g, ' ').trim();
 
 // Prohlížeč nahrazuje jen prázdná kostra; grafy si pamatují, co měly vykreslit

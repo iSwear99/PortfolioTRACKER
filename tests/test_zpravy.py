@@ -9,6 +9,7 @@ ALERTY = [{'ticker': 'NU', 'ts': '2026-12-17T01:23'}, {'ticker': 'WIX', 'ts': '2
 NU = {'ticker': 'NU', 'date': '2026-12-17', 'chg_pct': 3.1, 'text': 'Zpráva s "uvozovkami" a \\ lomítkem.',
       'source': None, 'source_time': None}
 STARA = dict(NU, date='2026-11-01', text='Starší zpráva.')
+DATA = '{"meta": {"nav": 1}, "news": []}'
 STRANKA = '<script>\nconst D = {"meta": {"nav": 1}, "news": []};\nconst CZK = 1;\n</script>'
 
 
@@ -60,6 +61,7 @@ class Zapis(unittest.TestCase):
         def uloz(cesta, txt):
             with open(f'{r}/{cesta}', 'w', encoding='utf-8', newline='') as f: f.write(txt)
         uloz('data/news.json', json.dumps([STARA])); uloz('data/alerts_pending.json', json.dumps(ALERTY))
+        os.mkdir(r + '/docs/v1.3'); uloz('docs/v1.3/data.json', DATA)
         uloz('docs/index.html', STRANKA); uloz('nove.json', nove); uloz('vystup', '')
         return zpravy.main(r + '/nove.json', koren=r, vystup=r + '/vystup'), r, cti(r, 'vystup')
 
@@ -69,6 +71,7 @@ class Zapis(unittest.TestCase):
         self.assertEqual(json.loads(cti(r, 'data', 'news.json')), [STARA, NU])
         self.assertEqual(json.loads(cti(r, 'data', 'alerts_pending.json')), ALERTY[1:])
         self.assertIn('Zpráva s', cti(r, 'docs', 'index.html'))
+        self.assertEqual(json.loads(cti(r, 'docs', 'v1.3', 'data.json')), {'meta': {'nav': 1}, 'news': [STARA, NU]})
 
     def test_poskozeny_soubor_nic_neprepise(self):
         for nove in ('[{"ticker": "NU"', json.dumps([NU])):
@@ -77,9 +80,14 @@ class Zapis(unittest.TestCase):
                 self.assertEqual(kod, 2)
                 self.assertEqual(json.loads(cti(r, 'data', 'news.json')), [STARA])
                 self.assertEqual(cti(r, 'docs', 'index.html'), STRANKA)
+                self.assertEqual(cti(r, 'docs', 'v1.3', 'data.json'), DATA)
 
 
 class Workflow(unittest.TestCase):
+    def test_oba_behy_ukladaji_data_verze_13(self):
+        for f in ('news.yml', 'update.yml'):
+            with self.subTest(f=f): self.assertRegex(cti(KOREN, '.github', 'workflows', f), r'git add .*docs/v1\.3/data\.json')
+
     def test_agent_dostane_jen_token_pro_cteni(self):
         """Bez github_token si akce vymění přihlášení za token aplikace s právem zápisu."""
         uloha = cti(KOREN, '.github', 'workflows', 'news.yml').split('\n  zapis:')[0]

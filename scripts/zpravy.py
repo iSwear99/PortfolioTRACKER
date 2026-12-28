@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Zápis zpráv od news agenta: python scripts/zpravy.py CESTA_K_NOVEMU_news.json
 
-Agent soubor jen napíše. Tady se zkontroluje a vloží do dat i do stránky, ceny se
+Agent soubor jen napíše. Tady se zkontroluje a vloží do dat i do stránek, ceny se
 přitom nestahují. Poškozený vstup nic nepřepíše (kód 2). Tituly, ke kterým zpráva
 chybí, jdou do GITHUB_OUTPUT jako `chybi` a zůstanou v alerts_pending.json.
 """
@@ -53,6 +53,7 @@ def main(cesta, koren=ROOT, vystup=None):
         stare = json.loads(cti(koren, 'data', 'news.json'))
         zkontroluj(stare, nove)
         html = vloz(cti(koren, 'docs', 'index.html'), nove)
+        data = dict(json.loads(cti(koren, 'docs', 'v1.3', 'data.json')), news=nove)
     except (OSError, ValueError) as e:
         print(f'::error::Zprávy se neuložily: {e}')
         return 2
@@ -62,6 +63,7 @@ def main(cesta, koren=ROOT, vystup=None):
     uloz(json.dumps([a for a in alerty if a['ticker'] in chybi], ensure_ascii=False, indent=1),
          koren, 'data', 'alerts_pending.json')
     uloz(html, koren, 'docs', 'index.html')
+    uloz(json.dumps(data, ensure_ascii=False), koren, 'docs', 'v1.3', 'data.json')
     if vystup:
         with open(vystup, 'a', encoding='utf-8', newline='') as f: f.write(f'chybi={",".join(chybi)}\n')
     print(f'OK: {len(alerty) - len(chybi)} z {len(alerty)} titulů má zprávu')

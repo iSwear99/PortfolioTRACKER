@@ -7,8 +7,8 @@ a Anycoin (BTC). Ceny: Twelve Data (free tier) se zálohou Yahoo Finance;
 evropské tituly jdou na Yahoo rovnou. Kurzy: ČNB denní fixing, při výpadku ČNB
 kurzy ECB.
 
-Hlavní adresa otevírá verzi 1.3 (`docs/v1.3/`). Data pro všechny verze nese stránka
-`docs/index.html`, která je zároveň verzí 1.1 a otevře se přes `?v=1.1`.
+Hlavní adresa otevírá verzi 1.3 (`docs/v1.3/`), která má vlastní data a na starších verzích
+nezávisí. Verze 1.1 a 1.2 jsou určené ke smazání.
 
 ## Co dělá každý běh (`scripts/update.py`)
 
@@ -23,7 +23,7 @@ Hlavní adresa otevírá verzi 1.3 (`docs/v1.3/`). Data pro všechny verze nese 
   před 2026 jen konce měsíců (backfill 2022–2025 se nikdy nemaže),
 - zjistí pohyby ≥ 2,5 % (BTC ≥ 5 %) vs předchozí snapshot u **držených**
   titulů → `data/alerts_pending.json`,
-- vygeneruje `docs/index.html` a commitne.
+- zapíše data do `docs/v1.3/data.json`, vygeneruje stránku 1.1 (`docs/index.html`) a commitne.
 
 Po úspěšném běhu se spustí workflow **Breaking news**: pokud čekají alerty,
 Claude agent (předplatné přes `CLAUDE_CODE_OAUTH_TOKEN`, model Opus 5)
@@ -35,8 +35,8 @@ BREAKING (24 h) a u hybatelů období (podtržený ticker → klik).
 
 ## Verze 1.3 (`docs/v1.3/`), hlavní
 
-Vlastní data nemá: čte blok `const D = …` z `docs/index.html`, takže se aktualizuje sama
-s každým během. Záměr návrhu je v [docs/v1.3/DESIGN.md](docs/v1.3/DESIGN.md).
+Data čte z `docs/v1.3/data.json`, který zapisuje každý běh. Mimo svou složku nic nepotřebuje.
+Záměr návrhu je v [docs/v1.3/DESIGN.md](docs/v1.3/DESIGN.md).
 
 Navíc umí živé ceny. Při otevření a pak každou minutu si je vezme ze služby
 `worker/ceny.js` (Cloudflare Worker, který se ptá Yahoo Finance) a přepočte hodnotu,
@@ -57,7 +57,8 @@ node --use-system-ca worker/mistni.mjs
 - **1.1** (`docs/template.html`, adresa `/?v=1.1`): data tečou přes zástupný text
   `__DATA__`, šablonu kvůli datům needitovat. První skript v hlavičce přesměruje hlavní
   adresu na verzi 1.3; odstraněním toho skriptu se 1.1 stane znovu hlavní.
-- **1.2** (`docs/v1.2/`, adresa `/v1.2/`): vzhled verze 1.3 bez živých cen.
+- **1.2** (`docs/v1.2/`, adresa `/v1.2/`): vzhled verze 1.3 bez živých cen, data čte
+  z `docs/index.html`.
 
 ## Denní změna a období
 

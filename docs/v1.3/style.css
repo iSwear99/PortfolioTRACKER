@@ -205,9 +205,6 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 .empty{padding:20px 0;color:var(--mut)}
 footer{padding-block:36px 48px;color:var(--mut);font-size:.875rem}
 footer p{max-width:80ch} footer p+p{margin-top:8px}
-footer a,.old{display:inline-flex;align-items:center;min-height:44px;color:var(--tx);text-decoration-color:var(--acc);text-underline-offset:4px}
-footer a:hover,.old:hover{color:var(--acc)} footer a:active,.old:active{opacity:.7}
-.old{margin-left:16px}
 .state{padding-block:56px;max-width:60ch}
 .only-s,.sm,.k{display:none}
 

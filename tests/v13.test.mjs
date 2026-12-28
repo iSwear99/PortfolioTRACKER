@@ -1,13 +1,13 @@
-// Testy verze 1.3: nejdřív všechno, co umí 1.2, potom živé ceny.
+// Testy verze 1.3: nejdřív společné výpočty, potom samostatnost a živé ceny.
 // Spuštění: node --test tests/v13.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { cti, text, prostredi, snimek, data, TYDEN, TYD, sv } from './pomocne.mjs';
+import { cti, zabal, text, prostredi, snimek, data, TYDEN, TYD, sv } from './pomocne.mjs';
 
 globalThis.VERZE = 'v1.3';
-await import('./v12.test.mjs');
+await import('./spolecne.mjs');
 
 const TED = Date.parse('2026-12-17T16:20:00+01:00'), sek = s => Date.parse(s + '+01:00') / 1000;
 const cena = (px, cas = '2026-12-17T16:15', ccy = 'USD') => ({ px, ccy, ts: sek(cas) });
@@ -17,7 +17,7 @@ async function zive(D, ceny, { host = 'localhost', ted = TED } = {}) {
   let minuta;
   const p = prostredi({ Date: Cas, AbortSignal, location: { hash: '', hostname: host }, setInterval: f => { minuta = f; },
     fetch: async url => {
-      if (!url.startsWith('http')) return { ok: true, text: async () => cti('template.html').replace('__DATA__', () => JSON.stringify(stav.D)) };
+      if (!url.startsWith('http')) return { ok: true, text: async () => zabal('v1.3', stav.D) };
       stav.dotazy.push(url);
       if (!stav.ceny) throw new Error('výpadek');
       return { ok: true, json: async () => stav.ceny };
@@ -34,8 +34,21 @@ async function zive(D, ceny, { host = 'localhost', ted = TED } = {}) {
     vrat: async () => { udalosti.visibilitychange(); await pockej(); } };
 }
 
+test('verze 1.3 nesahá mimo vlastní složku a nezná verzi 1.1', async () => {
+  for (const f of ['app.js', 'index.html', 'style.css', 'manifest.webmanifest']) assert.doesNotMatch(cti('v1.3/' + f), /\.\.\/|verz[ie] 1\.1/, f);
+  const adresy = [], p = prostredi({ fetch: async u => { adresy.push(u); return { ok: true, text: async () => zabal('v1.3', data(TYDEN)) }; } });
+  vm.runInContext(cti('v1.3/app.js'), p.ctx);
+  for (let i = 0; i < 5; i++) await new Promise(setImmediate);
+  assert.deepEqual(adresy, ['data.json']);
+});
+test('neúplný soubor s daty ohlásí srozumitelně', async () => {
+  const p = prostredi({ fetch: async () => ({ ok: true, text: async () => '{"meta": {' }) });
+  vm.runInContext(cti('v1.3/app.js'), p.ctx);
+  for (let i = 0; i < 5; i++) await new Promise(setImmediate);
+  assert.match(p.ids.statetx.textContent, /soubor s daty je poškozený/);
+});
 test('když stahování dat uvázne, stránka to zkusí znovu', async () => {
-  const pokusy = [], html = cti('template.html').replace('__DATA__', () => JSON.stringify(data(TYDEN)));
+  const pokusy = [], html = zabal('v1.3', data(TYDEN));
   const p = prostredi({ location: { hash: '' }, AbortSignal: { timeout: () => AbortSignal.timeout(5) },
     fetch: async (u, i) => { pokusy.push(i.cache); return { ok: true, text: () => pokusy.length > 1 ? html : new Promise((_, ne) => { const t = setTimeout(ne, 900, new Error('bez limitu')); i.signal?.addEventListener('abort', () => { clearTimeout(t); ne(i.signal.reason); }); }) }; } });
   vm.runInContext(cti('v1.3/app.js'), p.ctx);

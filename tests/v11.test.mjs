@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import { cti, text, prostredi, snimek, data, TYDEN, TYD, sv } from './pomocne.mjs';
+import { cti, zabal, text, prostredi, snimek, data, TYDEN, TYD, sv } from './pomocne.mjs';
 
 const vloz = D => cti('template.html').replace('__DATA__', () => JSON.stringify(D));
 function v11(html) {
@@ -75,7 +75,7 @@ test('verze 1.1, 1.2 a 1.3 ukazují nad skutečnými daty stejná čísla', asyn
   const html = cti('index.html'), D = JSON.parse(html.match(/const D = (.*);\nconst CZK/)[1]);
   const cisla = [stranka(D).spust("JSON.stringify([...['day','7d','30d','ytd'].map(p => Math.round(periodChange(p).chg)), ...D.positions.map(p => Math.round(p.dch))])")];
   for (const v of ['v1.2', 'v1.3']) {
-    const p = prostredi({ fetch: async () => ({ ok: true, text: async () => html }) });
+    const p = prostredi({ fetch: async () => ({ ok: true, text: async () => zabal(v, D) }) });
     vm.runInContext(cti(v + '/app.js'), p.ctx);
     for (let i = 0; i < 8; i++) await new Promise(setImmediate);
     cisla.push(vm.runInContext("JSON.stringify([...['day','7d','30d','ytd'].map(p => Math.round(change(p).chg)), ...D.positions.map(p => Math.round(p.dch))])", p.ctx));
@@ -93,10 +93,13 @@ test('hlavní adresa otevře verzi 1.3, verze 1.1 zůstane na ?v=1.1', () => {
   }
 });
 test('odkazy na verzi 1.1 se nevracejí zpátky na 1.3', () => {
-  for (const v of ['v1.2', 'v1.3']) for (const f of ['index.html', 'app.js']) {
-    const cile = [...cti(`${v}/${f}`).matchAll(/href="(\.\.\/index\.html[^"]*)"/g)].map(m => m[1]);
-    assert.deepEqual(cile, ['../index.html?v=1.1'], `${v}/${f}`);
+  for (const f of ['index.html', 'app.js']) {
+    const cile = [...cti('v1.2/' + f).matchAll(/href="(\.\.\/index\.html[^"]*)"/g)].map(m => m[1]);
+    assert.deepEqual(cile, ['../index.html?v=1.1'], f);
   }
+});
+test('datový soubor verze 1.3 nese totéž co stránka 1.1', () => {
+  assert.equal(cti('v1.3/data.json'), cti('index.html').match(/const D = (.*);\nconst CZK/)[1]);
 });
 test('stránka 1.1 je vygenerovaná z aktuální šablony', () => {
   const html = cti('index.html'), D = html.match(/const D = (.*);\nconst CZK/)[1];

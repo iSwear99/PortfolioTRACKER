@@ -195,6 +195,13 @@ def xirr(flows, nav, asof):
         else: lo = mid
     return round((lo + hi) / 2 * 100, 1)
 
+def zapis_stranky(payload, koren=ROOT):
+    """Data pro verzi 1.3 do jejího souboru, pro starší verze 1.1 a 1.2 do stránky z šablony."""
+    data = json.dumps(payload, ensure_ascii=False)
+    with open(os.path.join(koren, 'docs', 'v1.3', 'data.json'), 'w', encoding='utf-8') as f: f.write(data)
+    with open(os.path.join(koren, 'docs', 'template.html'), encoding='utf-8') as f: tpl = f.read()
+    with open(os.path.join(koren, 'docs', 'index.html'), 'w', encoding='utf-8') as f: f.write(tpl.replace('__DATA__', data))
+
 def main():
     static = jload(p('data', 'portfolio.json'))
     seed = jload(p('data', 'prices.json'))
@@ -261,9 +268,7 @@ def main():
                    trades=static['trades'], others=static['others'], flows=static['flows'],
                    news=news, series=series)
 
-    tpl = open(p('docs', 'template.html'), encoding='utf-8').read()
-    html = tpl.replace('__DATA__', json.dumps(payload, ensure_ascii=False))
-    open(p('docs', 'index.html'), 'w', encoding='utf-8').write(html)
+    zapis_stranky(payload)
     print(f'OK: NAV {meta["nav"]:,} Kč | {note} | {fx_src}')
 
 if __name__ == '__main__':

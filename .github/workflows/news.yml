@@ -93,7 +93,7 @@ jobs:
         run: |
           git config user.name  "portfolio-news-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/news.json data/alerts_pending.json docs/index.html
+          git add data/news.json data/alerts_pending.json docs/index.html docs/v1.3/data.json
           git diff --cached --quiet || git commit -m "zprávy: příčiny pohybů $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push
       - name: Ohlásit tituly bez zprávy

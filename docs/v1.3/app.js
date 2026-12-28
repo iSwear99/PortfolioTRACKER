@@ -1,6 +1,5 @@
-/* Tahle verze nemá vlastní data. Čte je ze stránky 1.1, kterou přegenerovává
-   GitHub Actions, takže všechny verze ukazují stejný stav. */
-const ZDROJ = '../index.html';
+/* Data zapisuje do téhle složky GitHub Actions (scripts/update.py), zprávy scripts/zpravy.py. */
+const ZDROJ = 'data.json';
 /* Živé ceny dodává služba ve složce worker. Bez adresy stránka ukazuje uložené ceny. */
 const SLUZBA = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://127.0.0.1:8787/' : '';
 const MINUTA = 60e3;
@@ -82,7 +81,7 @@ const chartLib = new Promise((ok, fail) => {
 });
 chartLib.catch(() => {});                   // chybu ukáže až graf, který knihovnu potřebuje
 
-let nactene = '';                           // blok dat tak, jak přišel; pozná, jestli se něco změnilo
+let nactene = '';                           // data tak, jak přišla; pozná, jestli se něco změnilo
 let stazeno = 0;
 async function text(cache, limit) {
   const r = await fetch(ZDROJ, { cache, signal: AbortSignal.timeout(limit) });
@@ -91,28 +90,26 @@ async function text(cache, limit) {
 }
 async function stahni() {
   // Na špatném spojení stahování uvázne uprostřed, druhý pokus proto obejde mezipaměť a dostane víc času
-  const s = await text('no-cache', 10000).catch(() => text('no-store', 30000)), a = s.indexOf('const D = '), b = a + s.slice(a).search(/;\r?\nconst CZK/);
-  if (a < 0 || b < a) throw new Error('ve stránce 1.1 chybí blok s daty');
-  const blok = s.slice(a + 10, b);
+  const s = await text('no-cache', 10000).catch(() => text('no-store', 30000));
   stazeno = Date.now();
-  if (blok === nactene) return false;
-  D = JSON.parse(blok);
+  if (s === nactene) return false;
+  try { D = JSON.parse(s); } catch { throw new Error('soubor s daty je poškozený'); }
   H = D.history || [];
   Z = zavery();
   denPozic();
   U = { H, meta: D.meta, ceny: D.positions.map(({ price, mv, pl, plpct }) => ({ price, mv, pl, plpct })) };
   prepocti();
-  nactene = blok;
+  nactene = s;
   return true;
 }
 async function load() {
-  $('retry').hidden = $('old').hidden = true;
+  $('retry').hidden = true;
   $('statetx').textContent = 'Načítám data portfolia…';
   try {
     await stahni();
   } catch (e) {
     $('statetx').textContent = `Data se nepodařilo načíst (${e.message}). Zkontrolujte připojení a zkuste to znovu.`;
-    $('retry').hidden = $('old').hidden = false;
+    $('retry').hidden = false;
     return;
   }
   $('state').hidden = true;
@@ -677,7 +674,6 @@ function render() {
   $('oagg').tBodies[0].innerHTML = Object.entries(ag).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).map(([k, v]) =>
     `<tr><td class="l wr">${esc(k)}</td><td class="${cls(v)}">${sign(v)}</td></tr>`).join('') + sumRow(total(Object.values(ag)));
   $('foot').innerHTML = `<p>Verze 1.3. Uložená data z ${day(M.asof)} ${M.asof.slice(11, 16)}, ${esc(M.price_note)}. ${esc(M.fx_src)}. ${SLUZBA ? 'Aktuální ceny jsou z Yahoo Finance, z německých burz asi o čtvrt hodiny zpožděné, na koruny je přepočítává uložený kurz.' : 'Živé ceny zatím nejsou zapnuté, platí uložené.'}</p>
-    <p>Starší částky jsou přepočtené kurzem skutečných měnových konverzí. Realizovaný zisk u Patrie vychází z průměrné nákupní ceny.</p>
-    <a href="../index.html?v=1.1">Otevřít verzi 1.1</a>`;
+    <p>Starší částky jsou přepočtené kurzem skutečných měnových konverzí. Realizovaný zisk u Patrie vychází z průměrné nákupní ceny.</p>`;
 }
 load();
