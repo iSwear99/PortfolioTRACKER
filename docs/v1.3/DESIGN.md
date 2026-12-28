@@ -22,6 +22,7 @@ na mobilu i počítači. ENERGY 2 / RHYTHM 2 / MOTION 1.
 | Barva mapy má sedm stupňů a neutrální střed | Malé pohyby nekřičí; krajní stupeň se mění s obdobím (3 % za den, 40 % za rok) a je v legendě |
 | Jedna stránka s původními oddíly | Pozice, zůstatky, obchody a ostatní pohyby ve stejném pořadí a se stejnými údaji jako v původní verzi. Odkazy v liště (na mobilu dole u palce) na ně jen posouvají |
 | Jeden panel s detailem titulu odkudkoliv | Mapa, hybatelé, zprávy i tabulka vedou na stejné místo, nic se nerozbaluje uprostřed stránky |
+| Na mobilu jsou hybatelé ve dvou sloupcích a zpráva má dva řádky | Oba oddíly se vejdou na jednu obrazovku; celý text i zbytek je na klepnutí |
 | Tabulka pozic má všechny původní sloupce | Pod 1000 px jsou údaje pod sebou (den a zisk, kusy a hodnota, nákup a cena), nic se neposouvá do stran; řadí se výběrem nad tabulkou |
 | Písmo Archivo, jediná rodina s proměnnou šířkou | Široký řez nese hlavní čísla, úzký drží tabulky čitelné; má české znaky |
 | Sekce dělí mezery, ne karty | Rámečky by ubíraly místo číslům |

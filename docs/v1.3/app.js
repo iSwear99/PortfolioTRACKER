@@ -391,7 +391,7 @@ new ResizeObserver(() => { const n = `${$('map').clientWidth}x${$('map').clientH
 /* ---------- Kdo změnu způsobil ---------- */
 function drawMovers() {
   const box = $('movers'), all = per === 'all';
-  $('mvsub').textContent = all ? 'Zisk a ztráta otevřených pozic v Kč' : `Kolik korun tituly přidaly a ubraly, ${OBDOBI[per].toLowerCase()}`;
+  $('mvsub').textContent = all ? 'Zisk a ztráta otevřených pozic v Kč' : `Kolik tituly přidaly a ubraly v Kč, ${OBDOBI[per].toLowerCase()}`;
   let rows = [], fx = null, sum;
   if (all) {
     rows = Object.values(G).map(x => [x.ticker, x.pl]);
@@ -418,8 +418,8 @@ function drawMovers() {
   const rest = rows.filter(x => !top.includes(x)), max = Math.max(...top.map(x => Math.abs(x[1])), 1);
   const other = sum - total(rows.map(x => x[1])) - (fx ?? 0);
   const line = (label, v, c = '') => `<div class="${c}"><dt>${label}</dt><dd class="${cls(v)}">${sign(v)} Kč</dd></div>`;
-  box.innerHTML = (top.length ? top.map(([t, v]) => `<button type="button" class="mv" data-t="${esc(t)}"><b>${jmeno(t)}</b>
-      <span class="track" aria-hidden="true"><i class="${v > 0 ? 'plus' : 'minus'}" style="width:${(Math.abs(v) / max * 50).toFixed(1)}%"></i></span><span class="val ${cls(v)}">${sign(v)}</span></button>`).join('')
+  box.innerHTML = (top.length ? '<div class="mvs">' + top.map(([t, v], i) => `<button type="button" class="mv ${v > 0 ? 'zisk' : 'ztrata'}" style="--o:${top.length - i}" data-t="${esc(t)}"><b>${jmeno(t)}</b>
+      <span class="track" aria-hidden="true"><i class="${v > 0 ? 'plus' : 'minus'}" style="width:${(Math.abs(v) / max * 50).toFixed(1)}%"></i></span><span class="val ${cls(v)}">${sign(v)}</span></button>`).join('') + '</div>'
     : '<p class="empty">Žádný titul se v tomto období nepohnul.</p>')
     + '<dl class="recon">' + (rest.length ? line(`Ostatní tituly (${rest.length})`, total(rest.map(x => x[1]))) : '')
     + (fx == null ? '' : line('Kurzy měn', fx))
@@ -641,7 +641,7 @@ const zdroj = n => [dm(n.date), n.source].filter(Boolean).map(esc).join(', ');
 let newsAll = false;
 function drawNews() {
   const from = isoBack(D.meta.asof.slice(0, 10), 1), fresh = (D.news || []).filter(n => n.date >= from).sort((a, b) => a.date < b.date ? 1 : -1);
-  const arr = newsAll ? fresh : fresh.slice(0, 5), left = fresh.length - arr.length;
+  const kolik = narrow() ? 3 : 5, arr = newsAll || fresh.length <= kolik + 1 ? fresh : fresh.slice(0, kolik), left = fresh.length - arr.length;
   $('news').innerHTML = fresh.length ? arr.map(n => `<button type="button" class="item" data-t="${esc(n.ticker)}" aria-haspopup="dialog"><span class="who"><b>${jmeno(n.ticker)}</b><span class="${cls(n.chg_pct)} tn">${pct(n.chg_pct, 1)}</span></span>
       <span class="tx">${newsText(n.text)}</span><span class="src">${zdroj(n)}</span></button>`).join('') + (left ? `<button type="button" class="more" id="newsmore">Zobrazit další zprávy (${left})</button>` : '')
     : '<p class="empty">Žádný titul se nepohnul tak výrazně, aby k němu vznikla zpráva.</p>';

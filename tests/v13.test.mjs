@@ -191,3 +191,21 @@ test('dokud služba nemá adresu, web se nikoho neptá a sloupec živé změny s
   assert.equal(s.ids.zive.hidden, true);
   assert.match(s.id('foot'), /Živé ceny zatím nejsou zapnuté/);
 });
+test('kvůli jediné další zprávě se tlačítko neukazuje', async () => {
+  const D = data(TYDEN); D.news = Array.from({ length: 4 }, (_, i) => ({ ticker: 'AAA', date: '2026-12-17', chg_pct: 3, text: 'Zpráva ' + i, source: 'x' }));
+  const p = prostredi({ innerWidth: 402, fetch: async () => ({ ok: true, text: async () => zabal('v1.3', D) }) });
+  vm.runInContext(cti('v1.3/app.js'), p.ctx);
+  for (let i = 0; i < 5; i++) await new Promise(setImmediate);
+  assert.equal(p.ids.news.innerHTML.match(/class="item"/g).length, 4);
+  assert.doesNotMatch(p.ids.news.innerHTML, /newsmore/);
+});
+test('na mobilu jsou napřed tři zprávy, na počítači pět', async () => {
+  const D = data(TYDEN); D.news = Array.from({ length: 8 }, (_, i) => ({ ticker: 'AAA', date: '2026-12-17', chg_pct: 3, text: 'Zpráva ' + i, source: 'x' }));
+  for (const [innerWidth, n] of [[402, 3], [1280, 5]]) {
+    const p = prostredi({ innerWidth, fetch: async () => ({ ok: true, text: async () => zabal('v1.3', D) }) });
+    vm.runInContext(cti('v1.3/app.js'), p.ctx);
+    for (let i = 0; i < 5; i++) await new Promise(setImmediate);
+    assert.equal(p.ids.news.innerHTML.match(/class="item"/g).length, n);
+    assert.match(p.ids.news.innerHTML, new RegExp(`další zprávy \\(${8 - n}\\)`));
+  }
+});
