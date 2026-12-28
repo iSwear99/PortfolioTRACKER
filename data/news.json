@@ -806,5 +806,37 @@
   "text": "Bez zjevné zprávy — firma žádné oznámení nevydala a titul odepsal skoro 6 % spolu s dalšími středně velkými softwarovými akciemi, které klesaly navzdory rostoucímu trhu kvůli obavám z narušení SaaS modelu umělou inteligencí, jádrové inflaci PCE na 3,4 % a trhem oceňovanému zvýšení sazeb Fedu v lednu, přičemž u Wixu navíc doznívá listopadové snížení ratingu na underperform od Bank of America s cílovou cenou 68 dolarů, odůvodněné tím, že růst Base44 k roční opakované tržbě blízko 250 milionů dolarů zakrývá jen zhruba tří až čtyřprocentní růst jádrového byznysu.",
   "source": null,
   "source_time": null
+ },
+ {
+  "ticker": "KWEB",
+  "date": "2026-12-28",
+  "chg_pct": -2.75,
+  "text": "Fond kopírující čínské internetové akcie odepsal 2,8 % spolu s pondělním výprodejem hongkongských technologií, kde index Hang Seng Tech klesl o 3,5 % na 3 495 bodů poté, co prezident Trump odmítl podepsat americký zákon omezující Číně přístup k AI čipům, ale zároveň dal najevo, že jeho vstupu v platnost nezabrání; z hlavních pozic fondu oslabily Tencent o 1,9 %, Alibaba o 2,1 %, Meituan o 2,5 %, Kuaishou o 4,7 % a Xiaomi o 4,6 %.",
+  "source": "etnet / Longbridge",
+  "source_time": "2026-12-28"
+ },
+ {
+  "ticker": "NICE",
+  "date": "2026-12-28",
+  "chg_pct": -3.42,
+  "text": "Akcie ztratila 3,4 % na 86,81 dolaru, protože na první obchodní den po Vánocích dopadlo snížení ratingu od Weiss Ratings z hold (C-) na sell (D+) zveřejněné 25. prosince, navazující na prosincový downgrade Wedbush z buy na hold se snížením cílové ceny ze 170 na 120 dolarů; titul zároveň doplácí na pokračující odliv z aplikačního softwaru kvůli obavám z narušení SaaS modelů umělou inteligencí a na slabý trh, kde Nasdaq klesal o 0,7 % kvůli chystanému zákonu omezujícímu vývoz AI čipů do Číny.",
+  "source": "MarketBeat",
+  "source_time": "2026-12-25"
+ },
+ {
+  "ticker": "NOV",
+  "date": "2026-12-28",
+  "chg_pct": 3.32,
+  "text": "Akcie posílila o 3,3 % poté, co Weight Watchers oznámil, že od začátku ledna zpřístupní vybraným členům svého klinického programu Med+ nově schválený týdenní injekční přípravek Glemway od Novo Nordisku, kombinaci semaglutidu a cagrilintidu určenou pro dospělé s obezitou nebo nadváhou a alespoň jednou přidruženou nemocí.",
+  "source": "GlobeNewswire",
+  "source_time": "2026-12-28"
+ },
+ {
+  "ticker": "000660",
+  "date": "2026-12-28",
+  "chg_pct": -2.62,
+  "text": "Akcie v Soulu uzavřela níž na 1 134 000 wonech den poté, co firma s předstihem oproti plánu na rok 2027 spustila sériovou výrobu osmivrstvého 32GB čipu HBM4E s o 20 % lepší energetickou účinností, protože na paměťové tituly dolehl americký zákon omezující vývoz AI čipů do Číny, který Trump nechá vstoupit v platnost bez podpisu, a sílící konkurence Samsungu, jemuž má podle Counterpoint Research podíl na trhu HBM vzrůst z letošních 31 % na 40 %, zatímco SK Hynixu klesnout ze 46 % na 37 %.",
+  "source": "24/7 Wall St.",
+  "source_time": "2026-12-28"
  }
 ]
