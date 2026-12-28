@@ -19,6 +19,8 @@ nezávisí. Verze 1.1 a 1.2 jsou určené ke smazání.
 - stáhne ceny držených titulů a z Yahoo jejich denní ceny za 5 let: poslední 3 měsíce jako svíčky,
   celé období jako závěry do `docs/v1.3/historie.json` (posledních 400 dní denně, starší po týdnech),
 - přepočte pozice, hotovost, NAV, zisk a IRR (XIRR z toků),
+- spočítá, kolik by měly stejné vklady ve stejné dny v S&P 500 (`scripts/srovnani.py`, fond CSPX
+  včetně dividend, kurzy ČNB). Ceny fondu ukládá do `data/sp500.json`, protože Yahoo vydá jen 5 let,
 - připíše snapshot do `data/nav_history.json` (NAV, ceny, kurzy, cash per měna)
   a historii ředí: posledních 120 dní vše, starší dny 2026 jeden bod/den,
   před 2026 jen konce měsíců (backfill 2022–2025 se nikdy nemaže),

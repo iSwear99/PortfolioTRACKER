@@ -4,7 +4,7 @@
   --k0:#E4E9E6; --kp1:#BDE3CF; --kp2:#55B688; --kp3:#0B6E48; --kn1:#F7CBC4; --kn2:#E88175; --kn3:#B3261E;
   --kt:#101614; --ktx:#FFFFFF;
   --gold:#FFC83D; --goldtx:#1A1400;
-  --hero:#06402B; --htx:#FFFFFF; --hmut:#BAD8CB; --hline:#2B6450;
+  --srov:#9FD3FF; --hero:#06402B; --htx:#FFFFFF; --hmut:#BAD8CB; --hline:#2B6450;
   color-scheme:light;
 }
 [data-tone=dn]{--hero:#5E1319; --hmut:#F0C8C5; --hline:#86424A}
@@ -73,6 +73,10 @@ h1{font-size:1.125rem;font-weight:800;font-stretch:118%;letter-spacing:-.01em}
 .seg button:active{background:var(--hero)}
 .seg button[aria-pressed=true]{background:var(--gold);color:var(--goldtx);font-weight:700}
 figcaption{color:var(--hmut);font-size:.875rem}
+.leg{display:flex;flex-wrap:wrap;gap:4px clamp(12px,4vw,24px);margin-top:8px;font-size:.9375rem}
+.leg span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap} .leg b{font-size:1.0625rem}
+.leg i{width:24px;border-top:3px solid var(--htx)} .leg .sp i{border-top:3px dashed var(--srov)}
+#perfpozn{margin-top:8px;max-width:68ch}
 .chart{position:relative;height:260px;margin-top:10px;contain:inline-size}   /* plátno nesmí roztáhnout okolí */
 .facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--hline);margin-top:20px}
 .facts div{padding:16px 12px 16px 0}

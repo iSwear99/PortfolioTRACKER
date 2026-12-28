@@ -431,7 +431,7 @@ $('movers').addEventListener('click', e => { const t = e.target.closest('.mv')?.
 
 /* ---------- Grafy ---------- */
 const FONT = { family: 'Archivo, system-ui, sans-serif', size: 12 };
-const tip = (bg = css('--tx'), fg = css('--bg')) => ({ displayColors: false, backgroundColor: bg, titleColor: fg, bodyColor: fg, titleFont: FONT, bodyFont: { ...FONT, size: 14, weight: 600 }, cornerRadius: 4, padding: 10 });
+const tip = (bg = css('--tx'), fg = css('--bg')) => ({ displayColors: false, backgroundColor: bg, titleColor: fg, bodyColor: fg, footerColor: fg, footerFont: { ...FONT, weight: 400 }, titleFont: FONT, bodyFont: { ...FONT, size: 14, weight: 600 }, cornerRadius: 4, padding: 10 });
 const chartFail = cv => { if (cv.isConnected) cv.closest('.chart').innerHTML = '<p class="empty">Graf se nepodařilo načíst. Ostatní čísla na stránce platí.</p>'; };
 const narrow = () => innerWidth < 640;
 const BILA = '#FFFFFF';
@@ -442,13 +442,15 @@ async function drawPerf() {
   const cfg = p === 'day' ? grafDnu() : grafObdobi(p);
   $('perft').textContent = cfg?.title ?? 'Historie hodnoty zatím na graf nestačí.';
   cv.parentElement.hidden = !cfg;
+  $('perfleg').hidden = $('perfpozn').hidden = !cfg?.leg;
+  if (cfg?.leg) { $('perfleg').innerHTML = cfg.leg; $('perfpozn').textContent = cfg.pozn; }
   if (!cfg) return;
   cv.setAttribute('aria-label', cfg.aria);
   let C; try { C = await chartLib; } catch (e) { chartFail(cv); return; }
   if (p !== per) return;
   perf?.destroy();
   const osa = { color: css('--hmut'), font: FONT, maxRotation: 0 };
-  perf = new C(cv, { type: cfg.type, data: { labels: cfg.labels, datasets: [cfg.set] },
+  perf = new C(cv, { type: cfg.type, data: { labels: cfg.labels, datasets: [cfg.set, ...cfg.dalsi ?? []] },
     options: { responsive: true, maintainAspectRatio: false, parsing: cfg.type === 'bar', animation: false, interaction: { mode: 'index', intersect: false },
       layout: { padding: { top: 8 } },
       plugins: { legend: { display: false }, tooltip: { ...tip(BILA, '#101614'), callbacks: cfg.tip } },
@@ -468,9 +470,21 @@ function grafDnu() {
     x: {}, xticks: { callback(v) { return dm(this.getLabelForValue(v)); } }, y: v => v ? num(v / 1000, 0) + ' tis.' : '0',
     tip: { title: c => `${day(dny[c[0].dataIndex].d)} proti ${dm(dny[c[0].dataIndex].od)}`, label: c => `${sign(dny[c.dataIndex].c)} Kč, ${pct(dny[c.dataIndex].p)}` } };
 }
+// S&P 500 se stejnými vklady: { data } se stejnými body jako portfolio, hodnoty dodává scripts/srovnani.py
+function sp500(S, x) {
+  const R = D.srovnani; if (!R?.length) return null;
+  const data = S.map((h, i) => {
+    const d = +h.ts.slice(11, 13) < 9 ? isoBack(dateOf(h), 1) : dateOf(h), v = R.findLast(r => r[0] <= d), dep = v ? flowsIn('', v[0]) : 0;   // noční běh patří k předchozímu dni
+    return { x: x[i], y: dep > 0 ? (v[1] / dep - 1) * 100 : 0 };
+  });
+  return { data, czk: R.at(-1)[1] };
+}
 function grafObdobi(p) {
-  const w = span(p), S = w ? [w.ref, ...H.filter(x => x.ts > w.ref.ts)] : H;
+  const w = span(p);
+  let S = w ? [w.ref, ...H.filter(x => x.ts > w.ref.ts)] : H;
   if (S.length < 2) return null;
+  // Poslední rok má několik snímků denně, na ose za roky by z nich byla změť; stačí poslední v týdnu
+  if (p === 'all' && S.length > 200) S = S.filter((h, i) => !i || i === S.length - 1 || tyden(dateOf(h)) !== tyden(dateOf(S[i + 1])));
   const b = S[0], bd = w?.since ?? dateOf(b), ms = s => Date.parse(s.length <= 16 ? s + ':00' : s), t0 = ms(b.ts);
   // Celé období se vztahuje k vloženým penězům (konto začínalo skoro od nuly), ostatní k hodnotě na začátku
   const y = h => {
@@ -478,12 +492,17 @@ function grafObdobi(p) {
     return (h.nav - b.nav - flowsIn(bd, dateOf(h))) / (b.nav || 1) * 100;
   };
   const pts = S.map(h => ({ x: (ms(h.ts) - t0) / 864e5, y: y(h) })), end = pts.at(-1), posledni = c => c.dataIndex === pts.length - 1;
-  const at = v => new Date(t0 + v * 864e5), lab = v => end.x > 500 ? `${at(v).getMonth() + 1}/${at(v).getFullYear()}` : `${at(v).getDate()}. ${at(v).getMonth() + 1}.`;
-  return { type: 'line', title: `Zhodnocení v procentech ${p === 'all' ? 'vložených peněz' : 'počáteční hodnoty'}, bez vlivu vkladů a výběrů`, aria: `Zhodnocení portfolia, ${pct(end.y)} na konci období`,
-    set: { data: pts, borderColor: BILA, borderWidth: 2, borderJoinStyle: 'round', clip: 8, fill: { target: 'origin', above: BILA + '24', below: BILA + '24' },
+  const at = v => new Date(t0 + v * 864e5), roky = end.x > 800 && Array.from({ length: at(end.x).getFullYear() - at(0).getFullYear() }, (_, i) => ({ value: (new Date(at(0).getFullYear() + i + 1, 0, 1) - t0) / 864e5 })),
+    lab = v => roky ? String(at(v + .5).getFullYear()) : end.x > 500 ? `${at(v).getMonth() + 1}/${at(v).getFullYear()}` : `${at(v).getDate()}. ${at(v).getMonth() + 1}.`;
+  const sp = p === 'all' ? sp500(S, pts.map(b => b.x)) : null, rozdil = sp ? sp.czk - D.meta.nav : 0, sy = sp?.data.at(-1).y;
+  return { type: 'line', title: `Zhodnocení v procentech ${p === 'all' ? 'vložených peněz' : 'počáteční hodnoty'}, bez vlivu vkladů a výběrů`, aria: `Zhodnocení portfolia, ${pct(end.y)} na konci období${sp ? `, S&P 500 se stejnými vklady ${pct(sy)}` : ''}`,
+    leg: sp && `<span><i aria-hidden="true"></i>Portfolio <b>${pct(end.y, 1)}</b></span> <span class="sp"><i aria-hidden="true"></i>S&amp;P 500 <b>${pct(sy, 1)}</b></span>`,
+    pozn: sp && `Stejné vklady ve stejné dny v S&P 500 (fond CSPX včetně dividend) by teď měly hodnotu ${int(sp.czk)} Kč, o ${int(Math.abs(rozdil))} Kč ${rozdil < 0 ? 'méně' : 'víc'} než portfolio.`,
+    dalsi: sp ? [{ label: 'S&P 500', data: sp.data, borderColor: css('--srov'), borderWidth: 2, borderDash: [7, 4], borderJoinStyle: 'round', clip: 8, pointRadius: 0, pointHoverRadius: 4, pointHoverBackgroundColor: css('--srov') }] : [],
+    set: { label: 'Portfolio', data: pts, borderColor: BILA, borderWidth: 2, borderJoinStyle: 'round', clip: 8, fill: { target: 'origin', above: BILA + '24', below: BILA + '24' },
       pointRadius: c => posledni(c) ? 5 : 0, pointHoverRadius: 5, pointBackgroundColor: css('--gold'), pointBorderColor: css('--hero'), pointBorderWidth: 2 },
-    x: { type: 'linear', min: 0, max: end.x }, xticks: { callback: lab }, y: v => (v > 0 ? '+' : '') + num(v, Number.isInteger(v) ? 0 : 1) + ' %',
-    tip: { title: c => day(new Date(t0 + c[0].parsed.x * 864e5).toISOString()), label: c => pct(c.parsed.y) } };
+    x: { type: 'linear', min: 0, max: end.x, ...roky && { afterBuildTicks: s => { s.ticks = roky; } } }, xticks: { callback: lab }, y: v => (v > 0 ? '+' : '') + num(v, Number.isInteger(v) ? 0 : 1) + ' %',
+    tip: { title: c => day(new Date(t0 + c[0].parsed.x * 864e5).toISOString()), label: c => (sp ? c.dataset.label + ' ' : '') + pct(c.parsed.y), footer: c => sp && c.length > 1 ? 'Rozdíl ' + pct(c[0].parsed.y - c[1].parsed.y).replace('%', 'p. b.') : '' } };
 }
 
 // Čárkovaná linka a štítek s poslední závěrečnou cenou

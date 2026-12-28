@@ -282,3 +282,51 @@ test('delší období končí živou cenou, když je k dispozici', async () => {
   for (let i = 0; i < 12; i++) await new Promise(setImmediate);
   assert.match(s.id('dt-chart'), /^\+68,75 % od 31\. 12\. 2025, poslední cena 135,00 USD z 17\. 12\./);
 });
+
+// Srovnání s S&P 500: běh dodá hodnotu stejných vkladů v indexu, stránka ji ukáže jen u Celkem
+const TOKY = [{ date: '2026-12-10', broker: 'IBKR', amt: 20000 }], SP = [['2026-12-14', 21000], ['2026-12-15', 22000], ['2026-12-16', 24000], ['2026-12-17', 28000]];
+const sesp = async (sp = SP, toky = TOKY) => { const D = data(TYDEN, toky); if (sp) D.srovnani = sp; const s = await zive(D, null); await s.obdobi('all'); return s; };
+test('Celkem ukáže S&P 500 v procentech stejných vkladů', async () => {
+  const s = await sesp(), sady = s.grafy.at(-1).data.datasets;
+  assert.deepEqual([...sady].map(d => d.label), ['Portfolio', 'S&P 500']);
+  assert.deepEqual([...sady[1].data].map(b => +b.y.toFixed(6)), [5, 5, 10, 10, 20, 20, 40]);
+  assert.deepEqual([...sady[1].data].map(b => b.x), [...sady[0].data].map(b => b.x));
+  assert.match(s.id('perfleg'), /^Portfolio \+30,0 % S&amp;P 500 \+40,0 %$/);
+  assert.equal(s.ids.perfleg.hidden, false);
+});
+test('pod grafem stojí rozdíl v korunách slovy podle toho, kdo vede', async () => {
+  assert.match((await sesp()).id('perfpozn'), /hodnotu 28 000 Kč, o 2 000 Kč víc než portfolio\.$/);
+  assert.match((await sesp(SP.with(3, ['2026-12-17', 25000]))).id('perfpozn'), /hodnotu 25 000 Kč, o 1 000 Kč méně než portfolio\.$/);
+});
+test('bublina v grafu Celkem uvádí obě hodnoty a rozdíl', async () => {
+  const g = (await sesp()).grafy.at(-1), cb = g.options.plugins.tooltip.callbacks, body = [...g.data.datasets].map(d => ({ dataset: d, parsed: d.data.at(-1) }));
+  assert.deepEqual(body.map(b => text(cb.label(b))), ['Portfolio +30,00 %', 'S&P 500 +40,00 %']);
+  assert.equal(text(cb.footer(body)), 'Rozdíl −10,00 p. b.');
+});
+test('ostatní období srovnání neukazují', async () => {
+  const s = await sesp();
+  for (const o of ['day', '7d', '30d', 'ytd']) {
+    await s.obdobi(o);
+    assert.ok(s.ids.perfleg.hidden && s.ids.perfpozn.hidden, o);
+    assert.equal(s.grafy.at(-1).data.datasets.length, 1, o);
+  }
+});
+test('bez srovnání v datech zůstane graf Celkem jako dřív', async () => {
+  for (const sp of [null, []]) {
+    const s = await sesp(sp);
+    assert.equal(s.grafy.at(-1).data.datasets.length, 1);
+    assert.ok(s.ids.perfleg.hidden && s.ids.perfpozn.hidden);
+  }
+});
+test('dlouhá historie se u Celkem kreslí po týdnech s roky na ose', async () => {
+  const h = Array.from({ length: 1000 }, (_, i) => snimek(new Date(Date.UTC(2024, 0, 10 + i, 17)).toISOString().slice(0, 16), 100 + i % 7)), D = data(h, [{ date: '2024-01-10', amt: 20000 }]);
+  D.srovnani = h.map(x => [x.ts.slice(0, 10), 21000]);
+  const s = await zive(D, null); await s.obdobi('all');
+  const g = s.grafy.at(-1), b = g.data.datasets[0].data, osa = { ticks: [] };
+  assert.ok(b.length > 140 && b.length < 146, String(b.length));
+  assert.equal(Math.round(b.at(-1).x), 999); assert.equal(g.data.datasets[1].data.length, b.length);
+  g.options.scales.x.afterBuildTicks(osa);
+  assert.deepEqual([...osa.ticks].map(t => g.options.scales.x.ticks.callback(t.value)), ['2025', '2026']);
+  await s.obdobi('ytd');
+  assert.ok(s.grafy.at(-1).data.datasets[0].data.length > 200);
+});

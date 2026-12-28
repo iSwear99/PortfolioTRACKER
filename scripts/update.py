@@ -7,7 +7,7 @@ try:
     PRAGUE = ZoneInfo('Europe/Prague')
 except Exception:  # fallback, kdyby chyběla tzdata
     PRAGUE = None
-import kurzy
+import kurzy, srovnani
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def p(*a): return os.path.join(ROOT, *a)
@@ -239,7 +239,9 @@ def main():
         print(f'[WARN] historické kurzy ČNB nedoplněny ({e}).', file=sys.stderr)
     prices, ok, failed = fetch_prices(seed)
     rec = fetch_yahoo(prices, failed)
-    series, zavery = fetch_series(static['positions'])
+    held = {pos['ticker'] for pos in static['positions']}
+    series, zavery = fetch_series(static['positions'] + [{'ticker': srovnani.TITUL}])   # srovnání potřebuje fond i po prodeji
+    series = {t: s for t, s in series.items() if t in held}
     if series: jsave(p('data', 'series.json'), series)          # při výpadku Yahoo ponechat minulé
     elif os.path.exists(p('data', 'series.json')): series = jload(p('data', 'series.json'))
 
@@ -259,7 +261,6 @@ def main():
 
     # detekce pohybů >= 2,5 % vs poslední snapshot s cenami -> alerty pro news agenta
     prev_snap = next((h['px'] for h in reversed(hist) if h.get('px')), None)
-    held = {pos['ticker'] for pos in static['positions']}
     alerts = []
     if prev_snap:
         for t, cfg in prices.items():
@@ -287,9 +288,16 @@ def main():
     news_path = p('data', 'news.json')
     news = jload(news_path) if os.path.exists(news_path) else []
 
+    try:
+        sp = srovnani.pro_web(p('data', 'sp500.json'), zavery.get(srovnani.TITUL), static['flows'],
+                              [srovnani.den(h['ts']) for h in hist], kurzy.nacti(p('data', 'cnb.json')))
+    except Exception as e:                  # bez srovnání zůstane graf jen s portfoliem
+        sp = []
+        print(f'::warning::Srovnání s S&P 500 se nespočítalo: {e}')
+
     payload = dict(meta=meta, fx=fx, history=hist, positions=positions, cash=cash,
                    trades=static['trades'], others=static['others'], flows=static['flows'],
-                   news=news, series=series)
+                   news=news, series=series, srovnani=sp)
 
     zapis_stranky(payload)
     zapis_historii(zavery, held, now[:10])

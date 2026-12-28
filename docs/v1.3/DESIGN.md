@@ -13,6 +13,7 @@ na mobilu i počítači. ENERGY 2 / RHYTHM 2 / MOTION 1.
 |---|---|
 | Celé záhlaví je zelené, nebo vínové podle výsledku zvoleného období | Výsledek je vidět dřív, než se přečte číslo. Znaménko a text ho říkají také, barva není jediný nositel. Mimo přehled platí pro denní změnu, která je v liště |
 | Graf v záhlaví patří k velkému číslu | Den ukazuje denní změny za sebou, takže je hned vidět, jestli byl den výjimečný. Ostatní období ukazují zhodnocení |
+| Celkem srovnává portfolio s S&P 500 při stejných vkladech | Samotný index by byl zavádějící, peníze přibývaly postupně. Index je světle modrý a přerušovaný, takže se pozná i bez barvy; rozdíl v korunách říká věta pod grafem |
 | Závěr dne používá závěrečné ceny burz | Noční běh chodí v různou dobu a některé dny chybí, snímek sám by den vynechal nebo smíchal s další seancí |
 | Zlatá jen pro právě zvolené (období, záložka, poslední bod grafu) a fokus | Jeden akcent, navazuje na černozlatou ikonu aplikace |
 | Živá změna a změna za zvolené období stojí vedle sebe stejně velké | Jako v IBKR je hned vidět, co se děje teď, a vedle toho poslední závěr. Datum závěru říká, proti čemu se srovnává, i o víkendu |

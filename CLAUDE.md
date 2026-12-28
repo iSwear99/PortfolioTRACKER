@@ -23,6 +23,8 @@ obchody s typ Crypto v CZK, pozice vedená v USD). Jazyk komunikace i commitů:
   (nákup base kladně), quote, proceeds (v quote, opačné znaménko)}
 - `data/prices.json` — poslední ceny + mapování na Twelve Data
   {TICKER: {px, q, name, exchange?, divide?}}
+- `data/sp500.json` — závěry fondu CSPX od prosince 2021 pro srovnání s S&P 500
+  {YYYY-MM-DD: USD}; plní update.py, NIKDY needitovat ručně ani nemazat (starší ceny už Yahoo nevydá)
 - `data/cnb.json` — historické fixingy ČNB {YYYY-MM-DD: {měna: Kč za jednotku}},
   záložní kurz pro ledger.py; plní `scripts/kurzy.py`, NIKDY needitovat ručně
 
