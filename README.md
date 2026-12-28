@@ -16,7 +16,8 @@ nezávisí. Verze 1.1 a 1.2 jsou určené ke smazání.
   Výpadek hlásí varováním v běhu i na stránce,
 - doplní historické fixingy ČNB do `data/cnb.json` (`scripts/kurzy.py`), ze kterých
   `ledger.py` bere záložní kurz ke dni obchodu,
-- stáhne ceny držených titulů a z Yahoo jejich denní svíčky za 3 měsíce,
+- stáhne ceny držených titulů a z Yahoo jejich denní ceny za 5 let: poslední 3 měsíce jako svíčky,
+  celé období jako závěry do `docs/v1.3/historie.json` (posledních 400 dní denně, starší po týdnech),
 - přepočte pozice, hotovost, NAV, zisk a IRR (XIRR z toků),
 - připíše snapshot do `data/nav_history.json` (NAV, ceny, kurzy, cash per měna)
   a historii ředí: posledních 120 dní vše, starší dny 2026 jeden bod/den,
@@ -35,7 +36,9 @@ BREAKING (24 h) a u hybatelů období (podtržený ticker → klik).
 
 ## Verze 1.3 (`docs/v1.3/`), hlavní
 
-Data čte z `docs/v1.3/data.json`, který zapisuje každý běh. Mimo svou složku nic nepotřebuje.
+Data čte z `docs/v1.3/data.json`, který zapisuje každý běh. Delší grafy
+v detailu titulu (6M, YTD, 1R, 5R) berou ceny z `docs/v1.3/historie.json`, který se stáhne až
+na klepnutí. Mimo svou složku stránka nic nepotřebuje.
 Záměr návrhu je v [docs/v1.3/DESIGN.md](docs/v1.3/DESIGN.md).
 
 Navíc umí živé ceny. Při otevření a pak každou minutu si je vezme ze služby

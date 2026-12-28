@@ -209,3 +209,76 @@ test('na mobilu jsou napřed tři zprávy, na počítači pět', async () => {
     assert.match(p.ids.news.innerHTML, new RegExp(`další zprávy \\(${8 - n}\\)`));
   }
 });
+
+// Detail titulu: delší období berou ceny z vlastního souboru, který se stáhne až na vyžádání
+const HISTORIE = { AAA: [['2021-12-17', 20], ['2024-06-28', 50], ['2025-12-16', 60], ['2025-12-18', 61], ['2025-12-31', 80], ['2026-01-02', 85], ['2026-06-16', 100], ['2026-06-18', 105], ['2026-12-15', 118]] };
+async function detail(historie, n, { D = { ...data(TYDEN), series: sv({ '2026-12-14': 100, '2026-12-15': 110, '2026-12-16': 120 }) } } = {}) {
+  const stav = { adresy: [], historie };
+  const p = prostredi({ fetch: async u => {
+    stav.adresy.push(u);
+    if (u === 'data.json') return { ok: true, text: async () => zabal('v1.3', D) };
+    if (!stav.historie) throw new Error('výpadek');
+    return { ok: true, json: async () => stav.historie };
+  } });
+  vm.runInContext(cti('v1.3/app.js'), p.ctx);
+  const klik = async k => { vm.runInContext(`dtN = '${k}'; drawTicker()`, p.ctx); for (let i = 0; i < 12; i++) await new Promise(setImmediate); };
+  for (let i = 0; i < 12; i++) await new Promise(setImmediate);
+  vm.runInContext(`openDetail('AAA')`, p.ctx);
+  const predtim = stav.adresy.length;
+  await klik(n);
+  return { stav, klik, predtim, graf: () => text(p.ids['dt-chart'].innerHTML), telo: p.ids['dt-body'].innerHTML, cfg: () => p.grafy.at(-1) };
+}
+test('detail nabízí 7 dní, 30 dní, 6M, YTD, 1R a 5R', async () => {
+  const s = await detail(HISTORIE, '30');
+  assert.deepEqual([...s.telo.matchAll(/data-n="[^"]+"[^>]*>([^<]+)</g)].map(m => m[1]), ['7 dní', '30 dní', '6M', 'YTD', '1R', '5R']);
+});
+test('historie se stáhne až s delším obdobím a jen jednou', async () => {
+  const s = await detail(HISTORIE, '6m');
+  assert.equal(s.predtim, 1);
+  await s.klik('5r');
+  assert.deepEqual(s.stav.adresy, ['data.json', 'historie.json']);
+});
+for (const [n, zmena, od] of [['6m', '+20,00 %', '16. 6. 2026'], ['ytd', '+50,00 %', '31. 12. 2025'], ['1r', '+100,00 %', '16. 12. 2025'], ['5r', '+500,00 %', '17. 12. 2021']])
+  test(`období ${n} začíná posledním závěrem před ním a končí nejnovější cenou`, async () => {
+    const s = await detail(HISTORIE, n), b = s.cfg().data.datasets[0].data;
+    assert.ok(s.graf().startsWith(`${zmena} od ${od}, poslední cena 120,00 USD z 16. 12.`), s.graf());
+    assert.equal(b.at(-1).y, 120);
+    assert.equal(b[0].x, 0);
+  });
+test('konec měsíce se při posunu o půl roku nepřelije do dalšího', async () => {
+  const s = await detail(HISTORIE, '6m');
+  assert.equal(vm.runInNewContext(cti('v1.3/app.js').match(/const mesicuZpet = .*?\n};\n/s)[0] + `mesicuZpet('2026-08-31', 6)`), '2026-02-28');
+});
+test('titul s kratší historií řekne, že starší ceny chybí', async () => {
+  const s = await detail({ AAA: HISTORIE.AAA.slice(4) }, '5r');
+  assert.match(s.graf(), /^\+50,00 % od 31\. 12\. 2025, .*Starší ceny nejsou k dispozici\./);
+});
+test('výpadek historie ohlásí a další klepnutí ji zkusí znovu', async () => {
+  const s = await detail(null, '1r');
+  assert.match(s.graf(), /Delší historii se nepodařilo stáhnout/);
+  s.stav.historie = HISTORIE;
+  await s.klik('1r');
+  assert.match(s.graf(), /^\+100,00 %/);
+});
+test('pomalá historie nepřepíše mezitím zvolené kratší období', async () => {
+  let pust;
+  const s = await detail(new Promise(ok => { pust = ok; }), '6m');
+  assert.match(s.graf(), /Načítám delší historii/);
+  await s.klik('30');
+  pust(HISTORIE);
+  for (let i = 0; i < 12; i++) await new Promise(setImmediate);
+  assert.match(s.graf(), /za 30 dní/);
+});
+test('pět let je celé po týdnech, první a poslední den zůstávají', async () => {
+  const dny = ['2026-06-15', '2026-06-16', '2026-06-18', '2026-06-22', '2026-06-26'].map((d, i) => [d, 90 + i]);
+  const s = await detail({ AAA: [['2021-12-17', 20], ...dny] }, '5r');
+  assert.deepEqual([...s.cfg().data.datasets[0].data].map(b => b.d), ['2021-12-17', '2026-06-18', '2026-06-26', '2026-12-16']);
+});
+test('delší období končí živou cenou, když je k dispozici', async () => {
+  const D = { ...data(TYDEN), series: sv({ '2026-12-15': 110, '2026-12-16': 120 }) }, s = await zive(D, { AAA: cena(135) });
+  const puvodni = s.ctx.fetch;
+  s.ctx.fetch = async u => u === 'historie.json' ? { ok: true, json: async () => HISTORIE } : puvodni(u);
+  vm.runInContext(`openDetail('AAA'); dtN = 'ytd'; drawTicker()`, s.ctx);
+  for (let i = 0; i < 12; i++) await new Promise(setImmediate);
+  assert.match(s.id('dt-chart'), /^\+68,75 % od 31\. 12\. 2025, poslední cena 135,00 USD z 17\. 12\./);
+});

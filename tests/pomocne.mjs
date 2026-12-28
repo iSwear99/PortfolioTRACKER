@@ -12,7 +12,7 @@ export function prostredi(extra = {}) {
   const ids = {}, grafy = [];
   const el = () => {
     const e = { innerHTML: '', textContent: '', className: '', value: '', hidden: false, style: {}, dataset: {}, children: [], options: [{}, {}],
-      classList: { add() {}, remove() {}, toggle() {} }, setAttribute() {}, getAttribute: () => null, addEventListener() {}, append() {}, removeAttribute() {}, focus() {}, showModal() {}, scrollIntoView() {}, getBoundingClientRect: () => ({ top: 0, bottom: 100, left: 0, right: 900 }), close() {}, clientWidth: 900, clientHeight: 500,
+      classList: { add() {}, remove() {}, toggle() {} }, setAttribute() {}, getAttribute: () => null, addEventListener() {}, append() {}, removeAttribute() {}, focus() {}, showModal() {}, isConnected: true, scrollIntoView() {}, getBoundingClientRect: () => ({ top: 0, bottom: 100, left: 0, right: 900 }), close() {}, clientWidth: 900, clientHeight: 500,
       querySelectorAll: () => [], closest: () => el(), appendChild() {}, insertAdjacentHTML() {}, getContext: () => ({ createLinearGradient: () => ({ addColorStop() {} }) }) };
     const deti = {};
     e.querySelector = q => deti[q] ??= el();

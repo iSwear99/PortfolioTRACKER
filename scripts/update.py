@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Aktualizace portfolia: Twelve Data + záloha Yahoo Finance + kurzy ČNB."""
 import json, os, re, sys, time, urllib.request, urllib.parse
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 try:
     from zoneinfo import ZoneInfo
     PRAGUE = ZoneInfo('Europe/Prague')
@@ -122,18 +122,29 @@ def fetch_yahoo(prices, failed):
             print(f'[WARN] Yahoo {t} ({sym}): {e}', file=sys.stderr)
     return recovered
 
-def fetch_series(positions):
-    """Denní svíčky za ~3 měsíce (vč. dnešní rozehrané): [datum, open, high, low, close, volume].
-    Stránky z nich berou závěry obchodních dnů a grafy tickerů."""
-    series = {}
+def ztenci(ceny, dnes):
+    """Posledních 400 dní nechá denně, starší ceny jednu za týden. První den zůstane, měří se od něj 5 let."""
+    mez = (date.fromisoformat(dnes) - timedelta(days=400)).isoformat()
+    tydny = {date.fromisoformat(c[0]).isocalendar()[:2]: c for c in ceny if c[0] < mez}
+    stare = list(tydny.values())
+    if stare and stare[0] != ceny[0]: stare.insert(0, ceny[0])
+    return stare + [c for c in ceny if c[0] >= mez]
+
+def fetch_series(positions, get=http_get, dnes=None):
+    """Z jednoho dotazu na titul vrátí dvojici:
+    denní svíčky za ~3 měsíce (vč. dnešní rozehrané) [datum, open, high, low, close, volume],
+    ze kterých stránky berou závěry obchodních dnů, a závěry za 5 let [datum, close] pro delší grafy."""
+    series, zavery = {}, {}
+    dnes = dnes or datetime.now(PRAGUE or timezone.utc).date().isoformat()
+    od = (date.fromisoformat(dnes) - timedelta(days=92)).isoformat()
     tz = PRAGUE or timezone.utc
     for i, tk in enumerate(sorted({pos['ticker'] for pos in positions})):
         sym, div = YAHOO.get(tk, (tk, 1))
         if i: time.sleep(1.3)
         try:
-            res = json.loads(http_get(
+            res = json.loads(get(
                 f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}'
-                '?range=3mo&interval=1d'))['chart']['result'][0]
+                '?range=5y&interval=1d'))['chart']['result'][0]
             ser = []
             q = res['indicators']['quote'][0]
             n = len(res.get('timestamp') or [])
@@ -145,10 +156,13 @@ def fetch_series(positions):
                 if c > 0:
                     r4 = lambda x: round(float(x if x is not None else c) / div, 4)
                     ser.append([d, r4(o), r4(h), r4(l), r4(c), int(v or 0)])
-            if ser: series[tk] = ser[-70:]
+            if ser:
+                zavery[tk] = [[x[0], x[4]] for x in ser]
+                svicky = [x for x in ser[-70:] if x[0] >= od]
+                if svicky: series[tk] = svicky
         except Exception as e:
             print(f'[WARN] svíčky {tk} ({sym}): {e}', file=sys.stderr)
-    return series
+    return series, zavery
 
 def compute(static, prices, fx):
     positions = []
@@ -202,6 +216,15 @@ def zapis_stranky(payload, koren=ROOT):
     with open(os.path.join(koren, 'docs', 'template.html'), encoding='utf-8') as f: tpl = f.read()
     with open(os.path.join(koren, 'docs', 'index.html'), 'w', encoding='utf-8') as f: f.write(tpl.replace('__DATA__', data))
 
+def zapis_historii(zavery, drzene, dnes, koren=ROOT):
+    """Závěry za 5 let do vlastního souboru, stránka si ho stáhne až s delším obdobím.
+    Titul, který se tentokrát nestáhl, si nechá minulé ceny."""
+    cesta = os.path.join(koren, 'docs', 'v1.3', 'historie.json')
+    stare = jload(cesta) if os.path.exists(cesta) else {}
+    h = {t: ztenci(zavery[t], dnes) if t in zavery else stare[t] for t in sorted(drzene) if t in zavery or t in stare}
+    radky = [f'{json.dumps(t)}: {json.dumps(c, separators=(",", ":"))}' for t, c in h.items()]
+    with open(cesta, 'w', encoding='utf-8') as f: f.write('{\n' + ',\n'.join(radky) + '\n}\n')
+
 def main():
     static = jload(p('data', 'portfolio.json'))
     seed = jload(p('data', 'prices.json'))
@@ -216,7 +239,7 @@ def main():
         print(f'[WARN] historické kurzy ČNB nedoplněny ({e}).', file=sys.stderr)
     prices, ok, failed = fetch_prices(seed)
     rec = fetch_yahoo(prices, failed)
-    series = fetch_series(static['positions'])
+    series, zavery = fetch_series(static['positions'])
     if series: jsave(p('data', 'series.json'), series)          # při výpadku Yahoo ponechat minulé
     elif os.path.exists(p('data', 'series.json')): series = jload(p('data', 'series.json'))
 
@@ -269,6 +292,7 @@ def main():
                    news=news, series=series)
 
     zapis_stranky(payload)
+    zapis_historii(zavery, held, now[:10])
     print(f'OK: NAV {meta["nav"]:,} Kč | {note} | {fx_src}')
 
 if __name__ == '__main__':

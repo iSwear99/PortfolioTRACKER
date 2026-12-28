@@ -68,6 +68,6 @@ obchody s typ Crypto v CZK, pozice vedená v USD). Jazyk komunikace i commitů:
 
 - `docs/template.html` needituj kvůli datům — data tečou přes __DATA__. Je to stará
   verze 1.1; hlavní je 1.3 (`docs/v1.3/`), na kterou hlavní adresa přesměruje.
-- `docs/v1.3/data.json` needituj ručně, zapisuje ho update.py; do commitu ale patří.
+- `docs/v1.3/data.json` a `docs/v1.3/historie.json` needituj ručně, zapisuje je update.py; do commitu ale patří.
 - Sekce `breakdown_hist` v portfolio.json přepisuje ledger.py.
 - Necommituj API klíče; TWELVE_DATA_KEY žije jen v GitHub Secrets.

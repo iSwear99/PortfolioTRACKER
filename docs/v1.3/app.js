@@ -1,5 +1,6 @@
 /* Data zapisuje do téhle složky GitHub Actions (scripts/update.py), zprávy scripts/zpravy.py. */
 const ZDROJ = 'data.json';
+const HISTORIE = 'historie.json';            // závěry za 5 let, jen pro delší období v detailu titulu
 /* Živé ceny dodává služba ve složce worker. Bez adresy stránka ukazuje uložené ceny. */
 const SLUZBA = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://127.0.0.1:8787/' : '';
 const MINUTA = 60e3;
@@ -497,11 +498,12 @@ const lastClose = { id: 'lastClose', afterDatasetsDraw(ch, _, o) {
 
 /* ---------- Panel s detailem titulu ---------- */
 const dt = $('detail');
-let dtT = null, dtN = 30, dtAll = false, dtCh;
+let dtT = null, dtN = '30', dtAll = false, dtCh;
+const DOBY = { 7: ['7 dní'], 30: ['30 dní'], '6m': ['6M', '6 měsíců'], ytd: ['YTD', 'Od začátku roku'], '1r': ['1R', '1 rok'], '5r': ['5R', '5 let'] };
 const SMER = { BUY: 'Nákup', SELL: 'Prodej', ADJ: 'Úprava' };
 const side = t => t.typ === 'Adj' ? 'ADJ' : t.qty > 0 ? 'BUY' : 'SELL';
 function openDetail(t) {
-  dtT = t; dtN = per === '7d' ? 7 : 30; dtAll = false;
+  dtT = t; dtN = { '7d': '7', ytd: 'ytd' }[per] ?? '30'; dtAll = false;
   drawDetail();
   dt.showModal(); dt.scrollTop = 0; $('dt-h').focus();
   drawTicker();
@@ -524,7 +526,7 @@ function drawDetail() {
   $('dt-h').textContent = FIRMY[t] || t;
   $('dt-sub').textContent = x ? `${t}, ${x.br.map(b => b.broker).join(' a ')}` : `${t}, pozice je prodaná`;
   $('dt-body').innerHTML = (x ? `<dl class="dfig" id="dt-cisla">${detailCisla(t)}</dl>
-    <div class="dsec"><h3>Vývoj ceny</h3><div class="dseg" role="group" aria-label="Období grafu">${[7, 30].map(n => `<button type="button" data-n="${n}" aria-pressed="${n === dtN}">${n} dní</button>`).join('')}</div><div id="dt-chart"></div></div>` : '')
+    <div class="dsec"><h3>Vývoj ceny</h3><div class="dseg" role="group" aria-label="Období grafu">${['7', '30', '6m', 'ytd', '1r', '5r'].map(n => `<button type="button" data-n="${n}" aria-pressed="${n === dtN}"${DOBY[n][1] ? ` aria-label="${DOBY[n][1]}"` : ''}>${DOBY[n][0]}</button>`).join('')}</div><div id="dt-chart"></div></div>` : '')
     + (news.length ? `<div class="dsec"><h3>Zprávy</h3><ul class="dnews">${news.map(n => `<li><b class="${cls(n.chg_pct)}">${pct(n.chg_pct, 1)}</b> <span class="mut small">${zdroj(n)}</span><br>${newsText(n.text)}</li>`).join('')}</ul></div>` : '')
     + '<div id="dt-brok">' + (x ? detailBrokeri(t) : '') + '</div>'
     + `<div class="dsec"><h3>Obchody (${tr.length})</h3>${tr.length ? `<table><thead><tr><th class="l">Datum</th><th class="l">Směr</th><th>Kusy</th><th>Cena</th><th class="s">Poplatek</th></tr></thead><tbody>${shown.map(a =>
@@ -533,17 +535,79 @@ function drawDetail() {
 }
 dt.addEventListener('click', e => {
   const n = e.target.closest('[data-n]'), r = dt.getBoundingClientRect();
-  if (n) { dtN = +n.dataset.n; dt.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', b === n)); drawTicker(); }
+  if (n) { dtN = n.dataset.n; dt.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', b === n)); drawTicker(); }
   else if (e.target.id === 'dt-all') { dtAll = true; const y = dt.scrollTop; drawDetail(); drawTicker(); dt.scrollTop = y; }
   else if (e.target.id === 'dt-close' || (e.target === dt && e.clientX && e.clientX < r.left)) dt.close();
 });
+/* Delší období: závěrečné ceny jako čára, svíčky by se na telefon nevešly */
+let hist = null;                             // { asof, data }, stahuje se až na vyžádání a znovu po nových datech
+function historie() {
+  const asof = D.meta.asof;
+  if (hist?.asof !== asof) {
+    const h = hist = { asof, data: fetch(HISTORIE, { cache: 'no-cache', signal: AbortSignal.timeout(30000) }).then(r => { if (!r.ok) throw new Error('server vrátil chybu ' + r.status); return r.json(); }) };
+    h.data.catch(() => { if (hist === h) hist = null; });
+  }
+  return hist.data;
+}
+const mesicuZpet = (iso, n) => {
+  const t = new Date(iso + 'T12:00:00Z'), den = t.getUTCDate();
+  t.setUTCDate(1); t.setUTCMonth(t.getUTCMonth() - n);
+  t.setUTCDate(Math.min(den, new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate()));
+  return t.toISOString().slice(0, 10);
+};
+// Období začíná posledním závěrem před ním; nejnovější dny jsou ve svíčkách, úplně poslední může být živá cena
+const tyden = d => Math.floor((Date.parse(d) / 864e5 + 3) / 7);
+function zaObdobi(h, t, n) {
+  const dnes = D.meta.asof.slice(0, 10), nove = (D.series?.[t] || []).map(x => [x[0], x[4]]);
+  const od = n === 'ytd' ? `${dnes.slice(0, 4) - 1}-12-31` : mesicuZpet(dnes, { '6m': 6, '1r': 12, '5r': 60 }[n]);
+  const c = [...(h[t] || []).filter(x => !nove.length || x[0] < nove[0][0]), ...nove];
+  const z = zive?.ceny[t], zd = z && praha(z.ts * 1000).slice(0, 10);
+  if (z && !(c.at(-1)?.[0] > zd)) { if (c.at(-1)?.[0] === zd) c.pop(); c.push([zd, z.px]); }
+  const v = c.slice(Math.max(c.findLastIndex(x => x[0] <= od), 0));
+  return { od, c: n === '5r' ? v.filter((x, i) => !i || i === v.length - 1 || tyden(x[0]) !== tyden(v[i + 1][0])) : v };
+}
+async function drawHistorie(box, t, n) {
+  const plati = () => box.isConnected && dtT === t && dtN === n;
+  box.innerHTML = '<p class="mut">Načítám delší historii…</p>';
+  let h; try { h = await historie(); } catch {
+    if (plati()) box.innerHTML = '<p class="mut">Delší historii se nepodařilo stáhnout. Klepněte na období znovu.</p>';
+    return;
+  }
+  if (!plati()) return;
+  const { od, c } = zaObdobi(h, t, n);
+  if (c.length < 2) { box.innerHTML = '<p class="mut">Ceny za toto období zatím nejsou k dispozici.</p>'; return; }
+  const [d0, p0] = c[0], [d1, p1] = c.at(-1), chg = (p1 / p0 - 1) * 100, ccy = esc(G[t]?.ccy || ''), kratsi = d0 > isoBack(od, -10);
+  box.innerHTML = `<p><b class="${cls(chg)}">${pct(chg)}</b> od ${day(d0)}, poslední cena ${price(p1)} ${ccy} z ${dm(d1)}</p>
+    <div class="chart"><canvas role="img" aria-label="Vývoj ceny ${jmeno(t)} od ${day(d0)}, změna ${pct(chg)}"></canvas></div>
+    <p class="mut small">Závěrečné ceny${n === '5r' ? ' po týdnech' : ''}, bez dividend.${kratsi ? ' Starší ceny nejsou k dispozici.' : ''}</p>`;
+  const cv = box.querySelector('canvas');
+  let C; try { C = await chartLib; } catch (e) { chartFail(cv); return; }
+  if (!cv.isConnected || !plati()) return;
+  const t0 = Date.parse(d0), x = d => (Date.parse(d) - t0) / 864e5, pts = c.map(([d, p]) => ({ x: x(d), y: p, d })), konec = pts.at(-1).x;
+  // Popisky na začátcích měsíců, u pěti let na začátcích roků
+  const roky = konec > 800, krok = roky ? 12 : (konec > 200 ? 2 : 1) * (narrow() ? 2 : 1), znacky = [];
+  for (let m = new Date(d0.slice(0, 7) + '-01T00:00:00Z'); +m <= Date.parse(d1); m.setUTCMonth(m.getUTCMonth() + 1)) if (m.getUTCMonth() % krok === 0 && +m >= t0) znacky.push({ value: (m - t0) / 864e5 });
+  const barva = css(chg < 0 ? '--dn' : '--up');
+  dtCh?.destroy();
+  dtCh = new C(cv, { type: 'line',
+    data: { datasets: [{ data: pts, borderColor: barva, borderWidth: 2, borderJoinStyle: 'round', pointRadius: 0, pointHoverRadius: 5, pointHoverBackgroundColor: barva, fill: 'start', backgroundColor: barva + '1f' }] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { display: false }, lastClose: { value: p1, label: price(p1), color: barva, on: css('--bg') },
+        tooltip: { ...tip(), callbacks: { title: i => i.length ? day(i[0].raw.d) : '', label: i => [`Závěr ${price(i.raw.y)} ${G[t]?.ccy || ''}`, `${pct((i.raw.y / p0 - 1) * 100)} od začátku`] } } },
+      scales: {
+        x: { type: 'linear', min: 0, max: konec, grid: { display: false }, border: { color: css('--ctl') }, afterBuildTicks: s => { s.ticks = znacky; },
+          ticks: { color: css('--mut'), font: FONT, maxRotation: 0, callback: v => { const d = new Date(t0 + v * 864e5).toISOString(); return roky ? d.slice(0, 4) : dm(d); } } },
+        y: { position: 'right', grace: '6%', border: { display: false }, grid: { color: css('--line') },
+          afterFit: s => { s.width = Math.max(s.width, 72); }, ticks: { color: css('--mut'), font: FONT, maxTicksLimit: 5, includeBounds: false, callback: v => price(v) } } } } });
+}
 dt.addEventListener('close', () => { dtCh?.destroy(); dtCh = null; dtT = null; });
 
 const serie = (t, n) => (D.series?.[t] || []).filter(x => x[0] >= isoBack(D.meta.asof.slice(0, 10), n));
 async function drawTicker() {
   const box = $('dt-chart'), t = dtT, n = dtN; if (!box) return;
   dtCh?.destroy(); dtCh = null;
-  const pts = serie(t, n);
+  if (!(n > 0)) return drawHistorie(box, t, n);
+  const pts = serie(t, +n);
   if (pts.length < 2 || pts[0].length < 6) { box.innerHTML = '<p class="mut">Denní ceny tohoto titulu zatím nejsou k dispozici.</p>'; return; }
   const z = pts.at(-1), chg = (z[4] / pts[0][4] - 1) * 100, ccy = G[t]?.ccy || '';
   const vol = v => v >= 1e9 ? num(v / 1e9, 1) + ' mld.' : v >= 1e6 ? num(v / 1e6, 1) + ' mil.' : v >= 1e3 ? num(v / 1e3, 0) + ' tis.' : num(v, 0);
