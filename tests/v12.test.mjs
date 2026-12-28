@@ -4,37 +4,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { cti, text, prostredi, snimek, data, TYDEN, TYD, sv } from './pomocne.mjs';
 
-const cti = f => readFileSync(new URL('../docs/' + f, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-const text = s => String(s).replace(/<[^>]+>/g, ' ').replace(/[\s  ]+/g, ' ').trim();
-
-// Prohlížeč nahrazuje jen prázdná kostra; grafy si pamatují, co měly vykreslit
-function prostredi(extra = {}) {
-  const ids = {}, grafy = [];
-  const el = () => {
-    const e = { innerHTML: '', textContent: '', className: '', value: '', hidden: false, style: {}, dataset: {}, children: [], options: [{}, {}],
-      classList: { add() {}, remove() {}, toggle() {} }, setAttribute() {}, getAttribute: () => null, addEventListener() {}, append() {}, removeAttribute() {}, focus() {}, showModal() {}, scrollIntoView() {}, getBoundingClientRect: () => ({ top: 0, bottom: 100, left: 0, right: 900 }), close() {}, clientWidth: 900, clientHeight: 500,
-      querySelectorAll: () => [], closest: () => el(), appendChild() {}, insertAdjacentHTML() {}, getContext: () => ({ createLinearGradient: () => ({ addColorStop() {} }) }) };
-    const deti = {};
-    e.querySelector = q => deti[q] ??= el();
-    Object.defineProperty(e, 'parentElement', { get: () => deti.rodic ??= el() });
-    Object.defineProperty(e, 'tHead', { get: () => deti.thead ??= el() });
-    Object.defineProperty(e, 'tBodies', { get: () => [deti.tbody ??= el()] });
-    return e;
-  };
-  class Chart { constructor(_, cfg) { grafy.push(cfg); } destroy() {} static register() {} }
-  const document = { getElementById: i => ids[i] ??= el(), querySelector: q => ids[q] ??= el(), querySelectorAll: () => [],
-    createElement: el, addEventListener() {}, documentElement: el(), head: { append: s => setImmediate(() => s.onload?.()) } };
-  const ctx = vm.createContext({ document, Chart, console, setTimeout, localStorage: { getItem: () => null, setItem() {} },
-    getComputedStyle: () => ({ getPropertyValue: () => '#000' }), matchMedia: () => ({ matches: false, addEventListener() {} }),
-    addEventListener() {}, innerWidth: 1280, innerHeight: 800, scrollY: 0, location: { hash: '' }, scrollTo() {}, ResizeObserver: class { observe() {} }, ...extra });
-  ctx.window = ctx;
-  return { ctx, ids, grafy };
-}
+const VERZE = globalThis.VERZE ?? 'v1.2';       // v13.test.mjs pouští tytéž testy nad v1.3
 const v12 = D => stranka(cti('template.html').replace('__DATA__', () => JSON.stringify(D)));
 async function stranka(html) {
   const p = prostredi({ fetch: async () => ({ ok: true, text: async () => html }) });
-  vm.runInContext(cti('v1.2/app.js'), p.ctx);
+  vm.runInContext(cti(VERZE + '/app.js'), p.ctx);
   for (let i = 0; i < 5; i++) await new Promise(setImmediate);
   return { nav: text(p.ids.nav.innerHTML), varovani: p.ids.fxwarn?.textContent ?? '', firmy: vm.runInContext('FIRMY', p.ctx),
     vse: Object.values(p.ids).map(e => text(`${e.innerHTML} ${e.textContent} ${e.tBodies[0].innerHTML}`)).join(' '),
@@ -44,20 +20,6 @@ async function stranka(html) {
     graf: async o => { vm.runInContext(`setPeriod('${o}')`, p.ctx); await new Promise(setImmediate); return p.grafy.at(-1).data.datasets[0].data.at(-1).y; } };
 }
 
-// 10 ks AAA, kurz 20 Kč: hodnota = cena × 200. Večerní běh končí až po půlnoci.
-const snimek = (ts, cena, nav = cena * 200) => ({ ts, nav, mv: nav, cash: 0, px: { AAA: cena }, fx: { USD: 20, CZK: 1 }, cashccy: { CZK: 0 } });
-function data(history, flows = []) {
-  const h = history.at(-1), cena = h.px.AAA;
-  return { history, flows, news: [], series: {}, trades: [], others: [], cash: [{ broker: 'IBKR', ccy: 'CZK', bal: 0, czk: 0 }], fx: h.fx,
-    positions: [{ broker: 'IBKR', ticker: 'AAA', ccy: 'USD', qty: 10, avg: 100, price: cena, mv: h.nav, pl: 0, plpct: 0, dch: 0 }],
-    meta: { nav: h.nav, mv: h.nav, cash: 0, deposits: 100000, gain: 15800, gainpct: 15.8, irr: 5, asof: h.ts, fx_src: 'x', price_note: 'x' } };
-}
-const TYDEN = [
-  snimek('2026-12-14T19:00', 99), snimek('2026-12-15T02:00', 100),    // závěr 14. 12. = 100
-  snimek('2026-12-15T19:00', 90), snimek('2026-12-16T02:00', 110),    // závěr 15. 12. = 110
-  snimek('2026-12-16T19:00', 105), snimek('2026-12-17T02:00', 120),   // závěr 16. 12. = 120
-  snimek('2026-12-17T15:45', 130)];                                   // dnes, burza běží
-
 test('denní změna porovnává závěrečné ceny, ne snímky z průběhu obchodování', async () => {
   const s = await v12(data(TYDEN));
   assert.match(s.zahlavi, /Denní změna \+2 000 Kč/);
@@ -65,8 +27,7 @@ test('denní změna porovnává závěrečné ceny, ne snímky z průběhu obcho
 });
 test('u denní změny je skutečný čas obou porovnávaných stavů', async () => {
   const s = await v12(data(TYDEN));
-  assert.match(s.zahlavi, /stav k 17\. 12\. 02:00/);
-  assert.match(s.figs, /Stav k 16\. 12\. 02:00 a 17\. 12\. 02:00/);
+  assert.match(s.figs + s.zahlavi, /stav k 16\. 12\. 02:00 a 17\. 12\. 02:00/i);
 });
 test('hybatelé za den dají dohromady denní změnu', async () => {
   assert.match((await v12(data(TYDEN))).hybatele, /Obchody, dividendy, poplatky 0 Kč Změna celkem \+2 000 Kč/);
@@ -115,8 +76,6 @@ test('mapa dá každému titulu plochu podle jeho hodnoty a vyplní celý obdél
     assert.ok(a.x + a.w <= b.x + 1e-6 || b.x + b.w <= a.x + 1e-6 || a.y + a.h <= b.y + 1e-6 || b.y + b.h <= a.y + 1e-6, 'dlaždice se překrývají');
 });
 
-// Závěr dne ze svíček: svíčka má všechny čtyři ceny stejné
-const sv = c => ({ AAA: Object.entries(c).map(([d, x]) => [d, x, x, x, x, 1]) });
 const CENY = { '2026-12-14': 100, '2026-12-15': 110, '2026-12-16': 120 };
 const POSUN = TYDEN.with(3, snimek('2026-12-16T02:00', 111)).with(5, snimek('2026-12-17T02:00', 118));
 const sloupce = s => [...s.grafy.at(-1).data.datasets[0].data];
@@ -124,7 +83,7 @@ const sloupce = s => [...s.grafy.at(-1).data.datasets[0].data];
 test('závěr dne bere cenu ze svíčky, ne z nočního snímku', async () => {
   const s = await v12({ ...data(POSUN), series: sv(CENY) });
   assert.match(s.figs, /^\+2 000 Kč/);
-  assert.match(s.figs, /Závěrečné ceny burz, hotovost k 16\. 12\. 02:00 a 17\. 12\. 02:00/);
+  assert.match(s.figs + s.zahlavi, /závěrečné ceny burz, hotovost k 16\. 12\. 02:00 a 17\. 12\. 02:00/i);
 });
 test('chybějící noční běh den nevynechá', async () => {
   const s = await v12({ ...data(TYDEN.toSpliced(3, 1)), series: sv(CENY) });
@@ -160,7 +119,6 @@ test('závěr se opravuje tehdejším počtem kusů', async () => {
   assert.match((await v12(D)).figs, /^\+1 000 Kč/);
 });
 
-const TYD = [snimek('2026-12-10T10:50', 90), snimek('2026-12-11T01:26', 100), snimek('2026-12-17T15:45', 130)];
 test('7 dní začíná závěrem dne, ne dopoledním snímkem', async () => {
   const s = await v12(data(TYD));
   assert.equal(await s.graf('7d'), 30);
@@ -177,7 +135,7 @@ test('když období začíná o víkendu, platí páteční závěr', async () =
   await s.graf('7d');
   assert.match(s.figsTed(), /^\+6 000 Kč .*4\. 12\. 2026 až 13\. 12\. 2026/);
 });
-test('v1.2 přečte skutečnou stránku 1.1 a nic v ní nechybí', async () => {
+test('stránka přečte skutečnou stránku 1.1 a nic v ní nechybí', async () => {
   const html = cti('index.html'), s = await stranka(html);
   const D = JSON.parse(html.match(/const D = (.*);\nconst CZK/)[1]);
   assert.equal(s.nav.replace(/\D/g, ''), String(D.meta.nav));
@@ -197,8 +155,8 @@ test('každý držený titul má v prices.json název pro news agenta', () => {
   assert.match(ceny.NOV.name, /Novo Nordisk/);
 });
 test('pruhy u hybatelů neschová pravidlo pro sloupce tabulek', () => {
-  const skryte = [...cti('v1.2/style.css').matchAll(/([^{}]+)\{display:none\}/g)].flatMap(m => m[1].split(',').map(s => s.trim()));
-  const pruhy = cti('v1.2/app.js').match(/class="track"[^`]*?<i class="\$\{v > 0 \? '(\w+)' : '(\w+)'\}/).slice(1);
+  const skryte = [...cti(VERZE + '/style.css').matchAll(/([^{}]+)\{display:none\}/g)].flatMap(m => m[1].split(',').map(s => s.trim()));
+  const pruhy = cti(VERZE + '/app.js').match(/class="track"[^`]*?<i class="\$\{v > 0 \? '(\w+)' : '(\w+)'\}/).slice(1);
   assert.deepEqual(pruhy.filter(c => skryte.includes('.' + c)), []);
 });
 // Aplikace na ploše iPhonu nemá tlačítko pro obnovení stránky
@@ -207,7 +165,7 @@ async function otevrena(D) {
   const p = prostredi({ fetch: async () => { if (!stav.spojeni) throw new Error('offline'); return { ok: true, text: async () => stav.html }; } });
   p.ctx.document.addEventListener = (u, f) => { udalosti[u] = f; };
   p.ctx.document.visibilityState = 'visible';
-  vm.runInContext(cti('v1.2/app.js'), p.ctx);
+  vm.runInContext(cti(VERZE + '/app.js'), p.ctx);
   const pockej = async () => { for (let i = 0; i < 5; i++) await new Promise(setImmediate); };
   await pockej();
   return { stav, ids: p.ids, ctx: p.ctx, vrat: async () => { udalosti.visibilitychange?.(); await pockej(); }, nav: () => text(p.ids.nav.innerHTML) };
@@ -228,9 +186,9 @@ test('bez připojení zůstanou po návratu poslední data', async () => {
   assert.equal(a.ids.state.hidden, true);
 });
 test('ikona a nastavení pro plochu iPhonu vedou na existující soubory', () => {
-  const html = cti('v1.2/index.html'), m = JSON.parse(cti('v1.2/manifest.webmanifest'));
+  const html = cti(VERZE + '/index.html'), m = JSON.parse(cti(VERZE + '/manifest.webmanifest'));
   const soubory = [...html.matchAll(/<link rel="(?:apple-touch-icon|icon|manifest)"[^>]*href="([^"]+)"/g)].map(x => x[1]).concat(m.icons.map(i => i.src));
   assert.equal(soubory.length, 5);
-  soubory.forEach(f => readFileSync(new URL('../docs/v1.2/' + f, import.meta.url)));
+  soubory.forEach(f => readFileSync(new URL('../docs/' + VERZE + '/' + f, import.meta.url)));
   assert.match(html, /apple-mobile-web-app-capable" content="yes"/);
 });

@@ -1,22 +1,22 @@
 # Portfolio tracker
 
-Statický investiční tracker (`docs/index.html`) publikovaný přes GitHub Pages
+Statický investiční tracker publikovaný přes GitHub Pages
 a přegenerovaný GitHub Actions **3× denně** (crony 7:20 / 18:20 / 21:20 UTC —
 ráno, večer a po závěru US seance). Vše v CZK bázi, tři účty: IBKR, Patria
 a Anycoin (BTC). Ceny: Twelve Data (free tier) se zálohou Yahoo Finance;
 evropské tituly jdou na Yahoo rovnou. Kurzy: ČNB denní fixing, při výpadku ČNB
 kurzy ECB.
 
+Hlavní adresa otevírá verzi 1.3 (`docs/v1.3/`). Data pro všechny verze nese stránka
+`docs/index.html`, která je zároveň verzí 1.1 a otevře se přes `?v=1.1`.
+
 ## Co dělá každý běh (`scripts/update.py`)
 
-- stáhne ČNB fixing (aktuální i předchozí — pro kurzovou složku denní změny);
-  když ČNB nejde stáhnout, vezme kurzy ECB, a když nejdou ani ty, poslední známé.
-  Výpadek hlásí varováním v běhu a ve verzi 1.2 i na stránce,
+- stáhne ČNB fixing; když ČNB nejde stáhnout, vezme kurzy ECB, a když nejdou ani ty, poslední známé.
+  Výpadek hlásí varováním v běhu i na stránce,
 - doplní historické fixingy ČNB do `data/cnb.json` (`scripts/kurzy.py`), ze kterých
   `ledger.py` bere záložní kurz ke dni obchodu,
-- stáhne ceny držených titulů a poslední dvě uzavřené denní close z Yahoo
-  (sloupec „Denní změna" u pozic = včerejší close × dnešní fixing − předvčerejší
-  close × včerejší fixing),
+- stáhne ceny držených titulů a z Yahoo jejich denní svíčky za 3 měsíce,
 - přepočte pozice, hotovost, NAV, zisk a IRR (XIRR z toků),
 - připíše snapshot do `data/nav_history.json` (NAV, ceny, kurzy, cash per měna)
   a historii ředí: posledních 120 dní vše, starší dny 2026 jeden bod/den,
@@ -33,35 +33,47 @@ do webu, vyřízené alerty odebere a commitne. Ceny přitom nestahuje. Když k 
 titulu zpráva chybí nebo je soubor poškozený, běh skončí červeně. Zprávy se zobrazují v pruhu
 BREAKING (24 h) a u hybatelů období (podtržený ticker → klik).
 
-## Web (`docs/template.html`)
+## Verze 1.3 (`docs/v1.3/`), hlavní
 
-- KPI: NAV, **Denní změna** (NAV posledních dvou uzavřených obchodních dnů,
-  po–pá, očištěno o toky), IRR dle období, vložený kapitál.
-- Přepínač Day / 7D / 30D / YTD / All-time řídí levý box změny NAV, hybatele
-  (TOP ±5 s kontrolním řádkem Σ tituly + FX + ostatní = Δ NAV), IRR a graf
-  výkonnosti (na Day skrytý). Pravý box = změna za 7 dní (bod nejblíže 168 h).
-- Pozice sloučené přes brokery (jeden řádek na ticker, chip brokera; klik →
-  rozpad per broker + historie obchodů), první sloupec přilepený.
-- Data tečou přes zástupný text `__DATA__` — šablonu needitovat kvůli datům.
+Vlastní data nemá: čte blok `const D = …` z `docs/index.html`, takže se aktualizuje sama
+s každým během. Záměr návrhu je v [docs/v1.3/DESIGN.md](docs/v1.3/DESIGN.md).
 
-## Testovací verze 1.2 (`docs/v1.2/`)
+Navíc umí živé ceny. Při otevření a pak každou minutu si je vezme ze služby
+`worker/ceny.js` (Cloudflare Worker, který se ptá Yahoo Finance) a přepočte hodnotu,
+zisk a delší období. Závěry dnů, kurzy ČNB, účetnictví i zprávy zůstávají z běhů
+GitHub Actions. Když služba neodpovídá, platí uložené ceny a stránka to napíše.
 
-Nový vzhled na adrese `/v1.2/`, vedle verze 1.1. Vlastní data nemá: čte blok
-`const D = …` z `docs/index.html`, takže se aktualizuje sama s každým během.
-Záměr návrhu je v [docs/v1.2/DESIGN.md](docs/v1.2/DESIGN.md).
+Služba dostává jen symboly titulů. Její adresa patří do `SLUZBA` v `docs/v1.3/app.js`;
+dokud tam není, stránka na webu ukazuje uložené ceny a sloupec „Živá změna“ schová.
 
-Denní změna se tu počítá jinak než ve verzi 1.1, čísla se proto mohou lišit:
+Vyzkoušení na počítači, potom otevřít http://localhost:8765/v1.3/ :
+
+```
+node --use-system-ca worker/mistni.mjs
+```
+
+## Starší verze
+
+- **1.1** (`docs/template.html`, adresa `/?v=1.1`): data tečou přes zástupný text
+  `__DATA__`, šablonu kvůli datům needitovat. První skript v hlavičce přesměruje hlavní
+  adresu na verzi 1.3; odstraněním toho skriptu se 1.1 stane znovu hlavní.
+- **1.2** (`docs/v1.2/`, adresa `/v1.2/`): vzhled verze 1.3 bez živých cen.
+
+## Denní změna a období
+
+Všechny verze počítají stejně, shodu nad skutečnými daty hlídá `tests/v11.test.mjs`:
 
 - závěr dne = závěrečné ceny burz z denních svíček, hotovost ze snímku a fixing ČNB
   z téhož dne; nezáleží na tom, v kolik hodin GitHub běh spustí,
 - když svíčka chybí nebo se od snímku liší o víc než 25 % (split), platí cena ze snímku;
   jen u asijských burz se chybějící den bere jako svátek,
-- obchody po závěru dne se odečtou, 7 a 30 dní začíná závěrem dne.
+- obchody po závěru dne se odečtou, 7 a 30 dní začíná závěrem dne,
+- graf za celou dobu ukazuje zisk v % vložených peněz.
 
-Testy:
+## Testy
 
 ```
-node --test tests/v12.test.mjs
+node --test tests/v11.test.mjs tests/v12.test.mjs tests/v13.test.mjs tests/ceny.test.mjs
 python -m unittest discover tests
 ```
 
@@ -89,8 +101,7 @@ Zápis obchodů lze zadat i GitHub issue s `@claude …` (workflow
 - Free tier Twelve Data = zpožděná data; snapshoty 3× denně to nevadí.
 - GitHub cron neumí časové zóny — v zimě běhy o hodinu dřív (8:20 / 19:20 /
   22:20 Prahy), US závěr 22:00 je stále pokrytý.
-  Běhy navíc chodí i o hodiny později; verzi 1.2 to nevadí, ve verzi 1.1 může
-  denní změna obsahovat i ceny z další seance.
+  Běhy navíc chodí i o hodiny později, denní změně to nevadí.
 - Svátky v pracovních dnech ukáží denní změnu ~0 (kalendář burz se nevede).
 - Nákup měny bez zapsané konverze ocení `ledger.py` fixingem ČNB ke dni obchodu,
   ne skutečným kurzem směny.

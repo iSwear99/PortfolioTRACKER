@@ -1,5 +1,5 @@
-/* Testovací verze nemá vlastní data. Čte je ze stránky 1.1, kterou přegenerovává
-   GitHub Actions, takže obě verze ukazují stejný stav a 1.1 se kvůli tomu nemění. */
+/* Tahle verze nemá vlastní data. Čte je ze stránky 1.1, kterou přegenerovává
+   GitHub Actions, takže všechny verze ukazují stejný stav. */
 const ZDROJ = '../index.html';
 
 const $ = id => document.getElementById(id);
@@ -161,7 +161,6 @@ function lastTradDays() {
   return a ? { ref: a.s, cur: b.s, since: a.d, upto: b.d } : null;
 }
 // Sloupec Den u pozic ze stejných závěrů jako celá denní změna, cena i kurz téhož dne
-// (hodnota dch ze skriptu 1.1 po 14:30 míchá včerejší cenu s dnešním kurzem)
 function denPozic() {
   const w = lastTradDays();
   D.positions.forEach(p => {
@@ -570,8 +569,8 @@ function render() {
   const ag = {}; D.others.forEach(o => { ag[o.typ] = (ag[o.typ] || 0) + o.czk; });
   $('oagg').tBodies[0].innerHTML = Object.entries(ag).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).map(([k, v]) =>
     `<tr><td class="l wr">${esc(k)}</td><td class="${cls(v)}">${sign(v)}</td></tr>`).join('') + sumRow(total(Object.values(ag)));
-  $('foot').innerHTML = `<p>Testovací verze 1.2. Data z ${day(M.asof)} ${M.asof.slice(11, 16)}, ${esc(M.price_note)}. ${esc(M.fx_src)}. Ceny jsou zpožděné.</p>
+  $('foot').innerHTML = `<p>Starší verze 1.2. Data z ${day(M.asof)} ${M.asof.slice(11, 16)}, ${esc(M.price_note)}. ${esc(M.fx_src)}. Ceny jsou zpožděné.</p>
     <p>Starší částky jsou přepočtené kurzem skutečných měnových konverzí. Realizovaný zisk u Patrie vychází z průměrné nákupní ceny.</p>
-    <a href="../index.html">Otevřít verzi 1.1</a>`;
+    <a href="../index.html?v=1.1">Otevřít verzi 1.1</a>`;
 }
 load();

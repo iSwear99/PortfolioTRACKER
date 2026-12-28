@@ -58,37 +58,6 @@ def fetch_fx(old, get=http_get):
     k_datu = f'kurzy k {tecky(den_old, " ")}' if den_old else 'poslední známé kurzy'
     return dict(old['fx']), old['src'], den_old, f'Kurzy ČNB ani ECB se nepodařilo stáhnout, platí {k_datu}.'
 
-def fetch_cnb_prev(old_fx):
-    """Předchozí ČNB fixing (předposlední vyhlášený den) — pro denní změnu s kurzem.
-    Na přelomu roku dotáhne i loňský soubor. Když se nepodaří, vrátí old_fx
-    (kurzová složka denní změny pak vyjde ~0)."""
-    prev = dict(old_fx)
-    try:
-        yr = datetime.now(timezone.utc).astimezone(PRAGUE or timezone.utc).year
-        days = []                                          # [(datum, {code: rate})] chronologicky
-        for y in (yr - 1, yr):                             # loni + letos (kvůli přelomu roku)
-            try:
-                txt = http_get('https://www.cnb.cz/cs/financni-trhy/devizovy-trh/'
-                               f'kurzy-devizoveho-trhu/kurzy-devizoveho-trhu/rok.txt?rok={y}')
-                lines = [l for l in txt.strip().split('\n') if '|' in l]
-                if len(lines) < 2: continue
-                cols = [(float(h.split(' ')[0]), h.split(' ')[1]) for h in lines[0].split('|')[1:]]
-                for ln in lines[1:]:                       # každý rok s vlastní hlavičkou
-                    parts = ln.split('|')
-                    if len(parts) != len(cols) + 1: continue
-                    rec = {'CZK': 1.0}
-                    for (qty, code), val in zip(cols, parts[1:]):
-                        try: rec[code] = round(float(val.replace(',', '.')) / qty, 4)
-                        except ValueError: pass
-                    days.append((parts[0], rec))
-            except Exception:
-                pass
-        if len(days) >= 2:
-            prev.update(days[-2][1])                       # předposlední vyhlášený den
-    except Exception as e:
-        print(f'[WARN] ČNB předchozí fixing nedostupný ({e}).', file=sys.stderr)
-    return prev
-
 def fetch_prices(seed):
     key = os.environ.get('TWELVE_DATA_KEY', '').strip()
     prices = {t: dict(v) for t, v in seed.items()}
@@ -153,14 +122,11 @@ def fetch_yahoo(prices, failed):
             print(f'[WARN] Yahoo {t} ({sym}): {e}', file=sys.stderr)
     return recovered
 
-def fetch_prev_close(positions):
-    """Poslední DVĚ uzavřené denní close (svíčky přede dneškem) pro denní změnu:
-    včerejší close vs předvčerejší close. Dnešní rozpracovaná svíčka se ignoruje.
-    Zároveň vrací denní svíčky OHLCV za ~3 měsíce (vč. dnešní rozehrané) pro
-    grafy tickerů 7D/30D v rozbaleném řádku pozice: [datum, open, high, low, close, volume]."""
-    out, series = {}, {}
+def fetch_series(positions):
+    """Denní svíčky za ~3 měsíce (vč. dnešní rozehrané): [datum, open, high, low, close, volume].
+    Stránky z nich berou závěry obchodních dnů a grafy tickerů."""
+    series = {}
     tz = PRAGUE or timezone.utc
-    today = datetime.now(timezone.utc).astimezone(tz).strftime('%Y-%m-%d')
     for i, tk in enumerate(sorted({pos['ticker'] for pos in positions})):
         sym, div = YAHOO.get(tk, (tk, 1))
         if i: time.sleep(1.3)
@@ -168,7 +134,7 @@ def fetch_prev_close(positions):
             res = json.loads(http_get(
                 f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}'
                 '?range=3mo&interval=1d'))['chart']['result'][0]
-            closes, ser = [], []
+            ser = []
             q = res['indicators']['quote'][0]
             n = len(res.get('timestamp') or [])
             col = lambda k: (q.get(k) or [None] * n)
@@ -176,31 +142,22 @@ def fetch_prev_close(positions):
                                          col('low'), col('close'), col('volume')):
                 if c is None: continue
                 d = datetime.fromtimestamp(t_, tz=timezone.utc).astimezone(tz).strftime('%Y-%m-%d')
-                if d < today: closes.append(float(c))
                 if c > 0:
                     r4 = lambda x: round(float(x if x is not None else c) / div, 4)
                     ser.append([d, r4(o), r4(h), r4(l), r4(c), int(v or 0)])
-            if len(closes) >= 2 and closes[-1] > 0 and closes[-2] > 0:
-                out[tk] = (round(closes[-1] / div, 4), round(closes[-2] / div, 4))
             if ser: series[tk] = ser[-70:]
         except Exception as e:
-            print(f'[WARN] prev-close {tk} ({sym}): {e}', file=sys.stderr)
-    return out, series
+            print(f'[WARN] svíčky {tk} ({sym}): {e}', file=sys.stderr)
+    return series
 
-def compute(static, prices, fx, prev_px, fx_prev):
+def compute(static, prices, fx):
     positions = []
     for pos in static['positions']:
         px = prices[pos['ticker']]['px']; r = fx[pos['ccy']]
         mv = pos['qty'] * px * r
         pl = pos['qty'] * (px - pos['avg']) * r
-        # denní změna (varianta C na uzavřených cenách): rozdíl posledních dvou
-        # uzavřených close — včerejší close × dnešní fixing − předvčerejší close
-        # × včerejší fixing (ČNB mid, bez poplatku)
-        pcs = prev_px.get(pos['ticker']); rp = fx_prev.get(pos['ccy'], r)
-        dch = round(pos['qty'] * (pcs[0] * r - pcs[1] * rp)) if pcs else None
         positions.append(dict(pos, price=px, mv=round(mv), pl=round(pl),
-                              plpct=round((px - pos['avg']) / pos['avg'] * 100, 1) if pos['avg'] else 0,
-                              dch=dch))
+                              plpct=round((px - pos['avg']) / pos['avg'] * 100, 1) if pos['avg'] else 0))
     cash = [dict(c, czk=round(c['bal'] * fx[c['ccy']])) for c in static['cash']]
     mv = sum(x['mv'] for x in positions); csh = sum(x['czk'] for x in cash)
     nav = mv + csh; dep = static['deposits']
@@ -250,14 +207,13 @@ def main():
         kurzy.uloz(cnb, kurzy.dopln(kurzy.nacti(cnb), http_get))
     except Exception as e:
         print(f'[WARN] historické kurzy ČNB nedoplněny ({e}).', file=sys.stderr)
-    fx_prev = fetch_cnb_prev(fxold['fx'])
     prices, ok, failed = fetch_prices(seed)
     rec = fetch_yahoo(prices, failed)
-    prev_px, series = fetch_prev_close(static['positions'])
+    series = fetch_series(static['positions'])
     if series: jsave(p('data', 'series.json'), series)          # při výpadku Yahoo ponechat minulé
     elif os.path.exists(p('data', 'series.json')): series = jload(p('data', 'series.json'))
 
-    positions, cash, meta = compute(static, prices, fx, prev_px, fx_prev)
+    positions, cash, meta = compute(static, prices, fx)
     tz = PRAGUE or timezone.utc
     now = datetime.now(timezone.utc).astimezone(tz).strftime('%Y-%m-%dT%H:%M')
     meta['asof'] = now

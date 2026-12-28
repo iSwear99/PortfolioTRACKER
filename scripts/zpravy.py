@@ -23,7 +23,7 @@ def zkontroluj(stare, nove):
                 and re.fullmatch(r'\d{4}-\d\d-\d\d', z['date'])
                 and isinstance(z.get('chg_pct'), (int, float)) and math.isfinite(z['chg_pct'])):
             raise ValueError(f'poškozený záznam: {z}')
-    # v1.1 vkládá zprávy do stránky bez ošetření a agent je skládá z cizích webů
+    # stránky zprávy ošetřují samy, tohle je pojistka: agent je skládá z cizích webů
     s_html = [z['ticker'] for z in nove if '<' in json.dumps(z)]
     if s_html: raise ValueError(f'zpráva obsahuje HTML: {s_html}')
     ztracene = {(z['ticker'], z['date']) for z in stare} - {(z['ticker'], z['date']) for z in nove}
