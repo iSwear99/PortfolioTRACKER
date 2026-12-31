@@ -878,5 +878,21 @@
   "text": "Bez zjevné zprávy — firma k tomuto dni nevydala žádné oznámení ani podání u SEC a akcie klesla na 14,26 USD v rámci vybírání zisků a daňově motivovaných prodejů na konci roku, v němž ztratila zhruba 60 procent, po více než třicetiprocentním odrazu od říjnového minima 11,62 USD; v pozadí dál působí reiterace doporučení Sell s cílovou cenou 11 USD od Bank of America z 21. prosince a zahájení pokrytí od Mizuho ze 16. prosince s doporučením Underperform, cílovou cenou 12 USD a odhadem poklesu tržeb o 7,5 procenta v roce 2027, zatímco výhled na 4. čtvrtletí ve výši nejméně 755 mil. USD zůstává pod loňskými 847 mil. USD.",
   "source": null,
   "source_time": null
+ },
+ {
+  "ticker": "DIDIY",
+  "date": "2027-01-01",
+  "chg_pct": -4.49,
+  "text": "Bez zjevné zprávy — DiDi Global v závěrečné seanci roku nevydalo žádné oznámení a ADR kleslo o 4,5 procenta na 2,56 USD, tedy na nové 52týdenní minimum pod listopadových 2,62 USD, v rámci plošného výprodeje na Wall Street, kde S&P 500 ztratil 0,9 procenta na 7 265,61 bodu a Nasdaq 1 procento na 24 493,17 bodu kvůli skoku cen ropy a clům na měď; na titulu dál leží čistá ztráta za 3. čtvrtletí vykázaná 27. listopadu a letošní pokles kurzu zhruba o 47 procent, zatímco rozhodnutí o prvních hongkongských licencích pro platformy ride-hailingu, o něž DiDi žádá spolu se sedmi dalšími firmami, se teprve očekává.",
+  "source": null,
+  "source_time": null
+ },
+ {
+  "ticker": "TTD",
+  "date": "2027-01-01",
+  "chg_pct": 3.16,
+  "text": "Bez zjevné zprávy — The Trade Desk od 22. prosince nevydal žádné oznámení a akcie v poslední seanci roku 2026 posílila o 2,1 procenta na závěrečných 14,53 USD (v trackeru +3,2 procenta proti naposledy zapsaným 14,09 USD), a to proti trhu, kde S&P 500 ztratil 0,9 procenta a Nasdaq 1 procento, zřejmě odezněním daňově motivovaných prodejů na konci roku, v němž titul ztratil zhruba 60 procent, a pokračujícím odrazem od říjnového minima 11,62 USD.",
+  "source": null,
+  "source_time": null
  }
 ]
