@@ -330,3 +330,28 @@ test('dlouhá historie se u Celkem kreslí po týdnech s roky na ose', async () 
   await s.obdobi('ytd');
   assert.ok(s.grafy.at(-1).data.datasets[0].data.length > 200);
 });
+async function sDetailem(D, h) {
+  const p = prostredi({ fetch: async u => u === 'data.json' ? { ok: true, text: async () => zabal('v1.3', D) } : { ok: true, json: async () => h } }), udalosti = {};
+  const dt = p.ctx.document.getElementById('detail');
+  dt.addEventListener = (u, f) => { udalosti[u] = f; };
+  dt.showModal = () => { dt.open = true; };
+  vm.runInContext(cti('v1.3/app.js'), p.ctx);
+  const pockej = async () => { for (let i = 0; i < 12; i++) await new Promise(setImmediate); };
+  await pockej();
+  return { dt, udalosti, graf: () => text(p.ids['dt-chart'].innerHTML), spust: async k => { vm.runInContext(k, p.ctx); await pockej(); } };
+}
+test('opožděné zavření minulého detailu nesmaže právě otevřený titul', async () => {
+  const s = await sDetailem({ ...data(TYDEN), series: sv({ '2026-12-15': 110, '2026-12-16': 120 }) }, HISTORIE);
+  await s.spust(`openDetail('AAA')`);
+  s.dt.open = false;                                   // zavření, událost ale ještě nepřišla
+  await s.spust(`openDetail('AAA')`);
+  s.udalosti.close();
+  await s.spust(`dtN = '5r'; drawTicker()`);
+  assert.match(s.graf(), /^\+500,00 % od 17\. 12\. 2021/);
+});
+test('YTD před prvním obchodním dnem roku řekne proč je prázdné', async () => {
+  const D = data([...TYDEN, snimek('2027-01-01T16:58', 130)]);
+  const s = await sDetailem({ ...D, series: sv({ '2026-12-30': 110, '2026-12-31': 120 }) }, HISTORIE);
+  await s.spust(`openDetail('AAA'); dtN = 'ytd'; drawTicker()`);
+  assert.equal(s.graf(), 'Letos se s titulem ještě neobchodovalo.');
+});

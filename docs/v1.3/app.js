@@ -594,7 +594,7 @@ async function drawHistorie(box, t, n) {
   }
   if (!plati()) return;
   const { od, c } = zaObdobi(h, t, n);
-  if (c.length < 2) { box.innerHTML = '<p class="mut">Ceny za toto období zatím nejsou k dispozici.</p>'; return; }
+  if (c.length < 2) { box.innerHTML = `<p class="mut">${n === 'ytd' && c.length ? 'Letos se s titulem ještě neobchodovalo.' : 'Ceny za toto období zatím nejsou k dispozici.'}</p>`; return; }
   const [d0, p0] = c[0], [d1, p1] = c.at(-1), chg = (p1 / p0 - 1) * 100, ccy = esc(G[t]?.ccy || ''), kratsi = d0 > isoBack(od, -10);
   box.innerHTML = `<p><b class="${cls(chg)}">${pct(chg)}</b> od ${day(d0)}, poslední cena ${price(p1)} ${ccy} z ${dm(d1)}</p>
     <div class="chart"><canvas role="img" aria-label="Vývoj ceny ${jmeno(t)} od ${day(d0)}, změna ${pct(chg)}"></canvas></div>
@@ -619,7 +619,7 @@ async function drawHistorie(box, t, n) {
         y: { position: 'right', grace: '6%', border: { display: false }, grid: { color: css('--line') },
           afterFit: s => { s.width = Math.max(s.width, 72); }, ticks: { color: css('--mut'), font: FONT, maxTicksLimit: 5, includeBounds: false, callback: v => price(v) } } } } });
 }
-dt.addEventListener('close', () => { dtCh?.destroy(); dtCh = null; dtT = null; });
+dt.addEventListener('close', () => { if (dt.open) return; dtCh?.destroy(); dtCh = null; dtT = null; });
 
 const serie = (t, n) => (D.series?.[t] || []).filter(x => x[0] >= isoBack(D.meta.asof.slice(0, 10), n));
 async function drawTicker() {
