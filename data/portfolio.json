@@ -31,13 +31,6 @@
    "avg": 11.49
   },
   {
-   "ticker": "DIDIY",
-   "broker": "IBKR",
-   "ccy": "USD",
-   "qty": 1000,
-   "avg": 4.955
-  },
-  {
    "ticker": "EEFT",
    "broker": "IBKR",
    "ccy": "USD",
@@ -108,25 +101,11 @@
    "avg": 21.9285
   },
   {
-   "ticker": "TTD",
-   "broker": "IBKR",
-   "ccy": "USD",
-   "qty": 150,
-   "avg": 32.4367
-  },
-  {
    "ticker": "UBER",
    "broker": "IBKR",
    "ccy": "USD",
    "qty": 65,
    "avg": 77.4854
-  },
-  {
-   "ticker": "VOW3",
-   "broker": "IBKR",
-   "ccy": "EUR",
-   "qty": 36,
-   "avg": 92.6833
   },
   {
    "ticker": "WIZZ",
@@ -209,8 +188,8 @@
    "ticker": "NVDA",
    "broker": "IBKR",
    "ccy": "USD",
-   "qty": 25,
-   "avg": 179.2
+   "qty": 40,
+   "avg": 162.5873
   },
   {
    "ticker": "000660",
@@ -229,12 +208,12 @@
   {
    "broker": "Patria",
    "ccy": "EUR",
-   "bal": 546.04
+   "bal": 545.89
   },
   {
    "broker": "Patria",
    "ccy": "USD",
-   "bal": 1257.01
+   "bal": 1273.11
   },
   {
    "broker": "Anycoin",
@@ -254,7 +233,7 @@
   {
    "broker": "IBKR",
    "ccy": "EUR",
-   "bal": 1832.26
+   "bal": 4349.98
   },
   {
    "broker": "IBKR",
@@ -264,21 +243,26 @@
   {
    "broker": "IBKR",
    "ccy": "USD",
-   "bal": 3600.0
+   "bal": 6448.49
+  },
+  {
+   "broker": "IBKR",
+   "ccy": "KRW",
+   "bal": 78000.0
   }
  ],
  "breakdown_hist": [
   [
    "Nerealizovaný P/L (hist.)",
-   -188542
+   35565
   ],
   [
    "Realizovaný P/L (hist.)",
-   762982
+   651607
   ],
   [
    "Ostatní (div./daně/úroky/popl.)",
-   89985
+   92723
   ],
   [
    "FX realizovaný",
@@ -286,11 +270,11 @@
   ],
   [
    "FX nerealizovaný",
-   -540
+   4444
   ],
   [
    "Aproximace metody",
-   -15985
+   -16218
   ]
  ],
  "fees": [
@@ -6937,6 +6921,62 @@
    "rpl": 528.99,
    "rplczk": 16219,
    "kurz_hist": 22.312
+  },
+  {
+   "date": "2026-12-17",
+   "broker": "IBKR",
+   "ticker": "NVDA",
+   "typ": "Stock",
+   "ccy": "USD",
+   "qty": 15,
+   "price": 134.8995,
+   "mult": 1,
+   "fee": -1.0,
+   "rpl": 0,
+   "rplczk": 0,
+   "kurz_hist": 22.312
+  },
+  {
+   "date": "2026-12-24",
+   "broker": "IBKR",
+   "ticker": "TTD",
+   "typ": "Stock",
+   "ccy": "USD",
+   "qty": -150,
+   "price": 15.1,
+   "mult": 1,
+   "fee": -1.05,
+   "rpl": -2601.56,
+   "rplczk": -47766,
+   "kurz_hist": 22.312
+  },
+  {
+   "date": "2026-12-30",
+   "broker": "IBKR",
+   "ticker": "VOW3",
+   "typ": "Stock",
+   "ccy": "EUR",
+   "qty": -36,
+   "price": 70.02,
+   "mult": 1,
+   "fee": -3.0,
+   "rpl": -818.88,
+   "rplczk": -20920,
+   "kurz_hist": 24.3
+  },
+  {
+   "date": "2026-12-31",
+   "broker": "IBKR",
+   "ticker": "DIDIY",
+   "typ": "Stock",
+   "ccy": "USD",
+   "qty": -1000,
+   "price": 2.57,
+   "mult": 1,
+   "fee": -5.1,
+   "rpl": -2390.1,
+   "rplczk": -42689,
+   "kurz_hist": 22.312
   }
  ],
  "others": [
@@ -10818,6 +10858,168 @@
    "ccy": "EUR",
    "amt": -2.73,
    "czk": -66
+  },
+  {
+   "date": "2026-12-10",
+   "broker": "IBKR",
+   "typ": "Dividenda",
+   "desc": "MSFT(US5949181045) Cash Dividend USD 0.98 per Share (Ordinary Dividend)",
+   "ccy": "USD",
+   "amt": 14.7,
+   "czk": 328
+  },
+  {
+   "date": "2026-12-10",
+   "broker": "IBKR",
+   "typ": "Srážková daň",
+   "desc": "MSFT(US5949181045) Cash Dividend USD 0.98 per Share - US Tax",
+   "ccy": "USD",
+   "amt": -2.21,
+   "czk": -49
+  },
+  {
+   "date": "2026-12-11",
+   "broker": "Patria",
+   "typ": "Poplatek (evidence CP)",
+   "desc": "Poplatek - evidence CP",
+   "ccy": "EUR",
+   "amt": -0.15,
+   "czk": -4
+  },
+  {
+   "date": "2026-12-11",
+   "broker": "Patria",
+   "typ": "Poplatek (evidence CP)",
+   "desc": "Poplatek - evidence CP",
+   "ccy": "USD",
+   "amt": -6.22,
+   "czk": -156
+  },
+  {
+   "date": "2026-12-14",
+   "broker": "Patria",
+   "typ": "Dividenda",
+   "desc": "Alphabet-C - US02079K1079",
+   "ccy": "USD",
+   "amt": 3.3,
+   "czk": 83
+  },
+  {
+   "date": "2026-12-14",
+   "broker": "Patria",
+   "typ": "Srážková daň",
+   "desc": "Alphabet-C - US02079K1079 - 15%",
+   "ccy": "USD",
+   "amt": -0.5,
+   "czk": -13
+  },
+  {
+   "date": "2026-12-23",
+   "broker": "IBKR",
+   "typ": "Dividenda",
+   "desc": "NVDA(US67066G1040) Cash Dividend USD 0.25 per Share (Ordinary Dividend)",
+   "ccy": "USD",
+   "amt": 6.25,
+   "czk": 139
+  },
+  {
+   "date": "2026-12-23",
+   "broker": "IBKR",
+   "typ": "Srážková daň",
+   "desc": "NVDA(US67066G1040) Cash Dividend USD 0.25 per Share - US Tax",
+   "ccy": "USD",
+   "amt": -0.94,
+   "czk": -21
+  },
+  {
+   "date": "2026-12-23",
+   "broker": "Patria",
+   "typ": "Dividenda",
+   "desc": "KraneShares CSI China Internet ETF - US5007673065",
+   "ccy": "USD",
+   "amt": 1.96,
+   "czk": 49
+  },
+  {
+   "date": "2026-12-23",
+   "broker": "Patria",
+   "typ": "Srážková daň",
+   "desc": "KraneShares CSI China Internet ETF - US5007673065 - 15%",
+   "ccy": "USD",
+   "amt": -0.29,
+   "czk": -7
+  },
+  {
+   "date": "2026-12-24",
+   "broker": "IBKR",
+   "typ": "Dividenda",
+   "desc": "PYPL(US70450Y1038) Cash Dividend USD 0.14 per Share (Ordinary Dividend)",
+   "ccy": "USD",
+   "amt": 24.5,
+   "czk": 547
+  },
+  {
+   "date": "2026-12-24",
+   "broker": "IBKR",
+   "typ": "Srážková daň",
+   "desc": "PYPL(US70450Y1038) Cash Dividend USD 0.14 per Share - US Tax",
+   "ccy": "USD",
+   "amt": -3.68,
+   "czk": -82
+  },
+  {
+   "date": "2026-12-24",
+   "broker": "Patria",
+   "typ": "Dividenda",
+   "desc": "PayPal Holdings-WI - US70450Y1038",
+   "ccy": "USD",
+   "amt": 21.0,
+   "czk": 528
+  },
+  {
+   "date": "2026-12-24",
+   "broker": "Patria",
+   "typ": "Srážková daň",
+   "desc": "PayPal Holdings-WI - US70450Y1038 - 15%",
+   "ccy": "USD",
+   "amt": -3.15,
+   "czk": -79
+  },
+  {
+   "date": "2026-12-30",
+   "broker": "IBKR",
+   "typ": "Dividenda",
+   "desc": "000660(KR7000660001) Cash Dividend KRW 20000 per Share (Ordinary Dividend)",
+   "ccy": "KRW",
+   "amt": 100000,
+   "czk": 1733
+  },
+  {
+   "date": "2026-12-30",
+   "broker": "IBKR",
+   "typ": "Srážková daň",
+   "desc": "000660(KR7000660001) Cash Dividend KRW 20000 per Share - KR Tax",
+   "ccy": "KRW",
+   "amt": -22000,
+   "czk": -381
+  },
+  {
+   "date": "2026-12-31",
+   "broker": "IBKR",
+   "typ": "Dividenda",
+   "desc": "AVGO(US11135F1012) Cash Dividend USD 0.72 per Share (Ordinary Dividend)",
+   "ccy": "USD",
+   "amt": 6.48,
+   "czk": 145
+  },
+  {
+   "date": "2026-12-31",
+   "broker": "IBKR",
+   "typ": "Srážková daň",
+   "desc": "AVGO(US11135F1012) Cash Dividend USD 0.72 per Share - US Tax",
+   "ccy": "USD",
+   "amt": -0.97,
+   "czk": -22
   }
  ],
  "flows": [

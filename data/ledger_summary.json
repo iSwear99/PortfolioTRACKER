@@ -1,14 +1,14 @@
 {
- "basis_hist_czk": 4398715,
- "realized_hist_czk": 762982,
- "others_hist_czk": 89985,
+ "basis_hist_czk": 4163356,
+ "realized_hist_czk": 651607,
+ "others_hist_czk": 92723,
  "fx_realized_czk": {
   "Patria|USD": -10456,
   "IBKR|USD": -26937,
   "IBKR|EUR": 0,
   "IBKR|GBP": 0
  },
- "fx_unrealized_cash_czk": -540,
+ "fx_unrealized_cash_czk": 4444,
  "fx_writeoff_czk": {
   "Patria|USD": 24553,
   "Patria|EUR": 70,
@@ -17,7 +17,7 @@
   "IBKR|GBP": 22
  },
  "fx_writeoff_total_czk": 43376,
- "residual_czk": -15985,
+ "residual_czk": -16218,
  "currency_ledger": {
   "Patria|CZK": {
    "q": 0.42,
@@ -25,13 +25,13 @@
    "avg": 1.0
   },
   "Patria|USD": {
-   "q": 1257.01,
-   "czk": 31616.57,
+   "q": 1273.11,
+   "czk": 32021.52,
    "avg": 25.1522
   },
   "Patria|EUR": {
-   "q": 546.04,
-   "czk": 13455.38,
+   "q": 545.89,
+   "czk": 13451.69,
    "avg": 24.642
   },
   "IBKR|CZK": {
@@ -40,8 +40,8 @@
    "avg": 1.0
   },
   "IBKR|USD": {
-   "q": 3599.8,
-   "czk": 80318.76,
+   "q": 6448.29,
+   "czk": 143874.22,
    "avg": 22.312
   },
   "IBKR|HKD": {
@@ -50,8 +50,8 @@
    "avg": null
   },
   "IBKR|EUR": {
-   "q": 1832.26,
-   "czk": 44523.92,
+   "q": 4349.98,
+   "czk": 105704.51,
    "avg": 24.3
   },
   "IBKR|SEK": {
@@ -75,9 +75,9 @@
    "avg": 3.28
   },
   "IBKR|KRW": {
-   "q": 0.0,
-   "czk": 0.0,
-   "avg": null
+   "q": 78000.0,
+   "czk": 1351.74,
+   "avg": 0.0173
   }
  },
  "stock_ledger": {
@@ -104,10 +104,6 @@
   "Patria|SOFI": {
    "q": 300.0,
    "czk_cost": 51981.35
-  },
-  "IBKR|DIDIY": {
-   "q": 1000.0,
-   "czk_cost": 100030.45
   },
   "IBKR|MSFT": {
    "q": 15.0,
@@ -157,10 +153,6 @@
    "q": 175.0,
    "czk_cost": 209746.98
   },
-  "IBKR|VOW3": {
-   "q": 36.0,
-   "czk_cost": 82173.59
-  },
   "IBKR|PFE 21NOV25 24 P": {
    "q": 2.0,
    "czk_cost": 0.0
@@ -184,10 +176,6 @@
   "Anycoin|BTC": {
    "q": 0.1095,
    "czk_cost": 199796.0
-  },
-  "IBKR|TTD": {
-   "q": 150.0,
-   "czk_cost": 98302.65
   },
   "IBKR|NU 06MAR26 17 P": {
    "q": 5.0,
@@ -214,8 +202,8 @@
    "czk_cost": 65670.34
   },
   "IBKR|NVDA": {
-   "q": 25.0,
-   "czk_cost": 96710.79
+   "q": 40.0,
+   "czk_cost": 141858.96
   },
   "IBKR|000660": {
    "q": 5.0,
